@@ -1,0 +1,75 @@
+% ==========================================================================
+%  Preámbulo compartido — Demostraciones de Análisis (basado en Noriega)
+% ==========================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noquoting]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,decorations.pathreplacing,patterns,positioning}
+\usepackage[hidelinks]{hyperref}
+\usepackage{geometry}
+\geometry{a4paper,margin=2.6cm}
+\usepackage{parskip}
+
+% --- Entornos de teoremas (numerados por sección) -------------------------
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}[section]
+\newtheorem{proposicion}[teorema]{Proposición}
+\newtheorem{lema}[teorema]{Lema}
+\newtheorem{corolario}[teorema]{Corolario}
+
+\theoremstyle{definition}
+\newtheorem{definicion}[teorema]{Definición}
+\newtheorem{observacion}[teorema]{Observación}
+
+% Demostración con la palabra "Demostración" en NEGRITA y q.e.d. al estilo del libro
+\renewcommand{\qedsymbol}{$/\!/\!/$}
+\renewcommand{\proofname}{Demostraci\'on}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par
+  \pushQED{\qed}%
+  \normalfont \topsep6\p@\@plus6\p@\relax
+  \trivlist
+  \item[\hskip\labelsep\bfseries #1\@addpunct{.}]\ignorespaces
+}{%
+  \popQED\endtrivlist\@endpefalse
+}
+\makeatother
+
+% --- Macros de notación ---------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\sucesion}[1]{\left(#1\right)_{n\in\N}}
+\newcommand{\ds}{\displaystyle}
+
+% Caja de "ubicación en el libro"
+\usepackage{tcolorbox}
+\newtcolorbox{ubicacion}{colback=gray!8,colframe=gray!45,boxrule=0.4pt,
+  left=4pt,right=4pt,top=2pt,bottom=2pt,fontupper=\small\itshape}
+\newcommand{\enlibro}[1]{\begin{ubicacion}#1\end{ubicacion}}
+
+% Fondo azul pastel SOLO para los Teoremas (los distingue de proposiciones,
+% lemas y corolarios, que quedan sin fondo). El final consta de probar teoremas.
+\tcbuselibrary{skins,breakable}
+\tcolorboxenvironment{teorema}{
+  enhanced jigsaw, breakable,
+  colback=blue!8, colframe=blue!45, boxrule=0.5pt,
+  sharp corners, left=6pt, right=6pt, top=4pt, bottom=4pt,
+  before skip=10pt, after skip=4pt}
+
+% Demostración de TEOREMAS con fondo azul (igual que el enunciado). Las
+% demostraciones de proposiciones/lemas usan el entorno \proof normal (sin fondo).
+\newtcolorbox{demostracioncaja}{enhanced jigsaw, breakable,
+  colback=blue!8, colframe=blue!45, boxrule=0.5pt,
+  sharp corners, left=6pt, right=6pt, top=4pt, bottom=4pt,
+  before skip=4pt, after skip=10pt}
+\newenvironment{demostracion}
+  {\begin{demostracioncaja}\begin{proof}}
+  {\end{proof}\end{demostracioncaja}}

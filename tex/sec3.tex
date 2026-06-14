@@ -1,0 +1,432 @@
+\section{Continuidad}
+
+En esta sección reunimos los teoremas fundamentales sobre funciones continuas
+definidas en un intervalo cerrado $[a,b]$, tal como se desarrollan en el
+Capítulo~VI del libro de Noriega: el \emph{teorema de acotación}, el de
+\emph{existencia de máximo y mínimo}, el \emph{teorema de Bolzano}, el
+\emph{teorema del valor intermedio} y, finalmente, la \emph{continuidad
+uniforme} con el teorema de Heine--Cantor. Todos ellos descansan, en última
+instancia, sobre la propiedad de completitud de $\R$, que aquí interviene a
+través del teorema de Bolzano--Weierstrass (Capítulo~III).
+
+Recordamos primero, como herramientas ya disponibles, tres resultados que se
+usan repetidamente en las demostraciones que siguen.
+
+\begin{proposicion}[Caracterización de la continuidad por sucesiones]\label{prop:contsuc}
+Sea $f$ continua en un punto $c$ y sea $\sucesion{x_n}$ una sucesión de puntos
+del dominio de $f$ tal que $\ds\lim_{n\to\infty}x_n=c$. Entonces
+\[
+\lim_{n\to\infty}f(x_n)=f(c).
+\]
+\end{proposicion}
+
+\enlibro{Libro: Cap.~VI, \S\,6.1 (L\'imite de una funci\'on), p\'ag.~190.
+(Proposici\'on 6.4 del libro, aplicada a la definici\'on de continuidad
+$\lim_{x\to c}f(x)=f(c)$.)}
+
+\begin{proposicion}[Bolzano--Weierstrass]\label{prop:bwc}
+Toda sucesión acotada de números reales contiene una subsucesión convergente.
+\end{proposicion}
+
+\enlibro{Libro: Cap.~III, \S\,3.9, p\'ag.~125. (Teorema 3.30 del libro; su
+demostraci\'on por bisecci\'on figura en la secci\'on de Sucesiones.)}
+
+\begin{proposicion}[Conservación del signo]\label{prop:signo}
+Sea $f$ continua en un punto $x_0$ y supongamos $a<f(x_0)<b$. Entonces existe
+$\delta>0$ tal que, para todo $x$ del dominio de $f$ con $\abs{x-x_0}<\delta$, se
+verifica $a<f(x)<b$. En particular, si $f(x_0)>0$ existe un entorno de $x_0$ en
+el que $f$ es positiva, y si $f(x_0)<0$ existe un entorno en el que $f$ es
+negativa.
+\end{proposicion}
+
+\enlibro{Libro: Cap.~VI, \S\,6.5 (Funciones continuas), p\'ag.~202.
+(Proposici\'on 6.22.a del libro.)}
+
+% ==========================================================================
+\subsection{T8. Toda función continua en un cerrado es acotada}
+% ==========================================================================
+
+Una función $f:A\to\R$ se dice \emph{acotada} si su imagen
+$\{f(x):x\in A\}$ es un conjunto acotado, es decir, si existe $K>0$ tal que
+$\abs{f(x)}\le K$ para todo $x\in A$.
+
+\begin{teorema}[De acotación]\label{teo:acotacion}
+Si $f$ es continua en el intervalo cerrado $[a,b]$, entonces $f$ es acotada en
+$[a,b]$.
+\end{teorema}
+
+\enlibro{Libro: Cap.~VI, \S\,6.6 (Funciones continuas en un intervalo cerrado),
+p\'ag.~207. (Teorema 6.25 del libro.)}
+
+\begin{demostracion}
+Razonamos por el absurdo: supongamos que $f$ \emph{no} es acotada en $[a,b]$.
+Entonces, dado cualquier número $M>0$, no puede ser $\abs{f(x)}\le M$ para todo
+$x\in[a,b]$; luego existe al menos un punto $x\in[a,b]$ tal que
+\[
+\abs{f(x)}>M.
+\]
+
+Apliquemos esto sucesivamente con $M=1,2,3,\dots$: para cada $n\in\N$ elegimos un
+punto $x_n\in[a,b]$ tal que
+\[
+\abs{f(x_n)}>n\qquad\text{para todo } n\in\N. \tag{1}
+\]
+Obtenemos así una sucesión $\sucesion{x_n}$ contenida en $[a,b]$.
+
+Como todos los $x_n$ pertenecen a $[a,b]$, se tiene $a\le x_n\le b$ para todo
+$n$, de modo que $\sucesion{x_n}$ es una sucesión \emph{acotada}. Por la
+Proposición~\ref{prop:bwc} (Bolzano--Weierstrass), existe una subsucesión
+convergente $(x_{n_k})_{k\in\N}$, digamos
+\[
+\lim_{k\to\infty}x_{n_k}=c.
+\]
+Como $a\le x_{n_k}\le b$ para todo $k$, pasando al límite resulta $a\le c\le b$,
+o sea $c\in[a,b]$; en particular $f(c)$ está definido. Siendo $f$ continua en
+$c$, la Proposición~\ref{prop:contsuc} asegura que
+\[
+\lim_{k\to\infty}f(x_{n_k})=f(c).
+\]
+Por lo tanto $(f(x_{n_k}))_{k\in\N}$ es una sucesión \emph{convergente} y, en
+consecuencia, acotada (toda sucesión convergente es acotada, Proposición~3.4 del
+libro): existe $L>0$ con $\abs{f(x_{n_k})}\le L$ para todo $k$.
+
+Pero esto es incompatible con $(1)$. En efecto, de $(1)$, aplicada a los índices
+$n_k$, se sigue
+\[
+\abs{f(x_{n_k})}>n_k\ge k\qquad\text{para todo } k\in\N,
+\]
+puesto que $n_k\ge k$ por ser $\mathbf{n}$ estrictamente creciente. Así
+$\abs{f(x_{n_k})}\to\infty$, en contra de que esté acotada por $L$. Esta
+contradicción provino de suponer que $f$ no era acotada. Por lo tanto $f$ es
+acotada en $[a,b]$.
+\end{demostracion}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1]
+  \draw[-{Stealth}] (-0.3,0) -- (9,0) node[right]{$x$};
+  \draw[-{Stealth}] (0,-1.5) -- (0,2.3) node[above]{$y$};
+  % cotas horizontales
+  \draw[dashed] (0,1.7) -- (8.2,1.7) node[right]{$K$};
+  \draw[dashed] (0,-1.2) -- (8.2,-1.2) node[right]{$-K$};
+  % grafica continua dentro de la banda
+  \draw[very thick,domain=1:7.6,smooth,samples=120,variable=\x]
+       plot (\x,{1.05*sin(120*\x)+0.25});
+  % extremos del intervalo
+  \draw (1,0.08)--(1,-0.08) node[below]{$a$};
+  \draw (7.6,0.08)--(7.6,-0.08) node[below]{$b$};
+\end{tikzpicture}
+\caption{Una función continua sobre el cerrado $[a,b]$ no puede escaparse a
+infinito: su gráfica queda atrapada en una banda horizontal $-K\le y\le K$.}
+\end{figure}
+
+% ==========================================================================
+\subsection{T9. Existencia de máximo y mínimo}
+% ==========================================================================
+
+\begin{teorema}[De los extremos (Weierstrass)]\label{teo:maxmin}
+Toda función continua en un intervalo cerrado $[a,b]$ alcanza un máximo y un
+mínimo en $[a,b]$; es decir, existen $x_0,x_1\in[a,b]$ tales que
+\[
+f(x_0)\le f(x)\le f(x_1)\qquad\text{para todo } x\in[a,b].
+\]
+\end{teorema}
+
+\enlibro{Libro: Cap.~VI, \S\,6.6, p\'ag.~208. (Teorema 6.26 del libro.)}
+
+\begin{demostracion}
+Al ser $f$ continua en $[a,b]$, por el Teorema~\ref{teo:acotacion} su imagen
+\[
+\operatorname{Im}(f)=\{f(x):x\in[a,b]\}
+\]
+es un conjunto acotado (inferior y superiormente) y no vacío. Por la propiedad de
+completitud de $\R$ existen entonces
+\[
+m=\inf\operatorname{Im}(f),\qquad M=\sup\operatorname{Im}(f).
+\]
+Probaremos que el supremo $M$ se \emph{alcanza}, esto es, que existe
+$x_1\in[a,b]$ con $f(x_1)=M$; el caso del mínimo es enteramente análogo.
+
+Supongamos, por el absurdo, que no existe tal $x_1$, o sea que $f(x)\neq M$ para
+todo $x\in[a,b]$. Como $M$ es cota superior de la imagen, será entonces
+$f(x)<M$, y por lo tanto $M-f(x)>0$, para todo $x\in[a,b]$. Definimos
+\[
+g(x)=\frac{1}{M-f(x)},\qquad x\in[a,b].
+\]
+Esta función está bien definida (el denominador nunca se anula) y es continua en
+$[a,b]$: en efecto, $M-f(x)$ es continua por ser diferencia de funciones
+continuas, no se anula, y el cociente de funciones continuas con denominador no
+nulo es continuo (Proposición 6.22.b del libro). Por el
+Teorema~\ref{teo:acotacion} aplicado a $g$, esta es acotada; en particular
+existe $K>0$ tal que
+\[
+g(x)=\frac{1}{M-f(x)}\le K\qquad\text{para todo } x\in[a,b].
+\]
+Como $M-f(x)>0$, de aquí deducimos $M-f(x)\ge\tfrac{1}{K}$, es decir
+\[
+f(x)\le M-\frac{1}{K}\qquad\text{para todo } x\in[a,b].
+\]
+Esto dice que $M-\tfrac{1}{K}$ es cota superior de $\operatorname{Im}(f)$; pero
+$M-\tfrac{1}{K}<M$, lo cual contradice que $M$ es la \emph{menor} de las cotas
+superiores. La contradicción proviene de suponer que $M$ no se alcanza; luego
+existe $x_1\in[a,b]$ con $f(x_1)=M$. Siendo $M=\sup\operatorname{Im}(f)$ una cota
+superior, se tiene $f(x)\le M=f(x_1)$ para todo $x\in[a,b]$: $x_1$ es un máximo.
+
+Razonando de igual modo con la función auxiliar
+\[
+h(x)=\frac{1}{f(x)-m},
+\]
+se prueba que existe $x_0\in[a,b]$ con $f(x_0)=m=\inf\operatorname{Im}(f)$, y por
+lo tanto $f(x_0)\le f(x)$ para todo $x\in[a,b]$: $x_0$ es un mínimo.
+\end{demostracion}
+
+\begin{observacion}
+La hipótesis de que el intervalo sea \emph{cerrado} es esencial. La función
+continua $f(x)=1/x$ en el intervalo \emph{abierto} $(0,1]$ no es acotada
+superiormente y no alcanza máximo; y $f(x)=x$ en $(0,1)$ no alcanza ni máximo ni
+mínimo. Sin la clausura del intervalo, el argumento anterior se viene abajo
+porque ya no se dispone del Teorema~\ref{teo:acotacion}.
+\end{observacion}
+
+% ==========================================================================
+\subsection{T10. Teorema de Bolzano}
+% ==========================================================================
+
+\begin{teorema}[De Bolzano]\label{teo:bolzano}
+Sea $f$ una función continua en $[a,b]$ tal que $f(a)<0$ y $f(b)>0$. Entonces
+existe $c\in(a,b)$ tal que $f(c)=0$.
+\end{teorema}
+
+\enlibro{Libro: Cap.~VI, \S\,6.6, p\'ag.~210. (Teorema 6.27 del libro.)}
+
+\begin{demostracion}
+La idea geométrica es transparente: si un punto de la gráfica de una función
+continua está por debajo del eje de abscisas y otro está por encima, entonces la
+gráfica debe cortar al eje en algún punto intermedio. Para demostrarlo,
+consideremos el conjunto
+\[
+A=\{x\in[a,b]:f(x)<0\}.
+\]
+Este conjunto está acotado superiormente por $b$ (si $x\in A$, en particular
+$x\in[a,b]$, luego $x\le b$) y es no vacío (pues $f(a)<0$, de modo que $a\in A$).
+Por la completitud de $\R$ existe
+\[
+c=\sup A.
+\]
+Como $A\subseteq[a,b]$ y $b$ es cota superior, se tiene $a\le c\le b$, o sea
+$c\in[a,b]$. Afirmamos que $f(c)=0$; para verlo descartamos por absurdo las dos
+desigualdades posibles.
+
+\medskip
+\noindent\emph{No puede ser $f(c)<0$.} Si fuera $f(c)<0$, por la
+Proposición~\ref{prop:signo} (conservación del signo) existiría $\delta>0$ tal
+que $f(x)<0$ para todo $x\in(c-\delta,c+\delta)\cap[a,b]$. En particular
+$c<b$ (pues $f(b)>0$), de modo que podemos elegir un punto $x_1$ con
+$c<x_1<c+\delta$ y $x_1\in[a,b]$. Para ese $x_1$ sería $f(x_1)<0$, luego
+$x_1\in A$ con $x_1>c$, lo que contradice que $c$ es cota superior de $A$.
+
+\medskip
+\noindent\emph{No puede ser $f(c)>0$.} Si fuera $f(c)>0$, de nuevo por la
+Proposición~\ref{prop:signo} existiría $\delta>0$ tal que $f(x)>0$ para todo
+$x\in(c-\delta,c+\delta)\cap[a,b]$. En particular $c>a$ (pues $f(a)<0$); elijamos
+un número $x_2$ con $c-\delta<x_2<c$. Como $x_2<c=\sup A$ y $c$ es la
+\emph{menor} cota superior, $x_2$ no es cota superior de $A$, así que existe
+$x_3\in A$ con $x_2<x_3\le c$. Pero entonces, por un lado $f(x_3)<0$ (por ser
+$x_3\in A$) y, por otro, $f(x_3)>0$ (por estar $x_3\in(c-\delta,c+\delta)$),
+absurdo.
+
+\medskip
+Descartadas ambas posibilidades, queda $f(c)=0$. Finalmente, como $f(a)<0$ y
+$f(b)>0$, es $c\neq a$ y $c\neq b$; por lo tanto $c\in(a,b)$.
+\end{demostracion}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1]
+  \draw[-{Stealth}] (-0.3,0) -- (9,0) node[right]{$x$};
+  \draw[-{Stealth}] (0,-1.6) -- (0,2) node[above]{$y$};
+  % grafica que cruza el eje x
+  \draw[very thick,domain=1:7.8,smooth,samples=120,variable=\x]
+       plot (\x,{0.45*(\x-1)*sin(60*(\x-1))-1.0+0.28*(\x-1)});
+  % puntos a y b
+  \draw (1,0.08)--(1,-0.08);
+  \node[below] at (1,-0.12){$a$};
+  \draw (7.8,0.08)--(7.8,-0.08);
+  \node[below] at (7.8,-0.12){$b$};
+  % marcar f(a)<0 y f(b)>0
+  \fill (1,{0.45*0*sin(0)-1.0+0}) circle (1.4pt);
+  \node[left] at (1,-1.0){$f(a)$};
+  % raiz c
+  \fill (3.0,0) circle (1.6pt);
+  \node[above right] at (3.0,0.05){$c$};
+\end{tikzpicture}
+\caption{Teorema de Bolzano: una gráfica continua que pasa de valores negativos
+a positivos corta necesariamente al eje $x$ en un punto $c$, donde $f(c)=0$.}
+\end{figure}
+
+% ==========================================================================
+\subsection{T11. Teorema del valor intermedio}
+% ==========================================================================
+
+\begin{teorema}[Del valor intermedio]\label{cor:vi}
+Sea $f$ una función continua en $[a,b]$ con $f(a)\neq f(b)$, y sea $d$ un número
+cualquiera comprendido entre $f(a)$ y $f(b)$. Entonces existe $c\in(a,b)$ tal que
+$f(c)=d$.
+\end{teorema}
+
+\enlibro{Libro: Cap.~VI, \S\,6.6, p\'ag.~210. (Corolario 6.28 del libro, teorema
+del valor intermedio.)}
+
+\begin{demostracion}
+Supongamos primero $f(a)<f(b)$, de modo que $f(a)<d<f(b)$. Consideremos la
+función auxiliar
+\[
+g(x)=f(x)-d,\qquad x\in[a,b].
+\]
+Es continua en $[a,b]$ por ser diferencia de $f$ (continua) y la constante $d$.
+Además
+\[
+g(a)=f(a)-d<0\qquad\text{y}\qquad g(b)=f(b)-d>0,
+\]
+precisamente porque $f(a)<d<f(b)$. Estamos pues en las hipótesis del
+Teorema~\ref{teo:bolzano} de Bolzano aplicado a $g$: existe $c\in(a,b)$ tal que
+$g(c)=0$, es decir $f(c)-d=0$, o sea $f(c)=d$.
+
+Si en cambio $f(b)<f(a)$, basta aplicar lo anterior a la función $-f$ (también
+continua), o equivalentemente considerar $g(x)=d-f(x)$, que cumple $g(a)<0<g(b)$;
+de nuevo el Teorema~\ref{teo:bolzano} provee $c\in(a,b)$ con $f(c)=d$.
+\end{demostracion}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1]
+  \draw[-{Stealth}] (-0.3,0) -- (9,0) node[right]{$x$};
+  \draw[-{Stealth}] (0,-0.3) -- (0,3) node[above]{$y$};
+  % grafica creciente-oscilante de f(a) a f(b)
+  \draw[very thick,domain=1:7.8,smooth,samples=120,variable=\x]
+       plot (\x,{0.35*(\x-1)+0.45+0.35*sin(90*(\x-1))});
+  % nivel y = d
+  \draw[dashed] (0,1.6) -- (8.2,1.6) node[right]{$y=d$};
+  % extremos
+  \draw (1,0.08)--(1,-0.08) node[below]{$a$};
+  \draw (7.8,0.08)--(7.8,-0.08) node[below]{$b$};
+  \node[left] at (0,0.45){$f(a)$};
+  \node[left] at (0,2.78){$f(b)$};
+  % un punto c donde la curva cruza y=d
+  \fill (3.05,1.6) circle (1.6pt);
+  \draw[dashed] (3.05,1.6)--(3.05,0);
+  \node[below] at (3.05,-0.02){$c$};
+\end{tikzpicture}
+\caption{Valor intermedio: si $d$ está entre $f(a)$ y $f(b)$, la recta horizontal
+$y=d$ corta a la gráfica continua en algún punto de abscisa $c\in(a,b)$.}
+\end{figure}
+
+% ==========================================================================
+\subsection{T23. Continuidad uniforme: teorema de Heine--Cantor}
+% ==========================================================================
+
+\begin{definicion}[Continuidad uniforme]\label{def:unif}
+Sea $f:A\to\R$. Se dice que $f$ es \emph{uniformemente continua} en $A$ si para
+cada $\varepsilon>0$ existe $\delta>0$ tal que, para todo par de puntos
+$x,x'\in A$,
+\[
+\abs{x-x'}<\delta\ \Longrightarrow\ \abs{f(x)-f(x')}<\varepsilon.
+\]
+La diferencia con la continuidad ordinaria es que aquí el mismo $\delta$ sirve
+\emph{simultáneamente} para todos los puntos de $A$: no depende del punto, sólo
+de $\varepsilon$.
+\end{definicion}
+
+\enlibro{Libro: Cap.~VI, \S\,6.7 (Continuidad uniforme), p\'ag.~213.
+(Definici\'on del libro; la negaci\'on aparece como la f\'ormula (12) de esa
+secci\'on.)}
+
+\begin{observacion}
+Negar la continuidad uniforme equivale a afirmar: \emph{existe} $\varepsilon_0>0$
+tal que, cualquiera sea $\delta>0$, hay puntos $x,x'\in A$ con $\abs{x-x'}<\delta$
+y, sin embargo, $\abs{f(x)-f(x')}\ge\varepsilon_0$. Esta es la forma que usaremos
+en la demostración del teorema siguiente.
+\end{observacion}
+
+\begin{teorema}[Heine--Cantor]\label{teo:heinecantor}
+Si $f$ es continua en el intervalo cerrado $[a,b]$, entonces $f$ es
+uniformemente continua en $[a,b]$.
+\end{teorema}
+
+\enlibro{Libro: Cap.~VI, \S\,6.7, p\'ag.~214. (Teorema 6.31 del libro,
+Heine--Cantor.)}
+
+\begin{demostracion}
+Razonamos por el absurdo: supongamos que $f$ \emph{no} es uniformemente continua
+en $[a,b]$. Por la observación anterior, existe entonces un $\varepsilon_0>0$ tal
+que, para todo $\delta>0$, hay puntos de $[a,b]$ a distancia menor que $\delta$
+cuyas imágenes difieren al menos en $\varepsilon_0$.
+
+Apliquemos esto con $\delta=\tfrac1n$, $n\in\N$: para cada $n$ existen
+$x_n,x_n'\in[a,b]$ tales que
+\[
+\abs{x_n-x_n'}<\frac1n \tag{2}
+\]
+y, no obstante,
+\[
+\abs{f(x_n)-f(x_n')}\ge\varepsilon_0. \tag{3}
+\]
+Obtenemos así dos sucesiones $\sucesion{x_n}$ y $\sucesion{x_n'}$ contenidas en
+$[a,b]$.
+
+\medskip
+\noindent\emph{Extracción de una subsucesión convergente.}
+Como $\sucesion{x_n}$ está contenida en $[a,b]$, es acotada; por la
+Proposición~\ref{prop:bwc} (Bolzano--Weierstrass) admite una subsucesión
+convergente $(x_{n_k})_{k\in\N}$, digamos
+\[
+\lim_{k\to\infty}x_{n_k}=c. \tag{4}
+\]
+Como $a\le x_{n_k}\le b$ para todo $k$, pasando al límite $c\in[a,b]$.
+
+\medskip
+\noindent\emph{La subsucesión $(x_{n_k}')$ tiene el mismo límite.} Afirmamos que
+\[
+\lim_{k\to\infty}x_{n_k}'=c. \tag{5}
+\]
+En efecto, por la desigualdad triangular y por $(2)$,
+\[
+\abs{x_{n_k}'-c}\le\abs{x_{n_k}'-x_{n_k}}+\abs{x_{n_k}-c}
+<\frac{1}{n_k}+\abs{x_{n_k}-c}
+\le\frac1k+\abs{x_{n_k}-c},
+\]
+donde se usó $n_k\ge k$. Dado $\varepsilon>0$, sea $k_1$ tal que
+$\tfrac1k<\tfrac{\varepsilon}{2}$ para $k\ge k_1$, y, por $(4)$, sea $k_2$ tal que
+$\abs{x_{n_k}-c}<\tfrac{\varepsilon}{2}$ para $k\ge k_2$. Entonces, para
+$k\ge k_0=\max\{k_1,k_2\}$,
+\[
+\abs{x_{n_k}'-c}<\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon,
+\]
+lo que prueba $(5)$.
+
+\medskip
+\noindent\emph{Contradicción.}
+Siendo $f$ continua en $c\in[a,b]$, las relaciones $(4)$ y $(5)$ junto con la
+Proposición~\ref{prop:contsuc} dan
+\[
+\lim_{k\to\infty}f(x_{n_k})=f(c)\qquad\text{y}\qquad
+\lim_{k\to\infty}f(x_{n_k}')=f(c),
+\]
+de donde
+\[
+\lim_{k\to\infty}\bigl(f(x_{n_k})-f(x_{n_k}')\bigr)=f(c)-f(c)=0.
+\]
+Pero esto es imposible: aplicando $(3)$ a los índices $n_k$ se tiene
+$\abs{f(x_{n_k})-f(x_{n_k}')}\ge\varepsilon_0>0$ para todo $k$, de modo que la
+diferencia no puede tender a $0$. La contradicción provino de suponer que $f$ no
+era uniformemente continua. Por lo tanto $f$ es uniformemente continua en
+$[a,b]$.
+\end{demostracion}
+
+\begin{observacion}
+La clausura del intervalo vuelve a ser esencial. La función $f(x)=1/x$ es
+continua en $(0,1]$ pero no uniformemente continua allí: tomando
+$x_n=\tfrac1n$ y $x_n'=\tfrac{1}{2n}$ se tiene $\abs{x_n-x_n'}=\tfrac{1}{2n}\to0$,
+mientras que $\abs{f(x_n)-f(x_n')}=\abs{n-2n}=n\to\infty$. Es justamente la
+compacidad de $[a,b]$ (vía Bolzano--Weierstrass) lo que impide este fenómeno.
+\end{observacion}

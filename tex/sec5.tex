@@ -1,0 +1,432 @@
+\section{Integraci\'on}
+
+En esta secci\'on desarrollamos cuatro resultados centrales de la teor\'ia de la
+integral de Riemann, tal como se construye en el Cap\'itulo~VIII del libro de Noriega
+(\emph{La Integral Definida}): el criterio $\varepsilon$--particiones de
+integrabilidad, la integrabilidad de $\abs{f}$, la integrabilidad de las funciones
+continuas y, finalmente, el Teorema Fundamental del C\'alculo junto con la regla de
+Barrow. Todos ellos descansan, en \'ultima instancia, sobre las nociones de
+\emph{suma inferior} y \emph{suma superior} y sobre la propiedad de completitud de
+$\R$ (existencia de supremo e \'infimo). Conviene, por ello, recordar primero esas
+definiciones.
+
+% ==========================================================================
+\subsection{T20. Condici\'on necesaria y suficiente de integrabilidad}
+% ==========================================================================
+
+A lo largo de toda la secci\'on, $f\colon[a,b]\to\R$ designa una funci\'on
+\emph{acotada} (con $a<b$). Recordamos las definiciones b\'asicas del par\'agrafo
+$8.1$ del libro.
+
+\begin{definicion}[Partici\'on]\label{def:particion}
+Una \emph{partici\'on} de $[a,b]$ es una familia finita
+$\pi=\{t_0,t_1,\dots,t_n\}$ de puntos tales que
+\[
+a=t_0<t_1<t_2<\cdots<t_{n-1}<t_n=b .
+\]
+Cada partici\'on determina los subintervalos $[t_{i-1},t_i]$, $1\le i\le n$. Decimos
+que $\pi$ es \emph{m\'as fina} que otra partici\'on $\pi'$ si $\pi'\subseteq\pi$ (todo
+punto de $\pi'$ es punto de $\pi$).
+\end{definicion}
+
+\enlibro{Libro: Cap.~VIII, \S\,8.1 (Funciones integrables), p\'ag.~254--255.
+(Definiciones 8.1 y 8.3 del libro.)}
+
+\begin{definicion}[Sumas inferior y superior]\label{def:sumas}
+Sea $f\colon[a,b]\to\R$ acotada y sea $\pi=\{t_0,\dots,t_n\}$ una partici\'on de
+$[a,b]$. Para cada $i$, $1\le i\le n$, definimos
+\[
+m_i=\inf\{f(x):x\in[t_{i-1},t_i]\},\qquad
+M_i=\sup\{f(x):x\in[t_{i-1},t_i]\}.
+\]
+Llamamos \emph{suma inferior} y \emph{suma superior} de $f$ correspondientes a $\pi$
+a los n\'umeros
+\[
+s_\pi(f)=\sum_{i=1}^{n} m_i\,(t_i-t_{i-1}),
+\qquad
+S_\pi(f)=\sum_{i=1}^{n} M_i\,(t_i-t_{i-1}).
+\]
+\end{definicion}
+
+\enlibro{Libro: Cap.~VIII, \S\,8.1, p\'ag.~255. (Definici\'on 8.2 del libro.)}
+
+\par\noindent\emph{Nota:} al exigir s\'olo que $f$ sea acotada (y no continua) puede
+no existir un m\'aximo ni un m\'inimo de $f$ sobre cada $[t_{i-1},t_i]$, pero el
+conjunto $\{f(x):x\in[t_{i-1},t_i]\}$ es no vac\'io y acotado, de modo que su \'infimo
+$m_i$ y su supremo $M_i$ existen siempre. Geom\'etricamente, $s_\pi(f)$ y $S_\pi(f)$
+miden el \'area total de los rect\'angulos inscriptos y circunscriptos a la
+gr\'afica de $f$ (figura~\ref{fig:riemann}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.95]
+  % --- suma inferior ---
+  \begin{scope}
+    \foreach \i in {0,1,2,3}{
+      \fill[gray!25] (\i,0) rectangle ({\i+1},{0.5+1.4*sqrt(\i)});
+    }
+    \foreach \i in {0,1,2,3}{
+      \draw[gray!60] (\i,0) rectangle ({\i+1},{0.5+1.4*sqrt(\i)});
+    }
+    \draw[->] (-0.2,0) -- (4.6,0) node[right]{$x$};
+    \draw[->] (0,-0.2) -- (0,4) node[above]{$y$};
+    \draw[thick,blue] plot[domain=0:4,samples=80] (\x,{0.5+1.4*sqrt(\x)});
+    \foreach \i/\lab in {0/{t_0},1/{t_1},2/{t_2},3/{t_3},4/{t_4}}{
+      \draw (\i,0.06) -- (\i,-0.06) node[below,font=\scriptsize]{$\lab$};
+    }
+    \node[font=\small] at (2,-0.9) {suma inferior $s_\pi(f)$};
+  \end{scope}
+  % --- suma superior ---
+  \begin{scope}[xshift=6cm]
+    \foreach \i in {0,1,2,3}{
+      \fill[blue!12] (\i,0) rectangle ({\i+1},{0.5+1.4*sqrt(\i+1)});
+    }
+    \foreach \i in {0,1,2,3}{
+      \draw[blue!50] (\i,0) rectangle ({\i+1},{0.5+1.4*sqrt(\i+1)});
+    }
+    \draw[->] (-0.2,0) -- (4.6,0) node[right]{$x$};
+    \draw[->] (0,-0.2) -- (0,4) node[above]{$y$};
+    \draw[thick,blue] plot[domain=0:4,samples=80] (\x,{0.5+1.4*sqrt(\x)});
+    \foreach \i/\lab in {0/{t_0},1/{t_1},2/{t_2},3/{t_3},4/{t_4}}{
+      \draw (\i,0.06) -- (\i,-0.06) node[below,font=\scriptsize]{$\lab$};
+    }
+    \node[font=\small] at (2,-0.9) {suma superior $S_\pi(f)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Para una misma partici\'on, $s_\pi(f)$ aproxima el \'area por defecto y
+$S_\pi(f)$ por exceso; siempre $s_\pi(f)\le S_\pi(f)$.}
+\label{fig:riemann}
+\end{figure}
+
+El conjunto $\{s_\pi(f):\pi \text{ partici\'on de }[a,b]\}$ es no vac\'io y acotado
+superiormente (toda suma inferior es menor o igual que toda suma superior), luego tiene
+supremo; an\'alogamente, el conjunto de las sumas superiores tiene \'infimo. Esto da
+sentido a la siguiente definici\'on.
+
+\begin{definicion}[Integral inferior y superior; integrabilidad]\label{def:integrable}
+Sea $f\colon[a,b]\to\R$ acotada. Llamamos \emph{integral inferior} e \emph{integral
+superior} de $f$ sobre $[a,b]$, respectivamente, a
+\[
+\underline{\int_a^b} f
+   =\sup\{s_\pi(f):\pi \text{ partici\'on de }[a,b]\},
+\qquad
+\overline{\int_a^b} f
+   =\inf\{S_\pi(f):\pi \text{ partici\'on de }[a,b]\}.
+\]
+Decimos que $f$ es \emph{integrable} sobre $[a,b]$ si ambas coinciden, y en tal caso a
+ese valor com\'un lo llamamos \emph{integral} de $f$ y lo denotamos $\int_a^b f$ (o
+$\int_a^b f(x)\,dx$).
+\end{definicion}
+
+\enlibro{Libro: Cap.~VIII, \S\,8.1, p\'ag.~257--258. (Definiciones 8.6 y 8.7 del
+libro.)}
+
+Usaremos dos hechos elementales, demostrados en el libro inmediatamente antes del
+criterio:
+\begin{itemize}[nosep,left=0pt]
+\item \emph{(Monoton\'ia respecto del refinamiento.)} Si $\pi$ es m\'as fina que
+$\pi'$, entonces $s_{\pi'}(f)\le s_\pi(f)$ y $S_\pi(f)\le S_{\pi'}(f)$: al afinar, las
+sumas inferiores crecen y las superiores decrecen. (Proposici\'on~8.4, p\'ag.~255--256.)
+\item \emph{(Toda suma inferior $\le$ toda suma superior.)} Para particiones
+cualesquiera $\pi,\tau$ es $s_\pi(f)\le S_\tau(f)$; en consecuencia
+$\underline{\int_a^b} f\le \overline{\int_a^b} f$. (Proposici\'on~8.5, p\'ag.~257.)
+\end{itemize}
+
+\begin{teorema}[Criterio de integrabilidad de Riemann]\label{teo:criterio}
+Sea $f\colon[a,b]\to\R$ acotada. Entonces $f$ es integrable sobre $[a,b]$ si y s\'olo
+si para todo $\varepsilon>0$ existe una partici\'on $\pi$ de $[a,b]$ tal que
+\[
+S_\pi(f)-s_\pi(f)<\varepsilon .
+\]
+\end{teorema}
+
+\enlibro{Libro: Cap.~VIII, \S\,8.1, p\'ag.~260--261. (Proposici\'on 8.8 del libro.)}
+
+\begin{demostracion}
+$(\Rightarrow)$ Supongamos que $f$ es integrable, es decir
+\[
+\underline{\int_a^b} f=\overline{\int_a^b} f=\int_a^b f,
+\]
+y sea $\varepsilon>0$ arbitrario. Como $\int_a^b f=\underline{\int_a^b} f=
+\sup\{s_\pi(f)\}$, por la propiedad caracter\'istica del supremo existe una partici\'on
+$\pi_1$ tal que
+\[
+\int_a^b f-\frac{\varepsilon}{2}<s_{\pi_1}(f).
+\]
+An\'alogamente, como $\int_a^b f=\overline{\int_a^b} f=\inf\{S_\pi(f)\}$, por la
+propiedad del \'infimo existe una partici\'on $\pi_2$ tal que
+\[
+S_{\pi_2}(f)<\int_a^b f+\frac{\varepsilon}{2}.
+\]
+Sea $\pi=\pi_1\cup\pi_2$; entonces $\pi$ es m\'as fina que $\pi_1$ y que $\pi_2$, de
+modo que, por la monoton\'ia respecto del refinamiento (Proposici\'on~8.4),
+\[
+s_{\pi_1}(f)\le s_\pi(f)\qquad\text{y}\qquad S_\pi(f)\le S_{\pi_2}(f).
+\]
+Combinando estas desigualdades,
+\[
+S_\pi(f)-s_\pi(f)\le S_{\pi_2}(f)-s_{\pi_1}(f)
+   <\Bigl(\int_a^b f+\tfrac{\varepsilon}{2}\Bigr)
+    -\Bigl(\int_a^b f-\tfrac{\varepsilon}{2}\Bigr)=\varepsilon,
+\]
+que es lo que quer\'iamos.
+
+$(\Leftarrow)$ Rec\'iprocamente, supongamos que para todo $\varepsilon>0$ existe una
+partici\'on $\pi$ con $S_\pi(f)-s_\pi(f)<\varepsilon$. Como
+$s_\pi(f)\le\underline{\int_a^b} f\le\overline{\int_a^b} f\le S_\pi(f)$
+(por definici\'on de supremo e \'infimo y por la Proposici\'on~8.5), resulta, para ese
+$\pi$,
+\[
+0\le \overline{\int_a^b} f-\underline{\int_a^b} f\le S_\pi(f)-s_\pi(f)<\varepsilon .
+\]
+Como esto vale para todo $\varepsilon>0$, el n\'umero no negativo
+$\overline{\int_a^b} f-\underline{\int_a^b} f$ es menor que cualquier positivo, luego es
+nulo:
+\[
+\underline{\int_a^b} f=\overline{\int_a^b} f.
+\]
+Por la Definici\'on~\ref{def:integrable}, $f$ es integrable sobre $[a,b]$.
+\end{demostracion}
+
+% ==========================================================================
+\subsection{T21. Si $f$ es integrable, $\abs{f}$ es integrable}
+% ==========================================================================
+
+La idea, que se apoya directamente en el criterio anterior, es que la oscilaci\'on de
+$\abs{f}$ sobre cada subintervalo no supera la de $f$. En s\'imbolos, si sobre
+$[t_{i-1},t_i]$ llamamos $m_i,M_i$ al \'infimo y supremo de $f$ y $m_i',M_i'$ a los de
+$\abs{f}$, probaremos que $M_i'-m_i'\le M_i-m_i$.
+
+\begin{teorema}\label{teo:absint}
+Si $f$ es integrable sobre $[a,b]$, entonces $\abs{f}$ es integrable sobre $[a,b]$.
+\end{teorema}
+
+\enlibro{Libro: Cap.~VIII, \S\,8.2 (Propiedades de la integral), p\'ag.~271--272.
+(Proposici\'on 8.14 del libro.)}
+
+\begin{demostracion}
+Al ser $f$ integrable, $f$ es acotada: existe $M>0$ con $\abs{f(x)}\le M$ para todo
+$x\in[a,b]$. Entonces $\bigl|\,\abs{f(x)}\,\bigr|=\abs{f(x)}\le M$, de modo que
+$\abs{f}$ tambi\'en es acotada (con la misma cota $M$).
+
+Sea $\varepsilon>0$ arbitrario. Como $f$ es integrable, por el
+criterio~\ref{teo:criterio} existe una partici\'on $\pi=\{t_0,\dots,t_n\}$ de $[a,b]$
+tal que $S_\pi(f)-s_\pi(f)<\varepsilon$. Fijemos un subintervalo $[t_{i-1},t_i]$ y
+escribamos
+\[
+m_i=\inf_{[t_{i-1},t_i]} f,\quad M_i=\sup_{[t_{i-1},t_i]} f,\quad
+m_i'=\inf_{[t_{i-1},t_i]} \abs{f},\quad M_i'=\sup_{[t_{i-1},t_i]} \abs{f}.
+\]
+\emph{Afirmaci\'on:} $M_i'-m_i'\le M_i-m_i$. En efecto, dados $x,y\in[t_{i-1},t_i]$
+cualesquiera, de $m_i\le f(x)\le M_i$ y $m_i\le f(y)\le M_i$ se obtiene
+\[
+f(x)-f(y)\le M_i-m_i\qquad\text{y}\qquad f(y)-f(x)\le M_i-m_i,
+\]
+es decir $\abs{f(x)-f(y)}\le M_i-m_i$. Por la desigualdad triangular inversa,
+\[
+\bigl|\,\abs{f(x)}-\abs{f(y)}\,\bigr|\le \abs{f(x)-f(y)}\le M_i-m_i,
+\]
+de donde $\abs{f(x)}\le \abs{f(y)}+(M_i-m_i)$ para todos $x,y\in[t_{i-1},t_i]$.
+Fijado $y$, tomando supremo en $x$ resulta $M_i'\le \abs{f(y)}+(M_i-m_i)$, o sea
+$M_i'-(M_i-m_i)\le\abs{f(y)}$. As\'i, $M_i'-(M_i-m_i)$ es cota inferior del conjunto
+$\{\abs{f(y)}:y\in[t_{i-1},t_i]\}$, luego es menor o igual que su \'infimo:
+$M_i'-(M_i-m_i)\le m_i'$. Esto es precisamente $M_i'-m_i'\le M_i-m_i$, como
+afirmamos.
+
+Por consiguiente,
+\[
+S_\pi(\abs{f})-s_\pi(\abs{f})
+  =\sum_{i=1}^n (M_i'-m_i')(t_i-t_{i-1})
+  \le \sum_{i=1}^n (M_i-m_i)(t_i-t_{i-1})
+  =S_\pi(f)-s_\pi(f)<\varepsilon .
+\]
+Como para cada $\varepsilon>0$ hemos hallado una partici\'on $\pi$ con
+$S_\pi(\abs{f})-s_\pi(\abs{f})<\varepsilon$, el criterio~\ref{teo:criterio} asegura que
+$\abs{f}$ es integrable sobre $[a,b]$.
+\end{demostracion}
+
+% ==========================================================================
+\subsection{T22. Toda funci\'on continua es integrable}
+% ==========================================================================
+
+La demostraci\'on combina el criterio~\ref{teo:criterio} con dos resultados del
+cap\'itulo de continuidad: toda funci\'on continua en un intervalo cerrado y acotado es
+acotada y, m\'as a\'un, \emph{uniformemente continua}. Recordamos este \'ultimo, que se
+demuestra en el Cap\'itulo~VI.
+
+\begin{proposicion}[Heine--Cantor]\label{prop:heinecantor}
+Si $f\colon[a,b]\to\R$ es continua, entonces $f$ es uniformemente continua en $[a,b]$;
+es decir, para todo $\varepsilon>0$ existe $\delta>0$ tal que
+\[
+x,y\in[a,b],\ \abs{x-y}<\delta\ \Longrightarrow\ \abs{f(x)-f(y)}<\varepsilon .
+\]
+\end{proposicion}
+
+\enlibro{Libro: Cap.~VI (Funciones continuas), \S\,Continuidad uniforme, p\'ag.~214.
+(Teorema 6.31 del libro, \emph{Teorema de Heine--Cantor}; all\'i se demuestra.)}
+
+\begin{teorema}\label{teo:contint}
+Si $f\colon[a,b]\to\R$ es continua, entonces $f$ es integrable sobre $[a,b]$.
+\end{teorema}
+
+\enlibro{Libro: Cap.~VIII, \S\,8.3 (Integrabilidad de las funciones continuas),
+p\'ag.~275--276. (Teorema 8.17 del libro.)}
+
+\begin{demostracion}
+Al ser $f$ continua en $[a,b]$, $f$ es acotada (Teorema~6.25) y, por el Teorema de
+Heine--Cantor (Proposici\'on~\ref{prop:heinecantor}), $f$ es uniformemente continua en
+$[a,b]$. Luego, dado $\varepsilon>0$, existe $\delta>0$ tal que
+\[
+x,y\in[a,b],\ \abs{x-y}<\delta\ \Longrightarrow\
+\abs{f(x)-f(y)}<\frac{\varepsilon}{b-a}.
+\]
+Elijamos $n\in\N$ con $\dfrac{b-a}{n}<\delta$ y consideremos la partici\'on regular
+\[
+\pi=\{t_0,t_1,\dots,t_n\},\qquad t_i=a+i\,\frac{b-a}{n}\quad(0\le i\le n),
+\]
+de modo que $t_i-t_{i-1}=\dfrac{b-a}{n}<\delta$ para todo $i$.
+
+Como $f$ es continua en cada $[t_{i-1},t_i]$, por el teorema de Weierstrass
+(Teorema~6.26) alcanza all\'i su m\'inimo y su m\'aximo: existen
+$c_i,d_i\in[t_{i-1},t_i]$ con
+\[
+m_i=\inf_{[t_{i-1},t_i]} f=f(c_i),\qquad
+M_i=\sup_{[t_{i-1},t_i]} f=f(d_i).
+\]
+Siendo $c_i,d_i\in[t_{i-1},t_i]$, es $\abs{c_i-d_i}\le t_i-t_{i-1}<\delta$, con lo cual
+\[
+M_i-m_i=f(d_i)-f(c_i)=\abs{f(d_i)-f(c_i)}<\frac{\varepsilon}{b-a}.
+\]
+Por lo tanto,
+\[
+S_\pi(f)-s_\pi(f)=\sum_{i=1}^n (M_i-m_i)(t_i-t_{i-1})
+ <\frac{\varepsilon}{b-a}\sum_{i=1}^n (t_i-t_{i-1})
+ =\frac{\varepsilon}{b-a}\,(b-a)=\varepsilon .
+\]
+Como esta partici\'on se consigue para cada $\varepsilon>0$, el
+criterio~\ref{teo:criterio} garantiza que $f$ es integrable sobre $[a,b]$.
+\end{demostracion}
+
+% ==========================================================================
+\subsection{T24. Teorema Fundamental del C\'alculo y regla de Barrow}
+% ==========================================================================
+
+El v\'inculo entre derivada e integral se establece a trav\'es de la \emph{funci\'on
+integral}. Si $f$ es integrable sobre $[a,b]$, entonces $f$ es integrable sobre $[a,x]$
+para cada $x\in[a,b]$, y queda definida $F\colon[a,b]\to\R$,
+\[
+F(x)=\int_a^x f(t)\,dt ,
+\]
+llamada \emph{funci\'on integral} de $f$ (figura~\ref{fig:funint}). El libro prueba
+primero que $F$ es uniformemente continua; nosotros vamos directamente al resultado
+central.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.0]
+  \draw[->] (-0.2,0) -- (5.4,0) node[right]{$t$};
+  \draw[->] (0,-0.2) -- (0,3.2) node[above]{$y$};
+  \draw[thick,blue] plot[domain=0:5,samples=100]
+        (\x,{1.1+0.9*sin(\x r)+0.18*\x});
+  % área acumulada de a a x
+  \fill[gray!22,domain=0.7:3.4,variable=\x]
+        (0.7,0) -- plot[samples=60] (\x,{1.1+0.9*sin(\x r)+0.18*\x})
+        -- (3.4,0) -- cycle;
+  \draw[dashed] (0.7,0) -- (0.7,{1.1+0.9*sin(0.7 r)+0.18*0.7});
+  \draw[dashed] (3.4,0) -- (3.4,{1.1+0.9*sin(3.4 r)+0.18*3.4});
+  \draw (0.7,0.06) -- (0.7,-0.06) node[below]{$a$};
+  \draw (3.4,0.06) -- (3.4,-0.06) node[below]{$x$};
+  \node[font=\small] at (2.05,0.55) {$F(x)=\displaystyle\int_a^x f$};
+  \node[blue,font=\small] at (4.6,2.9) {$y=f(t)$};
+\end{tikzpicture}
+\caption{La funci\'on integral $F(x)$ mide el \'area acumulada bajo la gr\'afica de
+$f$ entre $a$ y $x$. El Teorema Fundamental afirma que, donde $f$ es continua,
+$F'=f$.}
+\label{fig:funint}
+\end{figure}
+
+\begin{teorema}[Teorema Fundamental del C\'alculo]\label{teo:tfc}
+Sea $f$ integrable sobre $[a,b]$ y sea $F\colon[a,b]\to\R$ definida por
+$F(x)=\int_a^x f(t)\,dt$. Si $f$ es continua en un punto $x_0\in[a,b]$, entonces $F$ es
+derivable en $x_0$ y
+\[
+F'(x_0)=f(x_0).
+\]
+En particular, si $f$ es continua en todo $[a,b]$, entonces $F$ es derivable en
+$[a,b]$ y $F'=f$.
+\end{teorema}
+
+\enlibro{Libro: Cap.~VIII, \S\,8.4 (El Teorema Fundamental del C\'alculo),
+p\'ag.~280--281. (Teorema 8.20 del libro.)}
+
+\begin{demostracion}
+Supongamos primero $x_0\in(a,b)$. Sea $\varepsilon>0$ arbitrario; como $f$ es continua
+en $x_0$, existe $\delta>0$ tal que, para $\abs{t-x_0}<\delta$, es
+$\abs{f(t)-f(x_0)}<\varepsilon$. Tomemos $h$ con $0<h<\delta$. Usando la aditividad de
+la integral respecto del intervalo (Proposici\'on~8.9), $\int_a^{x_0+h} f-\int_a^{x_0}
+f=\int_{x_0}^{x_0+h} f$, y observando que $f(x_0)=\frac{1}{h}\int_{x_0}^{x_0+h}
+f(x_0)\,dt$, se tiene
+\[
+\frac{F(x_0+h)-F(x_0)}{h}-f(x_0)
+   =\frac{1}{h}\int_{x_0}^{x_0+h} f(t)\,dt-f(x_0)
+   =\frac{1}{h}\int_{x_0}^{x_0+h}\bigl(f(t)-f(x_0)\bigr)\,dt .
+\]
+Por lo tanto, acotando el m\'odulo de la integral (recu\'erdese que $\abs{f}$ es
+integrable, T21, y que $\abs{\int g}\le\int\abs{g}$),
+\[
+\left|\frac{F(x_0+h)-F(x_0)}{h}-f(x_0)\right|
+   \le\frac{1}{h}\int_{x_0}^{x_0+h}\abs{f(t)-f(x_0)}\,dt
+   \le\frac{1}{h}\int_{x_0}^{x_0+h}\varepsilon\,dt
+   =\frac{1}{h}\,\varepsilon\,h=\varepsilon .
+\]
+De manera enteramente an\'aloga se procede con $-\delta<h<0$. En consecuencia,
+\[
+\lim_{h\to 0}\frac{F(x_0+h)-F(x_0)}{h}=f(x_0),
+\]
+es decir $F'(x_0)=f(x_0)$. Si $x_0=a$ o $x_0=b$, el mismo c\'alculo con la derivada
+lateral correspondiente da el resultado. Por \'ultimo, si $f$ es continua en todo
+$[a,b]$, lo anterior vale para cada $x_0\in[a,b]$, de donde $F'=f$.
+\end{demostracion}
+
+\par\noindent\emph{Nota:} en el libro la demostraci\'on de la
+Proposici\'on~\ref{teo:tfc} se escribe para $0<h<\delta$ (derivada por la derecha) y
+se indica que el caso $-\delta<h<0$ es an\'alogo; aqu\'i lo explicitamos del mismo
+modo. La continuidad uniforme de $F$ (Teorema~8.19, p\'ag.~279) no se usa en esta
+prueba y por eso s\'olo la mencionamos.
+
+\begin{teorema}[Regla de Barrow]\label{cor:barrow}
+Sea $f\colon[a,b]\to\R$ continua y sea $g$ una \emph{primitiva} de $f$, es decir, una
+funci\'on con $g'(x)=f(x)$ para todo $x\in[a,b]$. Entonces
+\[
+\int_a^b f(x)\,dx=g(b)-g(a).
+\]
+\end{teorema}
+
+\enlibro{Libro: Cap.~VIII, \S\,8.4, p\'ag.~281--282. (Corolario 8.21 del libro,
+\emph{Regla de Barrow}.)}
+
+\begin{demostracion}
+Consideremos la funci\'on integral $F(x)=\int_a^x f(t)\,dt$. Como $f$ es continua en
+$[a,b]$, por el Teorema Fundamental (Teorema~\ref{teo:tfc}) $F$ es derivable y
+$F'(x)=f(x)$ para todo $x\in[a,b]$. Por hip\'otesis tambi\'en $g'(x)=f(x)$, de modo que
+\[
+(F-g)'(x)=F'(x)-g'(x)=f(x)-f(x)=0\qquad\text{para todo }x\in[a,b].
+\]
+Una funci\'on con derivada id\'enticamente nula en un intervalo es constante
+(Corolario~7.12); luego existe $c\in\R$ con $F(x)-g(x)=c$ para todo $x\in[a,b]$.
+Evaluando en $x=a$ y usando $F(a)=\int_a^a f=0$,
+\[
+0-g(a)=c,\qquad\text{esto es}\qquad c=-g(a).
+\]
+Por lo tanto $F(x)=g(x)-g(a)$ para todo $x\in[a,b]$. En particular, para $x=b$,
+\[
+\int_a^b f(x)\,dx=F(b)=g(b)-g(a),
+\]
+que es lo que quer\'iamos demostrar.
+\end{demostracion}
+
+\par\noindent\emph{Nota:} la regla de Barrow reduce el c\'alculo de $\int_a^b f$ a
+hallar \emph{una} primitiva cualquiera de $f$ (dos primitivas difieren en una constante,
+Corolario~7.12). Es la herramienta con la que el libro calcula, por ejemplo,
+$\int_a^b x\,dx=\tfrac{b^2}{2}-\tfrac{a^2}{2}$ y, en general,
+$\int_a^b x^n\,dx=\tfrac{b^{n+1}-a^{n+1}}{n+1}$.

@@ -1,0 +1,21 @@
+# Libros con derechos de autor — NO publicar
+*.pdf
+!tex/main.pdf
+!tex/Demostraciones_Analisis_completo.pdf
+Ricardo J. Noriega*.pdf
+
+# Directorios de trabajo (OCR del libro, material derivado)
+work/
+work87/
+
+# Archivos auxiliares de LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# macOS
+.DS_Store

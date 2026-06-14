@@ -1,0 +1,521 @@
+\section{Completitud y el número $e$}
+
+% ====================================================================
+\subsection{T1. Existencia del ínfimo}
+% ====================================================================
+
+El libro toma la existencia del supremo como propiedad básica (axioma) de
+$\R$ y \emph{deduce} de ella la existencia del ínfimo. Recordemos primero las
+nociones duales de las de cota superior y supremo.
+
+\begin{definicion}[Cota inferior e ínfimo]
+Sea $A\subseteq\R$.
+Un número real $d$ se dice \emph{cota inferior} de $A$ si para todo $a\in A$
+es $d\le a$. Si $A$ tiene alguna cota inferior se dice \emph{acotado
+inferiormente}.
+
+Un número real $d$ se dice \emph{ínfimo} de $A$ (y se escribe $d=\inf A$) si
+cumple las dos propiedades siguientes:
+\begin{itemize}
+  \item[$I_1$)] $d$ es cota inferior de $A$;
+  \item[$I_2$)] si $k$ es cota inferior de $A$, entonces $k\le d$
+        (es decir, $d$ es la \emph{mayor} cota inferior de $A$).
+\end{itemize}
+\end{definicion}
+\enlibro{Libro: Cap.~I, \S 1.8 (Propiedad de completitud), p\'ag.~40.
+(Definiciones 1.23 y 1.24 del libro.)}
+
+\begin{observacion}[Axioma de completitud]
+Si $A$ es un conjunto de números reales, $A\subseteq\R$, no vacío y acotado
+superiormente, entonces existe
+\[
+   c=\sup A .
+\]
+Esta es la propiedad básica restante de $\R$; el libro la adopta sin
+demostración.
+\end{observacion}
+\enlibro{Libro: Cap.~I, \S 1.8, p\'ag.~39. (Propiedad de completitud del libro.)}
+
+En la demostración usaremos la caracterización $\varepsilon$ del supremo, que
+se enuncia y demuestra con todo detalle en la subsección~T2.
+
+\begin{proposicion}[Caracterización $\varepsilon$ del supremo]\label{prop:carac-sup}
+Sea $A\subseteq\R$ no vacío y acotado superiormente, y sea $c=\sup A$.
+Entonces para todo $\varepsilon>0$ existe $a\in A$ tal que $c-\varepsilon<a$.
+\end{proposicion}
+\enlibro{Libro: Cap.~I, \S 1.8, p\'ag.~39. (Proposici\'on 1.22 del libro; demostrada en T2.)}
+
+\begin{teorema}[Existencia del ínfimo]
+Sea $A\subseteq\R$ acotado inferiormente y no vacío. Entonces existe
+\[
+   d=\inf A .
+\]
+\end{teorema}
+\enlibro{Libro: Cap.~I, \S 1.8, p\'ag.~40. (Proposici\'on 1.25 del libro.)}
+
+\begin{demostracion}
+La idea del libro es \emph{reducir} la existencia del ínfimo a la del supremo,
+aplicando el axioma de completitud al conjunto de todas las cotas inferiores de
+$A$. Formamos entonces el conjunto
+\[
+   B=\{\,x\in\R : x \text{ es cota inferior de } A\,\},
+\]
+o sea, $B$ es el conjunto de todas las cotas inferiores de $A$.
+
+\medskip
+\noindent\textbf{Paso 1: $B$ es no vacío.}
+Por hipótesis $A$ es acotado inferiormente, lo que significa precisamente que
+$A$ posee alguna cota inferior; esa cota inferior es un elemento de $B$. Luego
+$B\neq\varnothing$.
+
+\medskip
+\noindent\textbf{Paso 2: $B$ es acotado superiormente.}
+Como $A\neq\varnothing$, existe algún $a\in A$. Sea $x\in B$ cualquiera;
+entonces $x$ es cota inferior de $A$ y, en particular, $x\le a$. Como esto vale
+para todo $x\in B$, el número $a$ es cota superior de $B$. Por lo tanto $B$ está
+acotado superiormente.
+
+\medskip
+\noindent\textbf{Paso 3: existe $d=\sup B$.}
+Reuniendo los Pasos 1 y 2, $B$ es no vacío y acotado superiormente. Por el
+\emph{axioma de completitud} existe
+\[
+   d=\sup B .
+\]
+
+\medskip
+\noindent\textbf{Paso 4: $d$ es la mayor cota inferior de $A$.}
+Probaremos que este $d$ satisface $I_1$ e $I_2$.
+
+\emph{Verificación de $I_2$.}
+Como $d=\sup B$, en particular $d$ es cota superior de $B$, es decir
+$d\ge x$ para todo $x\in B$. Pero los elementos de $B$ son exactamente las
+cotas inferiores de $A$; luego $d\ge k$ para toda cota inferior $k$ de $A$.
+Por consiguiente, \emph{si $d$ resultara ser cota inferior de $A$, sería
+automáticamente la mayor}. Así, todo lo que resta es probar $I_1$.
+
+\emph{Verificación de $I_1$.}
+Supongamos, por el absurdo, que $d$ \emph{no} es cota inferior de $A$. Entonces
+existe $a\in A$ con $a<d$. Pongamos
+\[
+   \varepsilon=d-a>0 .
+\]
+Como $d=\sup B$, la Proposición~\ref{prop:carac-sup} (caracterización
+$\varepsilon$ del supremo) asegura la existencia de $x\in B$ con
+\[
+   d-\varepsilon<x,
+   \qquad\text{es decir}\qquad
+   d-(d-a)<x,
+   \qquad\text{o sea}\qquad
+   a<x .
+\]
+Pero $x\in B$ significa que $x$ es cota inferior de $A$ y, en particular,
+$x\le a$. Tenemos así simultáneamente $a<x$ y $x\le a$, lo que contradice la
+tricotomía. La contradicción provino de suponer que $d$ no era cota inferior de
+$A$; por lo tanto $d$ es cota inferior de $A$, esto es, $d$ cumple $I_1$.
+
+\medskip
+De $I_1$ e $I_2$ concluimos que $d=\inf A$, lo que termina la demostración.
+\end{demostracion}
+
+\noindent\emph{Nota:} la demostración reproduce fielmente la del libro
+(Proposición 1.25), que efectivamente construye $B$ y aplica completitud; sólo
+se han explicitado los pasos intermedios y el uso de la Proposición~1.22 para
+que ``no queden dudas en el razonamiento''.
+
+% ====================================================================
+\subsection{T2. Definiciones equivalentes de supremo}
+% ====================================================================
+
+\begin{definicion}[Cota superior y supremo]
+Sea $A\subseteq\R$.
+Un número real $c$ se dice \emph{cota superior} de $A$ si para todo $a\in A$ es
+$a\le c$. Si $A$ posee alguna cota superior se dice \emph{acotado
+superiormente}.
+
+Un número real $c$ se dice \emph{supremo} de $A$ (y se escribe $c=\sup A$) si
+cumple las dos propiedades siguientes:
+\begin{itemize}
+  \item[$S_1$)] $c$ es cota superior de $A$;
+  \item[$S_2$)] si $d$ es cota superior de $A$, entonces $c\le d$
+        (es decir, $c$ es la \emph{menor} de las cotas superiores de $A$).
+\end{itemize}
+\end{definicion}
+\enlibro{Libro: Cap.~I, \S 1.8, p\'ags.~37--38.
+(Definiciones 1.20 y 1.21 del libro.)}
+
+La definición anterior describe al supremo como la \emph{mínima cota superior}.
+El siguiente teorema da una caracterización equivalente, de gran utilidad
+operativa, mediante un argumento con $\varepsilon$.
+
+\begin{teorema}[Caracterización $\varepsilon$ del supremo]
+Sea $A\subseteq\R$ acotado superiormente y no vacío. Para un número real $c$
+son equivalentes:
+\begin{itemize}
+  \item[\textup{(i)}] $c=\sup A$ (es decir, $c$ es la mínima cota superior de $A$);
+  \item[\textup{(ii)}] $c$ satisface simultáneamente:
+     \begin{itemize}
+       \item[$S_1$)] $c$ es cota superior de $A$;
+       \item[$S_2$)] para todo $\varepsilon>0$ existe $a\in A$ tal que
+                     $c-\varepsilon<a$.
+     \end{itemize}
+\end{itemize}
+\end{teorema}
+\enlibro{Libro: Cap.~I, \S 1.8, p\'ag.~39. (Proposici\'on 1.22 del libro.)}
+
+\begin{demostracion}
+Probamos las dos implicaciones.
+
+\medskip
+\noindent$(\mathrm{i})\Rightarrow(\mathrm{ii})$.
+Supongamos que $c=\sup A$. Entonces, por la propiedad $S_1$ de la definición de
+supremo, $c$ es cota superior de $A$; queda probado $S_1$ de (ii).
+
+Para ver $S_2$, sea $\varepsilon>0$ arbitrario y consideremos el número
+$c-\varepsilon$. Como $\varepsilon>0$ se tiene $c-\varepsilon<c$. Si
+$c-\varepsilon$ fuese cota superior de $A$, entonces, por ser $c$ la
+\emph{menor} cota superior, sería $c\le c-\varepsilon$, esto es
+$\varepsilon\le 0$, lo cual es falso. Por lo tanto $c-\varepsilon$ \emph{no} es
+cota superior de $A$. Que $c-\varepsilon$ no sea cota superior significa que no
+es cierto que $a\le c-\varepsilon$ para todo $a\in A$; o sea, que existe algún
+$a\in A$ con $a>c-\varepsilon$. Esto es exactamente $S_2$.
+
+\medskip
+\noindent$(\mathrm{ii})\Rightarrow(\mathrm{i})$.
+Supongamos que $c$ satisface $S_1$ y $S_2$. Por $S_1$, $c$ es cota superior de
+$A$; resta probar que es la menor.
+
+Sea $d$ una cota superior cualquiera de $A$ y supongamos, por el absurdo, que
+$d<c$. Pongamos
+\[
+   \varepsilon=c-d>0 .
+\]
+Por $S_2$ existe $a\in A$ con $c-\varepsilon<a$. Pero
+\[
+   c-\varepsilon=c-(c-d)=d,
+\]
+de modo que $d<a$. Esto contradice que $d$ sea cota superior de $A$ (que exige
+$a\le d$). La contradicción muestra que no puede ser $d<c$; luego $c\le d$.
+Como $d$ era una cota superior arbitraria, $c$ es la menor cota superior, es
+decir $c=\sup A$.
+\end{demostracion}
+
+% ====================================================================
+\subsection{T3. La sucesión $\left(1+\tfrac1n\right)^n$ y el número $e$}
+% ====================================================================
+
+El número $e$ se define como el límite de una sucesión particular. Para
+garantizar que ese límite existe el libro emplea, como lema central, el
+teorema de convergencia de las sucesiones monótonas acotadas.
+
+\begin{proposicion}[Convergencia de sucesiones monótonas acotadas]\label{prop:mon}
+Sea $(a_n)_{n\ge 1}$ una sucesión creciente.
+\begin{itemize}
+  \item[\textup{a)}] Si $(a_n)_{n\ge 1}$ es acotada, entonces es convergente, y
+        $\ds\lim_{n\to\infty}a_n=\sup\{a_n:n\in\N\}$.
+  \item[\textup{b)}] Si $(a_n)_{n\ge 1}$ no es acotada, entonces
+        $\ds\lim_{n\to\infty}a_n=+\infty$.
+\end{itemize}
+(Vale el resultado análogo, con ínfimo y $-\infty$, para sucesiones
+decrecientes.)
+\end{proposicion}
+\enlibro{Libro: Cap.~III, \S 3.5, p\'ag.~112. (Proposici\'on 3.18 del libro.)}
+
+\begin{proof}[Demostración de a)]
+Sea $A=\{a_n:n\in\N\}$ el conjunto de los valores de la sucesión. Por hipótesis
+la sucesión es acotada, luego $A$ es no vacío y acotado superiormente; por el
+axioma de completitud existe $L=\sup A$. Veamos que $a_n\to L$.
+
+Sea $\varepsilon>0$. Por la caracterización $\varepsilon$ del supremo
+(Proposición~1.22, véase T2) existe un índice $n_0$ tal que
+$a_{n_0}>L-\varepsilon$. Como la sucesión es creciente, para todo $n\ge n_0$ es
+$a_{n_0}\le a_n$, y como $L$ es cota superior de $A$ es $a_n\le L$. Por lo tanto
+\[
+   L-\varepsilon<a_{n_0}\le a_n\le L<L+\varepsilon
+   \qquad(n\ge n_0),
+\]
+de donde $\abs{a_n-L}<\varepsilon$ para todo $n\ge n_0$. Esto prueba que
+$\ds\lim_{n\to\infty}a_n=L$.
+\end{proof}
+
+\noindent\emph{Nota:} se incluyó únicamente la parte a), que es la que se usa
+para el número $e$; la prueba sigue la del libro y descansa sobre el axioma de
+completitud y la Proposición~1.22 de T2.
+
+\medskip
+Para el desarrollo binomial de la sucesión se utilizan dos resultados clásicos
+del Capítulo~I.
+
+\begin{lema}[Desigualdad de Bernoulli]\label{lem:bern}
+Si $h$ es un número real con $h>-1$, entonces para todo $n\in\N$ vale
+\[
+   (1+h)^n\ge 1+nh .
+\]
+\end{lema}
+\enlibro{Libro: Cap.~I, p\'ag.~22. (Proposici\'on 1.12 del libro.)}
+
+\begin{lema}[Fórmula del binomio de Newton]\label{lem:binom}
+Si $a$ y $b$ son números reales cualesquiera, entonces para todo $n\in\N$ vale
+\[
+   (a+b)^n=\sum_{k=0}^{n}\binom{n}{k}a^{k}b^{\,n-k} .
+\]
+\end{lema}
+\enlibro{Libro: Cap.~I, p\'ag.~28. (Teorema 1.13 del libro.)}
+
+\begin{teorema}[Convergencia de $(1+1/n)^n$; definición de $e$]
+La sucesión de término general
+\[
+   a_n=\left(1+\frac1n\right)^{\!n}
+\]
+es estrictamente creciente y acotada; más precisamente, $2\le a_n<3$ para todo
+$n\in\N$. En consecuencia converge, y su límite se llama el número $e$:
+\[
+   e=\lim_{n\to\infty}\left(1+\frac1n\right)^{\!n},
+   \qquad 2\le e\le 3 .
+\]
+\end{teorema}
+\enlibro{Libro: Cap.~III, \S 3.6 (El número $e$), p\'ags.~114--115.}
+
+\begin{demostracion}
+\noindent\textbf{Desarrollo binomial.}
+Aplicando la fórmula de Newton (Lema~\ref{lem:binom}) con $a=\tfrac1n$ y $b=1$,
+\[
+   a_n=\left(1+\frac1n\right)^{\!n}
+      =\sum_{k=0}^{n}\binom{n}{k}\frac{1}{n^{k}}
+      =\sum_{k=0}^{n}\frac{n!}{k!\,(n-k)!}\cdot\frac{1}{n^{k}}
+      =\sum_{k=0}^{n}\frac{1}{k!}\cdot\frac{n!}{n^{k}(n-k)!}.
+\]
+Ahora bien, por definición de factorial,
+\[
+   \frac{n!}{(n-k)!}=n(n-1)(n-2)\cdots\bigl(n-(k-1)\bigr)
+\]
+(producto de $k$ factores), de modo que
+\[
+   \frac{n!}{n^{k}(n-k)!}
+   =\frac{n}{n}\cdot\frac{n-1}{n}\cdots\frac{n-(k-1)}{n}
+   =1\cdot\Bigl(1-\frac1n\Bigr)\Bigl(1-\frac2n\Bigr)\cdots\Bigl(1-\frac{k-1}{n}\Bigr).
+\]
+En definitiva, obtenemos la identidad fundamental
+\[
+   a_n=\left(1+\frac1n\right)^{\!n}
+      =\sum_{k=0}^{n}\frac{1}{k!}\,
+        \Bigl(1-\frac1n\Bigr)\Bigl(1-\frac2n\Bigr)\cdots\Bigl(1-\frac{k-1}{n}\Bigr).
+   \tag{I}
+\]
+
+\medskip
+\noindent\textbf{La sucesión es estrictamente creciente.}
+Escribamos (I) para el índice $n+1$:
+\[
+   a_{n+1}=\sum_{k=0}^{n+1}\frac{1}{k!}\,
+        \Bigl(1-\frac{1}{n+1}\Bigr)\Bigl(1-\frac{2}{n+1}\Bigr)\cdots
+        \Bigl(1-\frac{k-1}{n+1}\Bigr).
+\]
+Comparemos $a_{n+1}$ con $a_n$ término a término. Para cada $j\ge 1$ se tiene
+$\dfrac{j}{n+1}<\dfrac{j}{n}$, luego
+\[
+   1-\frac{j}{n+1}>1-\frac{j}{n}>0 .
+\]
+Por consiguiente, cada uno de los productos que aparecen en $a_{n+1}$ es
+mayor o igual que el correspondiente producto de $a_n$ (y todos los factores
+son positivos). Además, $a_{n+1}$ posee un sumando \emph{adicional}, el de
+índice $k=n+1$, que es estrictamente positivo. Por lo tanto
+\[
+   a_{n+1}>a_n\qquad\text{para todo }n\in\N,
+\]
+es decir, la sucesión es estrictamente creciente. En particular
+$a_n\ge a_1=\bigl(1+1\bigr)^1=2$.
+
+\medskip
+\noindent\textbf{La sucesión es acotada superiormente.}
+En la identidad (I) cada factor de la forma $\bigl(1-\tfrac{j}{n}\bigr)$ con
+$1\le j\le k-1$ es menor que $1$; reemplazándolos todos por $1$ obtenemos
+\[
+   a_n\le\sum_{k=0}^{n}\frac{1}{k!}=1+\sum_{k=1}^{n}\frac{1}{k!}.
+\]
+Por otra parte, para $k\in\N$,
+\[
+   k!=1\cdot 2\cdot 3\cdots k\ \ge\ 2\cdot 2\cdots 2=2^{\,k-1},
+   \qquad\text{luego}\qquad \frac{1}{k!}\le\frac{1}{2^{\,k-1}} .
+\]
+Sumando la progresión geométrica de razón $\tfrac12$,
+\[
+   a_n\le 1+\sum_{k=1}^{n}\frac{1}{2^{\,k-1}}
+       =1+\frac{1-\bigl(\tfrac12\bigr)^{n}}{1-\tfrac12}
+       =1+2\Bigl(1-\bigl(\tfrac12\bigr)^{n}\Bigr)
+       <1+2=3 .
+\]
+Hemos probado entonces que
+\[
+   2\le a_n<3\qquad\text{para todo }n\in\N,
+\]
+de modo que la sucesión es acotada.
+
+\medskip
+\noindent\textbf{Conclusión.}
+Siendo $(a_n)_{n\ge 1}$ estrictamente creciente y acotada, la
+Proposición~\ref{prop:mon} asegura que converge. Su límite se indica con la
+letra $e$:
+\[
+   e=\lim_{n\to\infty}\left(1+\frac1n\right)^{\!n}.
+\]
+Finalmente, pasando al límite en las desigualdades $2\le a_n<3$ (que se
+conservan en sentido amplio al tomar límite) se obtiene $2\le e\le 3$.
+\end{demostracion}
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  % ejes
+  \draw[-{Stealth}] (-0.3,0) -- (8.6,0) node[right] {$n$};
+  \draw[-{Stealth}] (0,-0.3) -- (0,3.6) node[above] {$a_n$};
+  % cota superior y=3
+  \draw[dashed] (0,3) -- (8.3,3);
+  \node[left] at (0,3) {$3$};
+  % limite e ~ 2.718
+  \draw[dashed,thick] (0,2.718) -- (8.3,2.718);
+  \node[left] at (0,2.718) {$e$};
+  \node[left] at (0,2) {$2$};
+  % puntos de la sucesion creciente acotada (valores ilustrativos)
+  \foreach \x/\y in {1/2.00, 2/2.25, 3/2.37, 4/2.44, 5/2.49, 6/2.52, 7/2.55, 8/2.57}{
+     \fill (\x,\y) circle (1.6pt);
+  }
+  \node[below right] at (5.2,2.49) {\footnotesize $a_n$ crece hacia $e$};
+\end{tikzpicture}
+\end{center}
+
+% ====================================================================
+\subsection{T4. La función $e^{x}$ es biyectiva}
+% ====================================================================
+
+Para $a>1$ el libro define la potencia de exponente real $a^{x}$ ($x\in\R$)
+mediante un supremo, y prueba que así definida es estrictamente creciente. Esos
+hechos, junto con el axioma de completitud, son la base de la biyectividad de
+$e^{x}$.
+
+\begin{definicion}[Potencia de exponente real, $a>1$]
+Sea $a>1$ y sea $x\in\R$. Se define
+\[
+   a^{x}=\sup\{\,a^{t}: t\in\Q,\ t\le x\,\}.
+\]
+\end{definicion}
+\enlibro{Libro: Cap.~I, \S 1.11 (Potencias de exponente real), p\'ag.~51.
+(Definici\'on 1.34 del libro.)}
+
+\begin{lema}[Monotonía estricta de $a^{x}$]\label{lem:mon-pot}
+Sea $a>1$ y sean $x,y\in\R$ con $x<y$. Entonces $a^{x}<a^{y}$.
+\end{lema}
+\enlibro{Libro: Cap.~I, \S 1.11, p\'ag.~51. (Proposici\'on 1.35 del libro.)}
+
+\begin{lema}[Aproximación de $a^{x}$ por exponentes racionales]\label{lem:133}
+Sea $a>1$ y sea $x\in\R$. Entonces, cualquiera sea $\varepsilon>0$, existen
+números racionales $r,r'$ tales que
+\[
+   r<x<r'
+   \qquad\text{y}\qquad
+   a^{r'}-a^{r}<\varepsilon .
+\]
+\end{lema}
+\enlibro{Libro: Cap.~I, \S 1.11, p\'ag.~50. (Lema 1.33 del libro; su demostraci\'on usa la desigualdad de Bernoulli, Lema~\ref{lem:bern}.)}
+
+\begin{observacion}[Comportamiento de $e^{n}$]\label{obs:lim}
+Como $e>1$, se tiene
+\[
+   \lim_{n\to\infty}e^{n}=+\infty
+   \qquad\text{y}\qquad
+   \lim_{n\to\infty}e^{-n}=0 .
+\]
+\end{observacion}
+\enlibro{Libro: Cap.~III, \S 3.7, p\'ag.~119. (Usado en la demostraci\'on de la Proposici\'on 3.20.)}
+
+\begin{teorema}[Biyectividad de $e^{x}$]
+La función $f:\R\to\R_{>0}$ dada por $f(x)=e^{x}$ es biyectiva.
+\end{teorema}
+\enlibro{Libro: Cap.~III, \S 3.7 (La función logaritmo), p\'ag.~119.
+(Proposici\'on 3.20 del libro.)}
+
+\begin{demostracion}
+Observemos primero que, por ser $e^{x}$ una potencia de exponente real con base
+$e>0$, es $e^{x}>0$ para todo $x\in\R$; tiene sentido entonces considerar $f$ con
+imagen en $\R_{>0}$.
+
+\medskip
+\noindent\textbf{Inyectividad.}
+Sean $x,x'\in\R$ con $x\neq x'$; podemos suponer $x<x'$. Como $e>1$, el
+Lema~\ref{lem:mon-pot} (monotonía estricta) da $e^{x}<e^{x'}$, en particular
+$f(x)\neq f(x')$. Por lo tanto $f$ es inyectiva.
+
+\medskip
+\noindent\textbf{Suryectividad.}
+Sea $y\in\R_{>0}$ arbitrario, es decir $y>0$. Debemos hallar $s\in\R$ con
+$e^{s}=y$. Consideremos el conjunto
+\[
+   A=\{\,c\in\R: e^{c}<y\,\}.
+\]
+
+\emph{$A$ es no vacío.} Por la Observación~\ref{obs:lim}, $e^{-n}\to 0$; luego
+existe $m\in\N$ con $e^{-m}<y$, de modo que $c=-m\in A$.
+
+\emph{$A$ es acotado superiormente.} De nuevo por la Observación~\ref{obs:lim},
+$e^{n}\to+\infty$; luego existe $n_0\in\N$ con $e^{n_0}>y$. Afirmamos que $n_0$
+es cota superior de $A$: si $c\in A$, entonces $e^{c}<y<e^{n_0}$ y, por la
+monotonía estricta (Lema~\ref{lem:mon-pot}), debe ser $c<n_0$.
+
+Como $A$ es no vacío y acotado superiormente, el axioma de completitud asegura
+la existencia de
+\[
+   s=\sup A .
+\]
+Probaremos que $e^{s}=y$, con lo que quedará probada la suryectividad. Si fuese
+$e^{s}\neq y$ se tendría una de las alternativas $e^{s}<y$ o $e^{s}>y$;
+descartamos ambas.
+
+\medskip
+\emph{Caso $e^{s}<y$.} Pongamos $\varepsilon=y-e^{s}>0$. Por el
+Lema~\ref{lem:133} (aplicado a $a=e>1$ y al punto $s$) existen racionales
+$r<s<r'$ con $e^{r'}-e^{r}<\varepsilon$. Como $r<s$, la monotonía estricta da
+$e^{r}<e^{s}$, de modo que
+\[
+   e^{r'}-e^{s}<e^{r'}-e^{r}<\varepsilon=y-e^{s},
+\]
+y cancelando $e^{s}$ resulta $e^{r'}<y$. Esto significa que $r'\in A$. Pero
+$s=\sup A$ es, en particular, cota superior de $A$, luego $r'\le s$, lo que
+contradice $s<r'$.
+
+\medskip
+\emph{Caso $e^{s}>y$.} Pongamos $\varepsilon=e^{s}-y>0$. Usando nuevamente el
+Lema~\ref{lem:133} obtenemos racionales $r<s<r'$ con
+$e^{r'}-e^{r}<\varepsilon$. Como $s<r'$, la monotonía estricta da
+$e^{s}<e^{r'}$, de modo que
+\[
+   e^{s}-e^{r}<e^{r'}-e^{r}<\varepsilon=e^{s}-y,
+\]
+y cancelando $e^{s}$ resulta $-e^{r}<-y$, es decir $e^{r}>y$. Entonces, para
+todo $c\in A$ es $e^{c}<y<e^{r}$ y, por monotonía estricta, $c<r$; luego $r$ es
+cota superior de $A$. Pero $r<s=\sup A$, y por ser $s$ la \emph{menor} cota
+superior debería ser $s\le r$, lo que contradice $r<s$.
+
+\medskip
+Ambos casos son imposibles; por lo tanto $e^{s}=y$. Como $y>0$ era arbitrario,
+$f$ es suryectiva sobre $\R_{>0}$.
+
+\medskip
+Siendo $f$ inyectiva y suryectiva, $f:\R\to\R_{>0}$, $f(x)=e^{x}$, es
+biyectiva.
+\end{demostracion}
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  % ejes
+  \draw[-{Stealth}] (-3.2,0) -- (2.4,0) node[right] {$x$};
+  \draw[-{Stealth}] (0,-0.4) -- (0,4.2) node[above] {$y$};
+  % grafica de e^x
+  \draw[thick,domain=-3.1:1.35,samples=80,smooth] plot (\x,{exp(\x)});
+  % marcas
+  \draw[dashed] (-3.1,0) -- (-3.1,{exp(-3.1)});
+  \node[below] at (0,0) {\footnotesize $0$};
+  \fill (0,1) circle (1.4pt) node[above left] {\footnotesize $1$};
+  \node[right] at (1.35,{exp(1.35)}) {\footnotesize $y=e^{x}$};
+  \node[align=left] at (-1.9,2.6)
+     {\footnotesize estrictamente creciente,\\[-2pt]\footnotesize $e^{x}>0$, biyectiva sobre $\R_{>0}$};
+\end{tikzpicture}
+\end{center}

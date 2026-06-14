@@ -1,0 +1,381 @@
+\section{Sucesiones}
+
+En esta sección reunimos tres resultados centrales de la teoría de sucesiones de
+números reales, tal como se desarrollan en el Capítulo~III del libro de Noriega: el
+\emph{teorema de encaje de intervalos}, el \emph{teorema de Bolzano--Weierstrass} y la
+caracterización de la convergencia mediante la \emph{condición de Cauchy}. Los tres se
+apoyan, en última instancia, en la propiedad de completitud de $\R$ (existencia de
+supremo). Conviene recordar de antemano el resultado sobre sucesiones monótonas, que
+usaremos en la demostración del primero.
+
+\begin{proposicion}[Sucesión monótona y acotada]\label{prop:monotona}
+Sea $\sucesion{a_n}$ una sucesión monótona y acotada. Entonces $\sucesion{a_n}$ es
+convergente. Además, si es creciente, $\ds\lim_{n\to\infty}a_n=\sup\{a_n:n\in\N\}$, y si es
+decreciente, $\ds\lim_{n\to\infty}a_n=\inf\{a_n:n\in\N\}$.
+\end{proposicion}
+
+\enlibro{Libro: Cap.~III, \S\,Sucesiones mon\'otonas, p\'ag.~112. (Proposici\'on 3.19 del
+libro.)}
+
+\par\noindent\emph{Nota:} no reproducimos aquí su demostración (que es una aplicación
+directa de la propiedad de completitud: el límite es el supremo del conjunto de valores en
+el caso creciente, y el ínfimo en el caso decreciente). La usaremos como herramienta ya
+disponible.
+
+% ==========================================================================
+\subsection{T5. Teorema de encaje de intervalos}
+% ==========================================================================
+
+\begin{definicion}[Encaje de intervalos]\label{def:encaje}
+Un \emph{encaje de intervalos} es una sucesión de intervalos cerrados
+$I_n=[a_n,b_n]$, con $a_n\le b_n$, tal que
+\[
+I_1\supseteq I_2\supseteq\cdots\supseteq I_n\supseteq\cdots
+\]
+o, equivalentemente, tal que se verifican las dos condiciones
+\[
+\text{(i)}\quad a_1\le a_2\le\cdots\le a_n\le\cdots,
+\qquad
+\text{(ii)}\quad b_1\ge b_2\ge\cdots\ge b_n\ge\cdots
+\]
+Al número $b_n-a_n$ se lo llama \emph{longitud} del intervalo $I_n=[a_n,b_n]$.
+\end{definicion}
+
+\enlibro{Libro: Cap.~III, \S\,3.9 (Teoremas de encaje de intervalos y de
+Bolzano--Weierstrass), p\'ag.~123. (Definici\'on 3.27 del libro.)}
+
+\begin{teorema}[De encaje de intervalos]\label{teo:encaje}
+Sea $(I_n)_{n\in\N}$ un encaje de intervalos cerrados $I_n=[a_n,b_n]$ tal que su longitud
+tiende a cero, es decir $\ds\lim_{n\to\infty}(b_n-a_n)=0$. Entonces existe un único
+$x\in\R$ que pertenece a todos esos intervalos:
+\[
+\bigcap_{n=1}^{\infty} I_n=\{x\}.
+\]
+\end{teorema}
+
+\enlibro{Libro: Cap.~III, \S\,3.9, p\'ag.~124. (Teorema 3.28 del libro.)}
+
+\begin{demostracion}
+Por definición de encaje sabemos que $a_n\le b_n$ para todo $n\in\N$. Probamos primero
+algo más fuerte:
+\[
+a_k\le b_j\qquad\text{cualesquiera sean } k,j\in\N. \tag{$\ast$}
+\]
+En efecto, sea $n$ un natural mayor que $k$ y que $j$. Por la condición (i) es
+$a_k\le a_n$; sabemos que $a_n\le b_n$; y por la condición (ii) es $b_n\le b_j$. Por
+transitividad, $a_k\le b_j$, lo que prueba $(\ast)$.
+
+De $(\ast)$ resulta que la sucesión $\sucesion{a_n}$ está acotada superiormente por
+cualquier $b_j$, por ejemplo por $b_1$. Como la condición (i) dice que es creciente,
+por la Proposición~\ref{prop:monotona} existe
+\[
+a=\lim_{n\to\infty}a_n=\sup\{a_n:n\in\N\}.
+\]
+En particular $a_n\le a$ para todo $n\in\N$. Análogamente, $\sucesion{b_n}$ está acotada
+inferiormente por cualquier $a_k$, por ejemplo por $a_1$, y por la condición (ii) es
+decreciente; de nuevo por la Proposición~\ref{prop:monotona} existe
+\[
+b=\lim_{n\to\infty}b_n=\inf\{b_n:n\in\N\},
+\]
+con $b\le b_n$ para todo $n\in\N$. Como cada $b_j$ es cota superior del conjunto
+$\{a_n:n\in\N\}$ por $(\ast)$, y $a$ es la \emph{menor} de esas cotas superiores, se
+deduce $a\le b_j$ para todo $j$; luego $a$ es cota inferior de $\{b_j:j\in\N\}$ y, siendo
+$b$ la mayor de ellas, concluimos
+\[
+a\le b.
+\]
+
+Reuniendo lo anterior, para todo $n\in\N$ vale
+\[
+a_n\le a\le b\le b_n,
+\]
+de modo que $[a,b]\subseteq[a_n,b_n]=I_n$. Por lo tanto $[a,b]\subseteq\bigcap_{n=1}^\infty
+I_n$, y en particular la intersección \emph{no es vacía} (contiene a $a$).
+
+Resta ver que esa intersección se reduce a un punto. Sean $x,x'\in\bigcap_{n=1}^\infty I_n$
+y supongamos, sin pérdida de generalidad, que $x\ge x'$. Como ambos pertenecen a todo
+$I_n=[a_n,b_n]$, se tiene $a_n\le x'\le x\le b_n$, de donde
+\[
+0\le x-x'\le b_n-a_n\qquad\text{para todo } n\in\N.
+\]
+Dado $\varepsilon>0$, como $\lim_{n\to\infty}(b_n-a_n)=0$ existe $n_0$ tal que
+$b_{n_0}-a_{n_0}<\varepsilon$; en particular
+\[
+0\le x-x'\le b_{n_0}-a_{n_0}<\varepsilon.
+\]
+Como esto vale cualquiera sea $\varepsilon>0$, resulta $x-x'=0$, o sea $x=x'$. Esto prueba
+que la intersección de todos los $I_n$ se reduce a un punto (necesariamente $a=b$, y ese
+punto es $x=a=b$).
+\end{demostracion}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1]
+  \draw[->] (-0.3,0) -- (11,0) node[right]{$\R$};
+  % intervalos encajados a distintas alturas
+  \foreach \y/\l/\r in {1.7/1/9.6, 1.25/2.7/8.2, 0.85/3.9/7.1, 0.5/4.9/6.5}{
+     \draw[very thick] (\l,\y)--(\r,\y);
+     \draw (\l,\y+0.12)--(\l,\y-0.12);
+     \draw (\r,\y+0.12)--(\r,\y-0.12);
+  }
+  \node[above] at (1,1.78){$a_1$};   \node[above] at (9.6,1.78){$b_1$};
+  \node[above] at (2.7,1.33){$a_2$};  \node[above] at (8.2,1.33){$b_2$};
+  \node[above] at (3.9,0.93){$a_3$};  \node[above] at (7.1,0.93){$b_3$};
+  % el punto común
+  \fill (5.85,0) circle (1.6pt);
+  \node[below] at (5.85,-0.05){$x$};
+  \draw[dashed] (5.85,0)--(5.85,1.78);
+  \node at (10.4,0.7){$\vdots$};
+\end{tikzpicture}
+\caption{Encaje de intervalos cerrados $I_1\supseteq I_2\supseteq\cdots$ cuyas longitudes
+tienden a cero: existe un único punto $x$ común a todos ellos.}
+\end{figure}
+
+% ==========================================================================
+\subsection{T6. Teorema de Bolzano--Weierstrass}
+% ==========================================================================
+
+Antes del enunciado precisamos la noción de subsucesión.
+
+\begin{definicion}[Subsucesión]\label{def:subsucesion}
+Sea $a:\N\to\R$ una sucesión, $a_n=a(n)$. Una \emph{subsucesión} de $a$ es la composición
+$a\circ \mathbf{n}:\N\to\R$ de $a$ con una función estrictamente creciente
+$\mathbf{n}:\N\to\N$. Escribiendo $n_k=\mathbf{n}(k)$, la subsucesión es
+\[
+a_{n_1},a_{n_2},a_{n_3},\ldots,a_{n_k},\ldots,
+\qquad\text{con}\qquad n_1<n_2<n_3<\cdots<n_k<\cdots
+\]
+\end{definicion}
+
+\enlibro{Libro: Cap.~III, \S\,3.9, p\'ag.~125. (Definici\'on 3.29 del libro.)}
+
+\begin{observacion}
+Toda sucesión convergente es acotada (Proposición 3.4 del libro), pero la recíproca es
+falsa: la sucesión $a_n=(-1)^n$ es acotada y no convergente. El teorema de
+Bolzano--Weierstrass es precisamente lo que sí puede afirmarse de toda sucesión acotada.
+\end{observacion}
+
+\begin{teorema}[Bolzano--Weierstrass]\label{teo:bw}
+Toda sucesión acotada contiene una subsucesión convergente.
+\end{teorema}
+
+\enlibro{Libro: Cap.~III, \S\,3.9, p\'ag.~125. (Teorema 3.30 del libro.)}
+
+\begin{demostracion}
+Sea $\sucesion{a_n}$ una sucesión acotada. Esto significa que existe un número real
+$M>0$ tal que $\abs{a_n}\le M$ para todo $n\in\N$, o sea
+\[
+-M\le a_n\le M\qquad\text{para todo } n\in\N.
+\]
+Por lo tanto todos los términos de la sucesión están dentro del intervalo cerrado
+$[-M,M]$.
+
+\medskip
+\noindent\emph{Construcción del encaje por bisección.}
+Consideremos el punto medio de $[-M,M]$, o sea $0$, y los dos intervalos cerrados
+$[-M,0]$ y $[0,M]$. Ocurre necesariamente al menos una de estas dos alternativas: o bien
+hay infinitos valores de $n$ con $a_n\in[-M,0]$, o bien hay infinitos valores de $n$ con
+$a_n\in[0,M]$. (Si en ambos hubiera sólo una cantidad finita, habría sólo finitos $n$ con
+$a_n\in[-M,M]$, contra lo supuesto.) Elegimos uno de los dos semiintervalos en el que
+$a_n$ caiga para infinitos valores de $n$ (si las dos alternativas valen a la vez,
+elegimos el de la izquierda) y lo llamamos $I_1=[b_1,c_1]$; su longitud es $M$.
+
+Repetimos el procedimiento con $I_1=[b_1,c_1]$: consideramos su punto medio
+$\tfrac{b_1+c_1}{2}$ y los dos semiintervalos cerrados que determina. Por el mismo
+argumento, en al menos uno de ellos cae $a_n$ para infinitos valores de $n$; elegimos uno
+así (la izquierda si valen ambos) y lo llamamos $I_2=[b_2,c_2]$, de longitud $M/2$.
+
+Reiterando el procedimiento (que se formaliza por inducción), obtenemos una sucesión de
+intervalos cerrados $I_k=[b_k,c_k]$ tales que
+\[
+[-M,M]\supseteq I_1\supseteq I_2\supseteq\cdots\supseteq I_k\supseteq\cdots,
+\]
+cada uno conteniendo $a_n$ para infinitos valores de $n$, y con longitud
+\[
+c_k-b_k=\frac{M}{2^{\,k-1}}\xrightarrow[k\to\infty]{}0,
+\]
+ya que $M$ es fijo. Luego $(I_k)_{k\in\N}$ es un encaje de intervalos cuyas longitudes
+tienden a cero; por el Teorema~\ref{teo:encaje} (de encaje de intervalos) existe un único
+$x\in\R$ tal que
+\[
+x\in\bigcap_{k=1}^{\infty} I_k.
+\]
+
+\medskip
+\noindent\emph{Elección de la subsucesión.}
+Como hay infinitos valores de $n$ con $a_n\in I_1$, elegimos uno cualquiera y lo llamamos
+$n_1$. Como hay infinitos valores de $n$ con $a_n\in I_2$, seguramente hay alguno mayor que
+$n_1$; elegimos uno y lo llamamos $n_2$, de modo que $n_1<n_2$ y $a_{n_2}\in I_2$.
+Reiterando (siempre hay infinitos índices con $a_n\in I_k$, luego siempre hay uno mayor que
+los ya elegidos), obtenemos naturales
+\[
+n_1<n_2<\cdots<n_k<\cdots,\qquad\text{con}\qquad a_{n_k}\in I_k\ \text{para todo } k\in\N,
+\]
+es decir una subsucesión $(a_{n_k})_{k\in\N}$ de la original.
+
+\medskip
+\noindent\emph{Convergencia.}
+Afirmamos que $\ds\lim_{k\to\infty}a_{n_k}=x$. En efecto, dado $\varepsilon>0$, como
+$c_k-b_k=M/2^{\,k-1}\to 0$, existe $k_0\in\N$ tal que $c_k-b_k<\varepsilon$ para $k\ge k_0$.
+Si $k\ge k_0$, tanto $a_{n_k}$ (por construcción) como $x$ (porque $x\in I_k$) pertenecen a
+$I_k=[b_k,c_k]$; por lo tanto
+\[
+\abs{a_{n_k}-x}\le c_k-b_k<\varepsilon\qquad\text{para } k\ge k_0,
+\]
+lo cual prueba que $a_{n_k}\to x$.
+\end{demostracion}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  % nivel 0: [-M,M]
+  \draw[thick] (0,2)--(8,2);
+  \foreach \x in {0,4,8}{\draw (\x,2.12)--(\x,1.88);}
+  \node[above] at (0,2.16){$-M$}; \node[above] at (4,2.16){$0$}; \node[above] at (8,2.16){$M$};
+  \draw[line width=2.6pt,gray!55!black] (4,2)--(8,2);
+  % nivel 1: I_1=[0,M]
+  \draw[thick] (4,1.1)--(8,1.1);
+  \foreach \x in {4,6,8}{\draw (\x,1.22)--(\x,0.98);}
+  \node[below] at (4,0.95){$0$}; \node[below] at (6,0.95){$\tfrac{M}{2}$}; \node[below] at (8,0.95){$M$};
+  \draw[line width=2.6pt,gray!55!black] (4,1.1)--(6,1.1);
+  \node[right] at (8.1,1.1){$I_1$};
+  % nivel 2: I_2=[0,M/2]
+  \draw[thick] (4,0.2)--(6,0.2);
+  \foreach \x in {4,5,6}{\draw (\x,0.32)--(\x,0.08);}
+  \draw[line width=2.6pt,gray!55!black] (4,0.2)--(5,0.2);
+  \node[right] at (8.1,0.2){$I_2$};
+  % conectores
+  \draw[dashed,gray] (4,1.88)--(4,1.22);
+  \draw[dashed,gray] (8,1.88)--(8,1.22);
+  \draw[dashed,gray] (4,0.98)--(4,0.32);
+  \draw[dashed,gray] (6,0.98)--(6,0.32);
+  \node at (5,-0.35){$\vdots$};
+\end{tikzpicture}
+\caption{Bisección de Bolzano--Weierstrass: en cada paso se conserva el semiintervalo
+(sombreado) que contiene términos $a_n$ para infinitos índices $n$. Las longitudes
+$M/2^{\,k-1}$ tienden a $0$, y el Teorema~\ref{teo:encaje} de encaje provee el punto
+límite $x$.}
+\end{figure}
+
+% ==========================================================================
+\subsection{T7. Convergencia y condición de Cauchy}
+% ==========================================================================
+
+Para definir sucesión convergente se precisó la idea de que los términos se acercan a un
+cierto número. Ahora precisamos la idea de que los términos se acercan \emph{entre sí}.
+
+\begin{proposicion}[Subsucesiones de una sucesión convergente]\label{prop:subconv}
+Una sucesión $\sucesion{a_n}$ es convergente con límite $a$ si y sólo si toda subsucesión
+de $\sucesion{a_n}$ es convergente con límite $a$.
+\end{proposicion}
+
+\enlibro{Libro: Cap.~III, \S\,3.10 (Sucesiones de Cauchy), p\'ag.~128. (Proposici\'on 3.31
+del libro.)}
+
+\begin{proof}
+($\Rightarrow$) Supongamos $\ds\lim_{n\to\infty}a_n=a$ y sea $(a_{n_k})_{k\in\N}$ una
+subsucesión. Dado $\varepsilon>0$ existe $n_0$ tal que $\abs{a_n-a}<\varepsilon$ para
+$n\ge n_0$. Como $\mathbf{n}$ es estrictamente creciente, $n_k\ge k$ para todo $k$; luego
+si $k\ge n_0$ es $n_k\ge k\ge n_0$ y por lo tanto $\abs{a_{n_k}-a}<\varepsilon$. Esto prueba
+$\ds\lim_{k\to\infty}a_{n_k}=a$.
+
+\noindent($\Leftarrow$) Es inmediato, pues toda sucesión es subsucesión de sí misma (el
+caso $n_k=k$).
+\end{proof}
+
+\begin{definicion}[Sucesión de Cauchy]\label{def:cauchy}
+Una sucesión $\sucesion{a_n}$ se dice \emph{de Cauchy} si tiene la siguiente propiedad:
+dado $\varepsilon>0$, existe $n_0\in\N$ tal que, si $n\ge n_0$ y $m\ge n_0$, entonces
+\[
+\abs{a_n-a_m}<\varepsilon.
+\]
+\end{definicion}
+
+\enlibro{Libro: Cap.~III, \S\,3.10, p\'ag.~128. (Definici\'on 3.32 del libro.)}
+
+Necesitamos dos resultados auxiliares antes del teorema principal.
+
+\begin{lema}[Toda sucesión de Cauchy es acotada]\label{lem:cauchyacot}
+Si $\sucesion{a_n}$ es de Cauchy, entonces es acotada.
+\end{lema}
+
+\enlibro{Libro: Cap.~III, \S\,3.10, p\'ag.~128--129. (Proposici\'on 3.33 del libro.)}
+
+\begin{proof}
+Tomemos $\varepsilon=1$ en la Definición~\ref{def:cauchy}: existe $n_0\in\N$ tal que
+$\abs{a_n-a_m}<1$ para $n,m\ge n_0$. En particular, para $n\ge n_0$,
+\[
+\abs{a_n-a_{n_0}}<1,\qquad\text{o sea}\qquad a_{n_0}-1<a_n<a_{n_0}+1.
+\]
+Los términos $a_1,a_2,\dots,a_{n_0-1}$ son finitos en número. Pongamos
+\[
+m'=\min\{a_1,\dots,a_{n_0-1}\},\qquad M'=\max\{a_1,\dots,a_{n_0-1}\},
+\]
+\[
+m=\min\{m',\,a_{n_0}-1\},\qquad M=\max\{M',\,a_{n_0}+1\}.
+\]
+Entonces, claramente, $m\le a_n\le M$ para todo $n\in\N$, de modo que $\sucesion{a_n}$ es
+acotada.
+\end{proof}
+
+\begin{lema}[Cauchy con subsucesión convergente]\label{lem:cauchysub}
+Sea $\sucesion{a_n}$ una sucesión de Cauchy y supongamos que existe una subsucesión
+$(a_{n_k})_{k\in\N}$ tal que $\ds\lim_{k\to\infty}a_{n_k}=a$. Entonces
+$\ds\lim_{n\to\infty}a_n=a$.
+\end{lema}
+
+\enlibro{Libro: Cap.~III, \S\,3.10, p\'ag.~129. (Proposici\'on 3.34 del libro.)}
+
+\begin{proof}
+Dado $\varepsilon>0$, como la sucesión es de Cauchy existe $n_0$ tal que
+\[
+\abs{a_n-a_m}<\tfrac{\varepsilon}{2}\qquad\text{para } n,m\ge n_0,
+\]
+y como $a_{n_k}\to a$ existe $k_0$ tal que
+\[
+\abs{a_{n_k}-a}<\tfrac{\varepsilon}{2}\qquad\text{para } k\ge k_0.
+\]
+Sea $n\ge n_0$. Elijamos un índice $k$ con $k\ge k_0$ y, además, $n_k\ge n_0$ (es posible
+porque $n_k\to\infty$). Entonces
+\[
+\abs{a_n-a}=\abs{(a_n-a_{n_k})+(a_{n_k}-a)}
+\le \abs{a_n-a_{n_k}}+\abs{a_{n_k}-a}
+<\tfrac{\varepsilon}{2}+\tfrac{\varepsilon}{2}=\varepsilon,
+\]
+donde usamos que $n,n_k\ge n_0$ en el primer sumando y $k\ge k_0$ en el segundo. Esto
+prueba que $\ds\lim_{n\to\infty}a_n=a$.
+\end{proof}
+
+\begin{teorema}[Criterio de Cauchy]\label{teo:cauchy}
+Una sucesión $\sucesion{a_n}$ es convergente si y sólo si es de Cauchy.
+\end{teorema}
+
+\enlibro{Libro: Cap.~III, \S\,3.10, p\'ag.~129. (Teorema 3.35 del libro.)}
+
+\begin{demostracion}
+\noindent\emph{(Convergente $\Rightarrow$ Cauchy.)} Supongamos $\ds\lim_{n\to\infty}a_n=a$.
+Dado $\varepsilon>0$ existe $n_0\in\N$ tal que $\abs{a_n-a}<\tfrac{\varepsilon}{2}$ para
+$n\ge n_0$. Entonces, si $n,m\ge n_0$,
+\[
+\abs{a_n-a_m}=\abs{(a_n-a)+(a-a_m)}\le\abs{a_n-a}+\abs{a_m-a}
+<\tfrac{\varepsilon}{2}+\tfrac{\varepsilon}{2}=\varepsilon,
+\]
+lo cual prueba que la sucesión es de Cauchy.
+
+\medskip
+\noindent\emph{(Cauchy $\Rightarrow$ convergente.)} Supongamos ahora que $\sucesion{a_n}$
+es de Cauchy. Por el Lema~\ref{lem:cauchyacot} dicha sucesión es acotada. Entonces, por el
+Teorema~\ref{teo:bw} de Bolzano--Weierstrass, contiene una subsucesión convergente, digamos
+$a_{n_k}\to a$. Pero entonces el Lema~\ref{lem:cauchysub} asegura que la sucesión completa
+converge: $\ds\lim_{n\to\infty}a_n=a$.
+\end{demostracion}
+
+\begin{observacion}
+La implicación no trivial (Cauchy $\Rightarrow$ convergente) es la que expresa la
+\emph{completitud} de $\R$: encadena que toda sucesión de Cauchy es acotada
+(Lema~\ref{lem:cauchyacot}), el teorema de Bolzano--Weierstrass
+(Teorema~\ref{teo:bw}) y la recuperación del límite a partir de una subsucesión
+(Lema~\ref{lem:cauchysub}). En última instancia, todo descansa sobre el teorema de encaje
+de intervalos (Teorema~\ref{teo:encaje}) y, por su intermedio, sobre la existencia de
+supremo.
+\end{observacion}

@@ -1,0 +1,498 @@
+\section{Derivaci\'on}
+
+En esta secci\'on reunimos los resultados centrales del c\'alculo diferencial tal como se
+desarrollan en el Cap\'itulo~VII (\emph{Derivadas}) del libro de Noriega. Se parte de la
+relaci\'on entre derivabilidad y continuidad, se establecen las reglas de derivaci\'on
+(suma, producto, cociente, constante por funci\'on y regla de la cadena) y se llega a los
+teoremas del valor medio: Fermat, Rolle, Lagrange y Cauchy. Recordamos la definici\'on de
+derivada que el libro fija en el par\'agrafo~7.1: si $f$ est\'a definida en un intervalo
+abierto que contiene a $x_0$, se dice que $f$ es \emph{derivable en $x_0$} si existe el
+l\'imite
+\[
+f'(x_0)=\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}
+=\lim_{h\to 0}\frac{f(x_0+h)-f(x_0)}{h},
+\]
+y a ese n\'umero se lo llama \emph{derivada de $f$ en $x_0$}.
+
+% ==========================================================================
+\subsection{T13. Derivabilidad implica continuidad}
+% ==========================================================================
+
+\begin{teorema}[Derivable $\Rightarrow$ continua]\label{teo:der-cont}
+Si una funci\'on $f$ es derivable en $x_0$, entonces $f$ es continua en $x_0$. En
+consecuencia, si $f$ es derivable en todo punto de $(a,b)$, entonces $f$ es continua en
+$(a,b)$.
+\end{teorema}
+
+\enlibro{Libro: Cap.~VII (Derivadas), \S\,7.2 (La funci\'on derivada), p\'ag.~220.
+(Proposici\'on 7.2 del libro.)}
+
+\begin{demostracion}
+Si $f$ es derivable en $x_0$, entonces existe
+\[
+f'(x_0)=\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}.
+\]
+Calculemos el l\'imite de $f(x)-f(x_0)$ cuando $x\to x_0$. Para $x\neq x_0$ podemos
+escribir
+\[
+f(x)-f(x_0)=\frac{f(x)-f(x_0)}{x-x_0}\,(x-x_0),
+\]
+y entonces, por el \'algebra de l\'imites (producto de l\'imites),
+\[
+\lim_{x\to x_0}\bigl(f(x)-f(x_0)\bigr)
+=\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}\cdot\lim_{x\to x_0}(x-x_0)
+=f'(x_0)\cdot 0=0.
+\]
+Luego $\ds\lim_{x\to x_0}\bigl(f(x)-f(x_0)\bigr)=0$, lo que equivale a decir que
+$\ds\lim_{x\to x_0}f(x)=f(x_0)$; esto es precisamente la continuidad de $f$ en $x_0$, que es
+lo que quer\'iamos probar.
+
+Si $f$ es derivable en cada punto de $(a,b)$, lo anterior vale para todo $x_0\in(a,b)$, de
+modo que $f$ resulta continua en $(a,b)$.
+\end{demostracion}
+
+\par\noindent\emph{Nota:} la rec\'iproca es falsa. La funci\'on $f(x)=\abs{x}$ es continua
+en $x_0=0$ pero no es derivable all\'i, porque las derivadas laterales valen $+1$ y $-1$ y
+no coinciden; este es el ejemplo can\'onico que el libro discute a continuaci\'on
+(p\'ag.~220--221).
+
+% ==========================================================================
+\subsection{T14. Reglas de derivaci\'on}
+% ==========================================================================
+
+Reunimos aqu\'i las reglas que describen el comportamiento de la derivada frente a las
+operaciones elementales. En todos los casos suponemos que $f$ y $g$ son derivables en
+$x_0$. La cuesti\'on de los dominios se trata de la misma manera en las tres primeras
+reglas: si $f$ est\'a definida en un intervalo abierto alrededor de $x_0$ y $g$ tambi\'en,
+entonces la funci\'on resultante est\'a definida en un intervalo abierto alrededor de $x_0$
+(la intersecci\'on de los anteriores), de modo que tiene sentido calcular su cociente
+incremental.
+
+\begin{teorema}[Derivada de una constante]\label{prop:der-cte}
+Sea $c\in\R$ y $f(x)=c$ para todo $x$. Entonces $f$ es derivable en todo punto y
+$f'(x)=0$.
+\end{teorema}
+
+\enlibro{Libro: Cap.~VII (Derivadas), \S\,7.2, p\'ag.~224. (F\'ormula (5) del libro:
+$(c)'=0$.)}
+
+\begin{demostracion}
+El cociente incremental es, para todo $h\neq 0$,
+\[
+\frac{f(x_0+h)-f(x_0)}{h}=\frac{c-c}{h}=0,
+\]
+cuyo l\'imite cuando $h\to 0$ es $0$. Luego $f'(x_0)=0$.
+\end{demostracion}
+
+\begin{teorema}[Derivada de la suma]\label{prop:der-suma}
+Si $f$ y $g$ son derivables en $x_0$, entonces $f+g$ es derivable en $x_0$ y adem\'as
+\[
+(f+g)'(x_0)=f'(x_0)+g'(x_0).
+\]
+\end{teorema}
+
+\enlibro{Libro: Cap.~VII (Derivadas), \S\,7.2, p\'ag.~224. (Proposici\'on 7.3 del libro.)}
+
+\begin{demostracion}
+Calculemos el cociente incremental de $f+g$ en $x_0$:
+\[
+\frac{(f+g)(x_0+h)-(f+g)(x_0)}{h}
+=\frac{\bigl(f(x_0+h)+g(x_0+h)\bigr)-\bigl(f(x_0)+g(x_0)\bigr)}{h}
+\]
+\[
+=\frac{f(x_0+h)-f(x_0)}{h}+\frac{g(x_0+h)-g(x_0)}{h}.
+\]
+Cuando $h\to 0$, el primer sumando tiende a $f'(x_0)$ y el segundo a $g'(x_0)$. Luego, por
+la suma de l\'imites, existe el l\'imite del cociente incremental indicado y vale
+$f'(x_0)+g'(x_0)$.
+\end{demostracion}
+
+\begin{teorema}[Derivada del producto]\label{prop:der-prod}
+Si $f$ y $g$ son derivables en $x_0$, entonces $f\cdot g$ es derivable en $x_0$ y adem\'as
+\[
+(f\cdot g)'(x_0)=f'(x_0)\,g(x_0)+f(x_0)\,g'(x_0).
+\]
+\end{teorema}
+
+\enlibro{Libro: Cap.~VII (Derivadas), \S\,7.2, p\'ag.~224--225. (Proposici\'on 7.4 del
+libro.)}
+
+\begin{demostracion}
+El cociente incremental de $f\cdot g$ se transforma sumando y restando $f(x_0)\,g(x_0+h)$
+en el numerador:
+\begin{align*}
+\frac{(f\cdot g)(x_0+h)-(f\cdot g)(x_0)}{h}
+&=\frac{f(x_0+h)\,g(x_0+h)-f(x_0)\,g(x_0)}{h}\\[2pt]
+&=\frac{1}{h}\Bigl[\,f(x_0+h)g(x_0+h)-f(x_0)g(x_0+h)\\
+&\hphantom{{}=\frac{1}{h}\Bigl[\,}{}+f(x_0)g(x_0+h)-f(x_0)g(x_0)\,\Bigr]\\[2pt]
+&=\frac{f(x_0+h)-f(x_0)}{h}\,g(x_0+h)
+ +f(x_0)\,\frac{g(x_0+h)-g(x_0)}{h}.
+\end{align*}
+Analicemos cada sumando cuando $h\to 0$. En el primero, el factor
+$\frac{f(x_0+h)-f(x_0)}{h}$ tiende a $f'(x_0)$, mientras que el factor $g(x_0+h)$ tiende a
+$g(x_0)$, pues al ser $g$ derivable en $x_0$ es continua en $x_0$
+(Teorema~\ref{teo:der-cont}). En el segundo sumando, $\frac{g(x_0+h)-g(x_0)}{h}$ tiende a
+$g'(x_0)$. Luego, por el \'algebra de l\'imites, existe $(f\cdot g)'(x_0)$ y vale
+$f'(x_0)\,g(x_0)+f(x_0)\,g'(x_0)$.
+\end{demostracion}
+
+\begin{teorema}[Constante por funci\'on]\label{cor:der-cf}
+Si $c\in\R$ y $f$ es derivable en $x_0$, entonces $c\,f$ es derivable en $x_0$ y
+\[
+(c\,f)'(x_0)=c\,f'(x_0).
+\]
+\end{teorema}
+
+\enlibro{Libro: Cap.~VII (Derivadas), \S\,7.2, p\'ag.~225. (Consecuencia inmediata de las
+Proposiciones 7.3 y 7.4 del libro.)}
+
+\begin{demostracion}
+Aplicamos la regla del producto (Teorema~\ref{prop:der-prod}) a la funci\'on constante
+$x\mapsto c$ y a $f$, usando que su derivada es nula (Teorema~\ref{prop:der-cte}):
+\[
+(c\,f)'(x_0)=(c)'\,f(x_0)+c\,f'(x_0)=0\cdot f(x_0)+c\,f'(x_0)=c\,f'(x_0).\qedhere
+\]
+\end{demostracion}
+
+\begin{teorema}[Derivada del cociente]\label{prop:der-coc}
+Sean $f$ y $g$ derivables en $x_0$ y supongamos $g(x_0)\neq 0$. Entonces $f/g$ es derivable
+en $x_0$ y adem\'as
+\[
+\left(\frac{f}{g}\right)'(x_0)=\frac{f'(x_0)\,g(x_0)-f(x_0)\,g'(x_0)}{g(x_0)^2}.
+\]
+\end{teorema}
+
+\enlibro{Libro: Cap.~VII (Derivadas), \S\,7.2, p\'ag.~225--226. (Proposici\'on 7.5 del
+libro.)}
+
+\begin{demostracion}
+Primero aseguremos el dominio. Al ser $g$ derivable en $x_0$, es continua en $x_0$
+(Teorema~\ref{teo:der-cont}); como $g(x_0)\neq 0$, existe un intervalo abierto alrededor de
+$x_0$ en el cual $g$ no se anula. En la intersecci\'on de ese intervalo con los dominios de
+$f$ y $g$, el cociente $f/g$ est\'a definido. Calculemos su cociente incremental $E$:
+\begin{align*}
+E&=\frac{1}{h}\left(\frac{f(x_0+h)}{g(x_0+h)}-\frac{f(x_0)}{g(x_0)}\right)
+ =\frac{1}{g(x_0+h)\,g(x_0)}\cdot\frac{f(x_0+h)\,g(x_0)-f(x_0)\,g(x_0+h)}{h}.
+\end{align*}
+Sumando y restando $f(x_0)\,g(x_0)$ en el \'ultimo numerador,
+\[
+E=\frac{1}{g(x_0+h)\,g(x_0)}
+\left(\frac{f(x_0+h)-f(x_0)}{h}\,g(x_0)
+-f(x_0)\,\frac{g(x_0+h)-g(x_0)}{h}\right).
+\]
+Ahora bien, cuando $h\to 0$ el denominador $g(x_0+h)\,g(x_0)$ tiende a $g(x_0)^2$ (por la
+continuidad de $g$ en $x_0$), y dentro del par\'entesis el primer sumando tiende a
+$f'(x_0)\,g(x_0)$ y el segundo a $f(x_0)\,g'(x_0)$. Luego existe $(f/g)'(x_0)$ y vale
+\[
+\frac{1}{g(x_0)^2}\bigl(f'(x_0)\,g(x_0)-f(x_0)\,g'(x_0)\bigr),
+\]
+que es lo que quer\'iamos probar.
+\end{demostracion}
+
+% ==========================================================================
+\subsection{T15. Regla de la cadena}
+% ==========================================================================
+
+\begin{teorema}[Regla de la cadena]\label{teo:cadena}
+Si $g$ es derivable en $x_0$ y $f$ es derivable en $g(x_0)$, entonces $f\circ g$ es
+derivable en $x_0$ y adem\'as
+\[
+(f\circ g)'(x_0)=f'\bigl(g(x_0)\bigr)\,g'(x_0).
+\]
+\end{teorema}
+
+\enlibro{Libro: Cap.~VII (Derivadas), \S\,7.2, p\'ag.~227. (Teorema 7.6 del libro.)}
+
+\begin{demostracion}
+La dificultad t\'ecnica est\'a en que, al escribir el cociente incremental de $f\circ g$,
+se quisiera dividir por $g(x_0+h)-g(x_0)$, cantidad que puede anularse aunque $h\neq 0$.
+Para evitarlo, el libro introduce una funci\'on auxiliar. Definimos, en un intervalo
+alrededor de $0$,
+\[
+\varphi(k)=
+\begin{cases}
+\ds\frac{f\bigl(g(x_0)+k\bigr)-f\bigl(g(x_0)\bigr)}{k}-f'\bigl(g(x_0)\bigr), & k\neq 0,\\[10pt]
+0, & k=0.
+\end{cases}
+\]
+Por la definici\'on de derivada de $f$ en el punto $g(x_0)$, se tiene
+$\ds\lim_{k\to 0}\varphi(k)=0=\varphi(0)$, es decir, $\varphi$ es continua en $0$.
+
+Despejando de la definici\'on, para $k\neq 0$ vale
+\[
+f\bigl(g(x_0)+k\bigr)-f\bigl(g(x_0)\bigr)=k\,f'\bigl(g(x_0)\bigr)+k\,\varphi(k).
+\tag{$\ast$}
+\]
+Lo importante es que la igualdad $(\ast)$ \emph{tambi\'en vale para $k=0$}: en ese caso ambos
+miembros son nulos. Luego $(\ast)$ vale para todo $k$ del dominio de $\varphi$, anule o no la
+diferencia.
+
+Calculemos ahora el cociente incremental de $f\circ g$ en $x_0$. Llamando
+$k=g(x_0+h)-g(x_0)$ (de modo que $g(x_0+h)=g(x_0)+k$), y usando $(\ast)$,
+\begin{align*}
+\frac{(f\circ g)(x_0+h)-(f\circ g)(x_0)}{h}
+&=\frac{f\bigl(g(x_0+h)\bigr)-f\bigl(g(x_0)\bigr)}{h}
+ =\frac{f\bigl(g(x_0)+k\bigr)-f\bigl(g(x_0)\bigr)}{h}\\[2pt]
+&=\frac{k\,f'\bigl(g(x_0)\bigr)+k\,\varphi(k)}{h}\\[2pt]
+&=\frac{g(x_0+h)-g(x_0)}{h}\,f'\bigl(g(x_0)\bigr)
+  +\frac{g(x_0+h)-g(x_0)}{h}\,\varphi(k).
+\end{align*}
+Analicemos el l\'imite cuando $h\to 0$. En el primer sumando,
+$\frac{g(x_0+h)-g(x_0)}{h}\to g'(x_0)$, de modo que ese sumando tiende a
+$g'(x_0)\,f'(g(x_0))=f'(g(x_0))\,g'(x_0)$. En el segundo sumando, cuando $h\to 0$ tambi\'en
+$k=g(x_0+h)-g(x_0)\to 0$ (pues $g$ es continua en $x_0$ por ser derivable,
+Teorema~\ref{teo:der-cont}); por la continuidad de $\varphi$ en $0$ resulta
+$\varphi(k)\to 0$, y entonces ese segundo sumando tiende a $g'(x_0)\cdot 0=0$. En
+definitiva,
+\[
+\lim_{h\to 0}\frac{(f\circ g)(x_0+h)-(f\circ g)(x_0)}{h}=f'\bigl(g(x_0)\bigr)\,g'(x_0).
+\qedhere
+\]
+\end{demostracion}
+
+\begin{observacion}
+El libro advierte expl\'icitamente por qu\'e la demostraci\'on ``directa'' es incorrecta. Si
+uno escribiera
+\[
+\frac{f\bigl(g(x_0+h)\bigr)-f\bigl(g(x_0)\bigr)}{h}
+=\frac{f\bigl(g(x_0+h)\bigr)-f\bigl(g(x_0)\bigr)}{g(x_0+h)-g(x_0)}
+\cdot\frac{g(x_0+h)-g(x_0)}{h},
+\]
+estar\'ia multiplicando y dividiendo por $g(x_0+h)-g(x_0)$, que puede valer $0$ aun siendo
+$h\neq 0$ (por ejemplo, si $g$ es constante). La funci\'on auxiliar $\varphi$ evita esa
+divisi\'on, ya que la f\'ormula $(\ast)$ sigue siendo v\'alida cuando $g(x_0+h)-g(x_0)=0$.
+\end{observacion}
+
+% ==========================================================================
+\subsection{T16. Teorema de Fermat (extremos interiores)}
+% ==========================================================================
+
+\begin{teorema}[Fermat]\label{teo:fermat}
+Si $f$ est\'a definida en el intervalo abierto $(a,b)$, si $x_0\in(a,b)$ es un m\'aximo o un
+m\'inimo de $f$, y si $f$ es derivable en $x_0$, entonces
+\[
+f'(x_0)=0.
+\]
+\end{teorema}
+
+\enlibro{Libro: Cap.~VII (Derivadas), \S\,7.3 (Teoremas del valor medio), p\'ag.~233.
+(Teorema 7.7 del libro.)}
+
+\begin{demostracion}
+Supongamos que $x_0$ es un \emph{m\'inimo} de $f$ (el caso del m\'aximo es totalmente
+an\'alogo). Entonces, para todo $x\in(a,b)$,
+\[
+f(x_0)\le f(x),\qquad\text{o sea}\qquad f(x)-f(x_0)\ge 0.
+\]
+Como $f$ es derivable en $x_0$, sus derivadas laterales existen y coinciden con $f'(x_0)$.
+Calcul\'emoslas. Para la \emph{derivada por la derecha}, cuando $x\to x_0^{+}$ es $x>x_0$,
+luego $x-x_0>0$; junto con $f(x)-f(x_0)\ge 0$ resulta $\frac{f(x)-f(x_0)}{x-x_0}\ge 0$ y,
+por conservaci\'on del signo en el l\'imite,
+\[
+f'_{+}(x_0)=\lim_{x\to x_0^{+}}\frac{f(x)-f(x_0)}{x-x_0}\ge 0.
+\tag{10}
+\]
+Para la \emph{derivada por la izquierda}, cuando $x\to x_0^{-}$ es $x<x_0$, luego
+$x-x_0<0$; siendo a\'un $f(x)-f(x_0)\ge 0$, resulta $\frac{f(x)-f(x_0)}{x-x_0}\le 0$ y por lo
+tanto
+\[
+f'_{-}(x_0)=\lim_{x\to x_0^{-}}\frac{f(x)-f(x_0)}{x-x_0}\le 0.
+\tag{11}
+\]
+Como $f$ es derivable en $x_0$, es $f'_{-}(x_0)=f'_{+}(x_0)=f'(x_0)$. Por $(10)$ es
+$f'(x_0)\ge 0$ y por $(11)$ es $f'(x_0)\le 0$; luego $f'(x_0)=0$, que es lo que
+quer\'iamos demostrar.
+\end{demostracion}
+
+\par\noindent\emph{Nota:} la hip\'otesis de que $x_0$ sea \emph{interior} es esencial. Si $f$
+estuviera definida en un cerrado $[a,b]$ y alcanzara su extremo en un borde, la derivada
+(lateral) no tiene por qu\'e anularse; el argumento usa derivadas por ambos lados.
+
+% ==========================================================================
+\subsection{T17. Teorema de Rolle}
+% ==========================================================================
+
+\begin{teorema}[Rolle]\label{teo:rolle}
+Si $f$ es continua en $[a,b]$, derivable en $(a,b)$ y $f(a)=f(b)$, entonces existe
+$c\in(a,b)$ tal que
+\[
+f'(c)=0.
+\]
+\end{teorema}
+
+\enlibro{Libro: Cap.~VII (Derivadas), \S\,7.3, p\'ag.~234. (Teorema 7.8 del libro.)}
+
+\begin{demostracion}
+Al ser $f$ continua en el intervalo cerrado $[a,b]$, por el Teorema de Weierstrass
+(Teorema 6.26 del libro: una funci\'on continua en un cerrado y acotado alcanza su m\'aximo
+y su m\'inimo) existen $x_1,x_2\in[a,b]$ tales que $f(x_1)$ es el valor m\'inimo y $f(x_2)$
+el valor m\'aximo de $f$ en $[a,b]$. Distinguimos dos casos.
+
+\emph{Caso 1: alguno de los extremos est\'a en el interior.} Si $x_1\neq a$ y $x_1\neq b$,
+entonces $x_1\in(a,b)$ y, considerando $f$ restringida a $(a,b)$, estamos en las condiciones
+del Teorema de Fermat (Teorema~\ref{teo:fermat}); luego $f'(x_1)=0$ y basta tomar $c=x_1$.
+An\'alogamente si $x_2\neq a$ y $x_2\neq b$, sirve $c=x_2$.
+
+\emph{Caso 2: tanto el m\'inimo como el m\'aximo se alcanzan en los bordes.} Es decir, cada
+uno de $x_1,x_2$ es $a$ o $b$. Como $f(a)=f(b)$, en todos los casos resulta
+$f(x_1)=f(x_2)$. Pero entonces, para todo $x\in[a,b]$,
+\[
+f(x_1)\le f(x)\le f(x_2)=f(x_1),
+\]
+por ser $x_1$ m\'inimo y $x_2$ m\'aximo, de modo que $f(x)=f(x_1)$ para todo $x\in[a,b]$:
+la funci\'on es constante. Toda funci\'on constante tiene derivada nula en todo punto, as\'i
+que $f'(c)=0$ para cualquier $c\in(a,b)$.
+\end{demostracion}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.1]
+  \draw[->] (-0.4,0) -- (5.2,0) node[right]{$x$};
+  \draw[->] (0,-0.3) -- (0,3) node[above]{$y$};
+  % curva con máximo interior
+  \draw[thick,blue] plot[domain=0.6:4.4,samples=80]
+     ({\x},{1.1+1.4*sin((\x-0.6)/3.8*180)});
+  \def\cx{2.5}
+  \draw[dashed] (0.6,1.1) -- (4.4,1.1);
+  \draw[densely dashed] (\cx,0) -- (\cx,2.5);
+  % tangente horizontal en c
+  \draw[red,thick] (\cx-1.0,2.5) -- (\cx+1.0,2.5);
+  \filldraw (\cx,2.5) circle (1.4pt);
+  \node[below] at (0.6,0) {$a$};
+  \node[below] at (4.4,0) {$b$};
+  \node[below] at (\cx,0) {$c$};
+  \node[left] at (0.6,1.1) {$f(a)\!=\!f(b)$};
+  \node[red,above right] at (\cx+0.2,2.55) {$f'(c)=0$};
+\end{tikzpicture}
+\end{center}
+
+\par\noindent\emph{Interpretaci\'on geom\'etrica:} si los valores en los extremos coinciden,
+en alg\'un punto interior la recta tangente es horizontal.
+
+% ==========================================================================
+\subsection{T18. Teorema de Lagrange (del valor medio)}
+% ==========================================================================
+
+\begin{teorema}[Lagrange / del valor medio]\label{teo:lagrange}
+Si $f$ es continua en $[a,b]$ y derivable en $(a,b)$, entonces existe $c\in(a,b)$ tal que
+\[
+\frac{f(b)-f(a)}{b-a}=f'(c).
+\]
+\end{teorema}
+
+\enlibro{Libro: Cap.~VII (Derivadas), \S\,7.3, p\'ag.~235. (Teorema 7.9 del libro.)}
+
+\begin{demostracion}
+La idea es restar a $f$ la cuerda que une $\bigl(a,f(a)\bigr)$ con $\bigl(b,f(b)\bigr)$, para
+caer en las hip\'otesis de Rolle. La ecuaci\'on de dicha cuerda es
+\[
+y-f(a)=\frac{f(b)-f(a)}{b-a}\,(x-a),
+\]
+de modo que consideramos la funci\'on
+\[
+g(x)=f(x)-\frac{f(b)-f(a)}{b-a}\,(x-a)-f(a),
+\]
+que mide la distancia vertical entre el gr\'afico de $f$ y la cuerda. Esta funci\'on es
+continua en $[a,b]$ y derivable en $(a,b)$, por ser resta de funciones de ese tipo (la
+funci\'on af\'in es derivable en todo $\R$). Adem\'as,
+\begin{align*}
+g(a)&=f(a)-\frac{f(b)-f(a)}{b-a}\,(a-a)-f(a)=f(a)-0-f(a)=0,\\[2pt]
+g(b)&=f(b)-\frac{f(b)-f(a)}{b-a}\,(b-a)-f(a)=f(b)-\bigl(f(b)-f(a)\bigr)-f(a)=0.
+\end{align*}
+Luego $g(a)=g(b)$ y, por el Teorema de Rolle (Teorema~\ref{teo:rolle}), existe $c\in(a,b)$
+tal que $g'(c)=0$. Pero
+\[
+g'(x)=f'(x)-\frac{f(b)-f(a)}{b-a},
+\]
+de manera que $g'(c)=0$ da
+\[
+0=f'(c)-\frac{f(b)-f(a)}{b-a},
+\]
+equivalente a $\ds\frac{f(b)-f(a)}{b-a}=f'(c)$, que es lo que quer\'iamos demostrar.
+\end{demostracion}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.1]
+  \draw[->] (-0.4,0) -- (5.6,0) node[right]{$x$};
+  \draw[->] (0,-0.3) -- (0,3.2) node[above]{$y$};
+  \def\ax{0.7} \def\bx{4.8}
+  % curva
+  \draw[thick,blue] plot[domain=\ax:\bx,samples=80]
+     ({\x},{0.5+0.9*(\x-0.7)-0.13*(\x-0.7)*(\x-0.7)});
+  \def\fa{0.5}
+  \def\fb{0.5+0.9*(4.8-0.7)-0.13*(4.8-0.7)*(4.8-0.7)}
+  % cuerda
+  \draw[red,thick] (\ax,{\fa}) -- (\bx,{\fb});
+  % punto c: pendiente de la cuerda
+  \def\cx{2.16}
+  \def\fc{0.5+0.9*(\cx-0.7)-0.13*(\cx-0.7)*(\cx-0.7)}
+  % tangente en c (pendiente cuerda = (fb-fa)/(bx-ax))
+  \pgfmathsetmacro{\m}{(0.5+0.9*(4.8-0.7)-0.13*(4.8-0.7)*(4.8-0.7)-0.5)/(4.8-0.7)}
+  \draw[red,thick,dashed] ({\cx-1.2},{\fc-1.2*\m}) -- ({\cx+1.2},{\fc+1.2*\m});
+  \filldraw (\cx,{\fc}) circle (1.4pt);
+  \filldraw (\ax,{\fa}) circle (1.2pt);
+  \filldraw (\bx,{\fb}) circle (1.2pt);
+  \draw[densely dotted] (\cx,0) -- (\cx,{\fc});
+  \node[below] at (\ax,0) {$a$};
+  \node[below] at (\bx,0) {$b$};
+  \node[below] at (\cx,0) {$c$};
+\end{tikzpicture}
+\end{center}
+
+\par\noindent\emph{Interpretaci\'on geom\'etrica:} existe un punto interior $c$ en el que la
+tangente al gr\'afico es paralela a la cuerda que une los extremos. Observemos que, rec\'i\-pro\-camente,
+si se admite Lagrange, el Teorema de Rolle se obtiene como caso particular tomando
+$f(a)=f(b)$.
+
+% ==========================================================================
+\subsection{T19. Teorema de Cauchy (del valor medio generalizado)}
+% ==========================================================================
+
+\begin{teorema}[Cauchy]\label{teo:cauchy-vm}
+Si $f$ y $g$ son continuas en $[a,b]$ y derivables en $(a,b)$, entonces existe $c\in(a,b)$
+tal que
+\[
+\bigl(f(b)-f(a)\bigr)\,g'(c)=\bigl(g(b)-g(a)\bigr)\,f'(c).
+\]
+Si, adem\'as, $g'(x)\neq 0$ para todo $x\in(a,b)$ (con lo cual tambi\'en $g(b)\neq g(a)$),
+entonces
+\[
+\frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(c)}{g'(c)}.
+\]
+\end{teorema}
+
+\enlibro{Libro: Cap.~VII (Derivadas), \S\,7.3, p\'ag.~235--236. (Teorema 7.10 del libro.)}
+
+\begin{demostracion}
+Imitando la idea de Lagrange, consideramos la funci\'on
+\[
+h(x)=\bigl(f(b)-f(a)\bigr)\,g(x)-\bigl(g(b)-g(a)\bigr)\,f(x),
+\]
+que es continua en $[a,b]$ y derivable en $(a,b)$, por ser resta de productos de funciones
+de ese tipo. Adem\'as, evaluando en los extremos,
+\begin{align*}
+h(a)&=\bigl(f(b)-f(a)\bigr)g(a)-\bigl(g(b)-g(a)\bigr)f(a)=f(b)\,g(a)-g(b)\,f(a),\\[2pt]
+h(b)&=\bigl(f(b)-f(a)\bigr)g(b)-\bigl(g(b)-g(a)\bigr)f(b)=f(b)\,g(a)-g(b)\,f(a),
+\end{align*}
+de modo que $h(b)-h(a)=0$, es decir $h(a)=h(b)$. Entonces $h$ satisface las condiciones del
+Teorema de Rolle (Teorema~\ref{teo:rolle}); por lo tanto existe $c\in(a,b)$ tal que
+$h'(c)=0$. Pero
+\[
+h'(x)=\bigl(f(b)-f(a)\bigr)\,g'(x)-\bigl(g(b)-g(a)\bigr)\,f'(x),
+\]
+luego
+\[
+0=h'(c)=\bigl(f(b)-f(a)\bigr)\,g'(c)-\bigl(g(b)-g(a)\bigr)\,f'(c),
+\]
+que es la primera igualdad buscada. Si adem\'as $g'(x)\neq 0$ en todo $(a,b)$, entonces, en
+particular, $g(b)\neq g(a)$ (de lo contrario Rolle aplicado a $g$ dar\'ia un punto con
+derivada nula) y $g'(c)\neq 0$, de modo que podemos dividir miembro a miembro y obtener
+\[
+\frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(c)}{g'(c)}.\qedhere
+\]
+\end{demostracion}
+
+\par\noindent\emph{Nota:} para $g(x)=x$ se recupera el Teorema de Lagrange. El libro
+subraya que la ``demostraci\'on'' de Cauchy que consiste en aplicar Lagrange por separado a
+$f$ y a $g$ y dividir las dos igualdades \emph{es incorrecta}, porque el punto $c$ que da
+Lagrange depende de la funci\'on y no tiene por qu\'e ser el mismo para $f$ y para $g$; la
+funci\'on auxiliar $h$ es la que produce un \'unico $c$ v\'alido para ambas.

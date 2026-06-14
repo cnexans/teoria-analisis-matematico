@@ -1,0 +1,2374 @@
+\documentclass[11pt,oneside]{article}
+% ==========================================================================
+%  Preámbulo compartido — Demostraciones de Análisis (basado en Noriega)
+% ==========================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noquoting]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,decorations.pathreplacing,patterns,positioning}
+\usepackage[hidelinks]{hyperref}
+\usepackage{geometry}
+\geometry{a4paper,margin=2.6cm}
+\usepackage{parskip}
+
+% --- Entornos de teoremas (numerados por sección) -------------------------
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}[section]
+\newtheorem{proposicion}[teorema]{Proposición}
+\newtheorem{lema}[teorema]{Lema}
+\newtheorem{corolario}[teorema]{Corolario}
+
+\theoremstyle{definition}
+\newtheorem{definicion}[teorema]{Definición}
+\newtheorem{observacion}[teorema]{Observación}
+
+% Demostración con la palabra "Demostración" en NEGRITA y q.e.d. al estilo del libro
+\renewcommand{\qedsymbol}{$/\!/\!/$}
+\renewcommand{\proofname}{Demostraci\'on}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par
+  \pushQED{\qed}%
+  \normalfont \topsep6\p@\@plus6\p@\relax
+  \trivlist
+  \item[\hskip\labelsep\bfseries #1\@addpunct{.}]\ignorespaces
+}{%
+  \popQED\endtrivlist\@endpefalse
+}
+\makeatother
+
+% --- Macros de notación ---------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\sucesion}[1]{\left(#1\right)_{n\in\N}}
+\newcommand{\ds}{\displaystyle}
+
+% Caja de "ubicación en el libro"
+\usepackage{tcolorbox}
+\newtcolorbox{ubicacion}{colback=gray!8,colframe=gray!45,boxrule=0.4pt,
+  left=4pt,right=4pt,top=2pt,bottom=2pt,fontupper=\small\itshape}
+\newcommand{\enlibro}[1]{\begin{ubicacion}#1\end{ubicacion}}
+
+% Fondo azul pastel SOLO para los Teoremas (los distingue de proposiciones,
+% lemas y corolarios, que quedan sin fondo). El final consta de probar teoremas.
+\tcbuselibrary{skins,breakable}
+\tcolorboxenvironment{teorema}{
+  enhanced jigsaw, breakable,
+  colback=blue!8, colframe=blue!45, boxrule=0.5pt,
+  sharp corners, left=6pt, right=6pt, top=4pt, bottom=4pt,
+  before skip=10pt, after skip=4pt}
+
+% Demostración de TEOREMAS con fondo azul (igual que el enunciado). Las
+% demostraciones de proposiciones/lemas usan el entorno \proof normal (sin fondo).
+\newtcolorbox{demostracioncaja}{enhanced jigsaw, breakable,
+  colback=blue!8, colframe=blue!45, boxrule=0.5pt,
+  sharp corners, left=6pt, right=6pt, top=4pt, bottom=4pt,
+  before skip=4pt, after skip=10pt}
+\newenvironment{demostracion}
+  {\begin{demostracioncaja}\begin{proof}}
+  {\end{proof}\end{demostracioncaja}}
+
+\title{\textbf{Demostraciones de Análisis Matemático}\\[2mm]
+\large Recopilación de teoremas para el final\\[1mm]
+\normalsize Basado en \emph{Cálculo diferencial e integral}, R.\,J.\,Noriega (1991)}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent Este documento reúne las demostraciones de los teoremas pedidos, siguiendo
+el método de desarrollo deductivo y riguroso del libro de Noriega. Cada teorema indica
+la ubicación donde se desarrolla en el libro. Cuando una demostración no aparece de
+forma textual en el texto (o el libro la deja como ejercicio), se la reconstruye en el
+mismo estilo y se lo señala explícitamente con una \emph{nota}. Las proposiciones y
+lemas auxiliares no triviales se incluyen como tales.
+\end{abstract}
+\tableofcontents
+\newpage
+
+% ===== sec1 =====
+\section{Completitud y el número $e$}
+
+% ====================================================================
+\subsection{T1. Existencia del ínfimo}
+% ====================================================================
+
+El libro toma la existencia del supremo como propiedad básica (axioma) de
+$\R$ y \emph{deduce} de ella la existencia del ínfimo. Recordemos primero las
+nociones duales de las de cota superior y supremo.
+
+\begin{definicion}[Cota inferior e ínfimo]
+Sea $A\subseteq\R$.
+Un número real $d$ se dice \emph{cota inferior} de $A$ si para todo $a\in A$
+es $d\le a$. Si $A$ tiene alguna cota inferior se dice \emph{acotado
+inferiormente}.
+
+Un número real $d$ se dice \emph{ínfimo} de $A$ (y se escribe $d=\inf A$) si
+cumple las dos propiedades siguientes:
+\begin{itemize}
+  \item[$I_1$)] $d$ es cota inferior de $A$;
+  \item[$I_2$)] si $k$ es cota inferior de $A$, entonces $k\le d$
+        (es decir, $d$ es la \emph{mayor} cota inferior de $A$).
+\end{itemize}
+\end{definicion}
+\enlibro{Libro: Cap.~I, \S 1.8 (Propiedad de completitud), p\'ag.~40.
+(Definiciones 1.23 y 1.24 del libro.)}
+
+\begin{observacion}[Axioma de completitud]
+Si $A$ es un conjunto de números reales, $A\subseteq\R$, no vacío y acotado
+superiormente, entonces existe
+\[
+   c=\sup A .
+\]
+Esta es la propiedad básica restante de $\R$; el libro la adopta sin
+demostración.
+\end{observacion}
+\enlibro{Libro: Cap.~I, \S 1.8, p\'ag.~39. (Propiedad de completitud del libro.)}
+
+En la demostración usaremos la caracterización $\varepsilon$ del supremo, que
+se enuncia y demuestra con todo detalle en la subsección~T2.
+
+\begin{proposicion}[Caracterización $\varepsilon$ del supremo]\label{prop:carac-sup}
+Sea $A\subseteq\R$ no vacío y acotado superiormente, y sea $c=\sup A$.
+Entonces para todo $\varepsilon>0$ existe $a\in A$ tal que $c-\varepsilon<a$.
+\end{proposicion}
+\enlibro{Libro: Cap.~I, \S 1.8, p\'ag.~39. (Proposici\'on 1.22 del libro; demostrada en T2.)}
+
+\begin{teorema}[Existencia del ínfimo]
+Sea $A\subseteq\R$ acotado inferiormente y no vacío. Entonces existe
+\[
+   d=\inf A .
+\]
+\end{teorema}
+\enlibro{Libro: Cap.~I, \S 1.8, p\'ag.~40. (Proposici\'on 1.25 del libro.)}
+
+\begin{demostracion}
+La idea del libro es \emph{reducir} la existencia del ínfimo a la del supremo,
+aplicando el axioma de completitud al conjunto de todas las cotas inferiores de
+$A$. Formamos entonces el conjunto
+\[
+   B=\{\,x\in\R : x \text{ es cota inferior de } A\,\},
+\]
+o sea, $B$ es el conjunto de todas las cotas inferiores de $A$.
+
+\medskip
+\noindent\textbf{Paso 1: $B$ es no vacío.}
+Por hipótesis $A$ es acotado inferiormente, lo que significa precisamente que
+$A$ posee alguna cota inferior; esa cota inferior es un elemento de $B$. Luego
+$B\neq\varnothing$.
+
+\medskip
+\noindent\textbf{Paso 2: $B$ es acotado superiormente.}
+Como $A\neq\varnothing$, existe algún $a\in A$. Sea $x\in B$ cualquiera;
+entonces $x$ es cota inferior de $A$ y, en particular, $x\le a$. Como esto vale
+para todo $x\in B$, el número $a$ es cota superior de $B$. Por lo tanto $B$ está
+acotado superiormente.
+
+\medskip
+\noindent\textbf{Paso 3: existe $d=\sup B$.}
+Reuniendo los Pasos 1 y 2, $B$ es no vacío y acotado superiormente. Por el
+\emph{axioma de completitud} existe
+\[
+   d=\sup B .
+\]
+
+\medskip
+\noindent\textbf{Paso 4: $d$ es la mayor cota inferior de $A$.}
+Probaremos que este $d$ satisface $I_1$ e $I_2$.
+
+\emph{Verificación de $I_2$.}
+Como $d=\sup B$, en particular $d$ es cota superior de $B$, es decir
+$d\ge x$ para todo $x\in B$. Pero los elementos de $B$ son exactamente las
+cotas inferiores de $A$; luego $d\ge k$ para toda cota inferior $k$ de $A$.
+Por consiguiente, \emph{si $d$ resultara ser cota inferior de $A$, sería
+automáticamente la mayor}. Así, todo lo que resta es probar $I_1$.
+
+\emph{Verificación de $I_1$.}
+Supongamos, por el absurdo, que $d$ \emph{no} es cota inferior de $A$. Entonces
+existe $a\in A$ con $a<d$. Pongamos
+\[
+   \varepsilon=d-a>0 .
+\]
+Como $d=\sup B$, la Proposición~\ref{prop:carac-sup} (caracterización
+$\varepsilon$ del supremo) asegura la existencia de $x\in B$ con
+\[
+   d-\varepsilon<x,
+   \qquad\text{es decir}\qquad
+   d-(d-a)<x,
+   \qquad\text{o sea}\qquad
+   a<x .
+\]
+Pero $x\in B$ significa que $x$ es cota inferior de $A$ y, en particular,
+$x\le a$. Tenemos así simultáneamente $a<x$ y $x\le a$, lo que contradice la
+tricotomía. La contradicción provino de suponer que $d$ no era cota inferior de
+$A$; por lo tanto $d$ es cota inferior de $A$, esto es, $d$ cumple $I_1$.
+
+\medskip
+De $I_1$ e $I_2$ concluimos que $d=\inf A$, lo que termina la demostración.
+\end{demostracion}
+
+\noindent\emph{Nota:} la demostración reproduce fielmente la del libro
+(Proposición 1.25), que efectivamente construye $B$ y aplica completitud; sólo
+se han explicitado los pasos intermedios y el uso de la Proposición~1.22 para
+que ``no queden dudas en el razonamiento''.
+
+% ====================================================================
+\subsection{T2. Definiciones equivalentes de supremo}
+% ====================================================================
+
+\begin{definicion}[Cota superior y supremo]
+Sea $A\subseteq\R$.
+Un número real $c$ se dice \emph{cota superior} de $A$ si para todo $a\in A$ es
+$a\le c$. Si $A$ posee alguna cota superior se dice \emph{acotado
+superiormente}.
+
+Un número real $c$ se dice \emph{supremo} de $A$ (y se escribe $c=\sup A$) si
+cumple las dos propiedades siguientes:
+\begin{itemize}
+  \item[$S_1$)] $c$ es cota superior de $A$;
+  \item[$S_2$)] si $d$ es cota superior de $A$, entonces $c\le d$
+        (es decir, $c$ es la \emph{menor} de las cotas superiores de $A$).
+\end{itemize}
+\end{definicion}
+\enlibro{Libro: Cap.~I, \S 1.8, p\'ags.~37--38.
+(Definiciones 1.20 y 1.21 del libro.)}
+
+La definición anterior describe al supremo como la \emph{mínima cota superior}.
+El siguiente teorema da una caracterización equivalente, de gran utilidad
+operativa, mediante un argumento con $\varepsilon$.
+
+\begin{teorema}[Caracterización $\varepsilon$ del supremo]
+Sea $A\subseteq\R$ acotado superiormente y no vacío. Para un número real $c$
+son equivalentes:
+\begin{itemize}
+  \item[\textup{(i)}] $c=\sup A$ (es decir, $c$ es la mínima cota superior de $A$);
+  \item[\textup{(ii)}] $c$ satisface simultáneamente:
+     \begin{itemize}
+       \item[$S_1$)] $c$ es cota superior de $A$;
+       \item[$S_2$)] para todo $\varepsilon>0$ existe $a\in A$ tal que
+                     $c-\varepsilon<a$.
+     \end{itemize}
+\end{itemize}
+\end{teorema}
+\enlibro{Libro: Cap.~I, \S 1.8, p\'ag.~39. (Proposici\'on 1.22 del libro.)}
+
+\begin{demostracion}
+Probamos las dos implicaciones.
+
+\medskip
+\noindent$(\mathrm{i})\Rightarrow(\mathrm{ii})$.
+Supongamos que $c=\sup A$. Entonces, por la propiedad $S_1$ de la definición de
+supremo, $c$ es cota superior de $A$; queda probado $S_1$ de (ii).
+
+Para ver $S_2$, sea $\varepsilon>0$ arbitrario y consideremos el número
+$c-\varepsilon$. Como $\varepsilon>0$ se tiene $c-\varepsilon<c$. Si
+$c-\varepsilon$ fuese cota superior de $A$, entonces, por ser $c$ la
+\emph{menor} cota superior, sería $c\le c-\varepsilon$, esto es
+$\varepsilon\le 0$, lo cual es falso. Por lo tanto $c-\varepsilon$ \emph{no} es
+cota superior de $A$. Que $c-\varepsilon$ no sea cota superior significa que no
+es cierto que $a\le c-\varepsilon$ para todo $a\in A$; o sea, que existe algún
+$a\in A$ con $a>c-\varepsilon$. Esto es exactamente $S_2$.
+
+\medskip
+\noindent$(\mathrm{ii})\Rightarrow(\mathrm{i})$.
+Supongamos que $c$ satisface $S_1$ y $S_2$. Por $S_1$, $c$ es cota superior de
+$A$; resta probar que es la menor.
+
+Sea $d$ una cota superior cualquiera de $A$ y supongamos, por el absurdo, que
+$d<c$. Pongamos
+\[
+   \varepsilon=c-d>0 .
+\]
+Por $S_2$ existe $a\in A$ con $c-\varepsilon<a$. Pero
+\[
+   c-\varepsilon=c-(c-d)=d,
+\]
+de modo que $d<a$. Esto contradice que $d$ sea cota superior de $A$ (que exige
+$a\le d$). La contradicción muestra que no puede ser $d<c$; luego $c\le d$.
+Como $d$ era una cota superior arbitraria, $c$ es la menor cota superior, es
+decir $c=\sup A$.
+\end{demostracion}
+
+% ====================================================================
+\subsection{T3. La sucesión $\left(1+\tfrac1n\right)^n$ y el número $e$}
+% ====================================================================
+
+El número $e$ se define como el límite de una sucesión particular. Para
+garantizar que ese límite existe el libro emplea, como lema central, el
+teorema de convergencia de las sucesiones monótonas acotadas.
+
+\begin{proposicion}[Convergencia de sucesiones monótonas acotadas]\label{prop:mon}
+Sea $(a_n)_{n\ge 1}$ una sucesión creciente.
+\begin{itemize}
+  \item[\textup{a)}] Si $(a_n)_{n\ge 1}$ es acotada, entonces es convergente, y
+        $\ds\lim_{n\to\infty}a_n=\sup\{a_n:n\in\N\}$.
+  \item[\textup{b)}] Si $(a_n)_{n\ge 1}$ no es acotada, entonces
+        $\ds\lim_{n\to\infty}a_n=+\infty$.
+\end{itemize}
+(Vale el resultado análogo, con ínfimo y $-\infty$, para sucesiones
+decrecientes.)
+\end{proposicion}
+\enlibro{Libro: Cap.~III, \S 3.5, p\'ag.~112. (Proposici\'on 3.18 del libro.)}
+
+\begin{proof}[Demostración de a)]
+Sea $A=\{a_n:n\in\N\}$ el conjunto de los valores de la sucesión. Por hipótesis
+la sucesión es acotada, luego $A$ es no vacío y acotado superiormente; por el
+axioma de completitud existe $L=\sup A$. Veamos que $a_n\to L$.
+
+Sea $\varepsilon>0$. Por la caracterización $\varepsilon$ del supremo
+(Proposición~1.22, véase T2) existe un índice $n_0$ tal que
+$a_{n_0}>L-\varepsilon$. Como la sucesión es creciente, para todo $n\ge n_0$ es
+$a_{n_0}\le a_n$, y como $L$ es cota superior de $A$ es $a_n\le L$. Por lo tanto
+\[
+   L-\varepsilon<a_{n_0}\le a_n\le L<L+\varepsilon
+   \qquad(n\ge n_0),
+\]
+de donde $\abs{a_n-L}<\varepsilon$ para todo $n\ge n_0$. Esto prueba que
+$\ds\lim_{n\to\infty}a_n=L$.
+\end{proof}
+
+\noindent\emph{Nota:} se incluyó únicamente la parte a), que es la que se usa
+para el número $e$; la prueba sigue la del libro y descansa sobre el axioma de
+completitud y la Proposición~1.22 de T2.
+
+\medskip
+Para el desarrollo binomial de la sucesión se utilizan dos resultados clásicos
+del Capítulo~I.
+
+\begin{lema}[Desigualdad de Bernoulli]\label{lem:bern}
+Si $h$ es un número real con $h>-1$, entonces para todo $n\in\N$ vale
+\[
+   (1+h)^n\ge 1+nh .
+\]
+\end{lema}
+\enlibro{Libro: Cap.~I, p\'ag.~22. (Proposici\'on 1.12 del libro.)}
+
+\begin{lema}[Fórmula del binomio de Newton]\label{lem:binom}
+Si $a$ y $b$ son números reales cualesquiera, entonces para todo $n\in\N$ vale
+\[
+   (a+b)^n=\sum_{k=0}^{n}\binom{n}{k}a^{k}b^{\,n-k} .
+\]
+\end{lema}
+\enlibro{Libro: Cap.~I, p\'ag.~28. (Teorema 1.13 del libro.)}
+
+\begin{teorema}[Convergencia de $(1+1/n)^n$; definición de $e$]
+La sucesión de término general
+\[
+   a_n=\left(1+\frac1n\right)^{\!n}
+\]
+es estrictamente creciente y acotada; más precisamente, $2\le a_n<3$ para todo
+$n\in\N$. En consecuencia converge, y su límite se llama el número $e$:
+\[
+   e=\lim_{n\to\infty}\left(1+\frac1n\right)^{\!n},
+   \qquad 2\le e\le 3 .
+\]
+\end{teorema}
+\enlibro{Libro: Cap.~III, \S 3.6 (El número $e$), p\'ags.~114--115.}
+
+\begin{demostracion}
+\noindent\textbf{Desarrollo binomial.}
+Aplicando la fórmula de Newton (Lema~\ref{lem:binom}) con $a=\tfrac1n$ y $b=1$,
+\[
+   a_n=\left(1+\frac1n\right)^{\!n}
+      =\sum_{k=0}^{n}\binom{n}{k}\frac{1}{n^{k}}
+      =\sum_{k=0}^{n}\frac{n!}{k!\,(n-k)!}\cdot\frac{1}{n^{k}}
+      =\sum_{k=0}^{n}\frac{1}{k!}\cdot\frac{n!}{n^{k}(n-k)!}.
+\]
+Ahora bien, por definición de factorial,
+\[
+   \frac{n!}{(n-k)!}=n(n-1)(n-2)\cdots\bigl(n-(k-1)\bigr)
+\]
+(producto de $k$ factores), de modo que
+\[
+   \frac{n!}{n^{k}(n-k)!}
+   =\frac{n}{n}\cdot\frac{n-1}{n}\cdots\frac{n-(k-1)}{n}
+   =1\cdot\Bigl(1-\frac1n\Bigr)\Bigl(1-\frac2n\Bigr)\cdots\Bigl(1-\frac{k-1}{n}\Bigr).
+\]
+En definitiva, obtenemos la identidad fundamental
+\[
+   a_n=\left(1+\frac1n\right)^{\!n}
+      =\sum_{k=0}^{n}\frac{1}{k!}\,
+        \Bigl(1-\frac1n\Bigr)\Bigl(1-\frac2n\Bigr)\cdots\Bigl(1-\frac{k-1}{n}\Bigr).
+   \tag{I}
+\]
+
+\medskip
+\noindent\textbf{La sucesión es estrictamente creciente.}
+Escribamos (I) para el índice $n+1$:
+\[
+   a_{n+1}=\sum_{k=0}^{n+1}\frac{1}{k!}\,
+        \Bigl(1-\frac{1}{n+1}\Bigr)\Bigl(1-\frac{2}{n+1}\Bigr)\cdots
+        \Bigl(1-\frac{k-1}{n+1}\Bigr).
+\]
+Comparemos $a_{n+1}$ con $a_n$ término a término. Para cada $j\ge 1$ se tiene
+$\dfrac{j}{n+1}<\dfrac{j}{n}$, luego
+\[
+   1-\frac{j}{n+1}>1-\frac{j}{n}>0 .
+\]
+Por consiguiente, cada uno de los productos que aparecen en $a_{n+1}$ es
+mayor o igual que el correspondiente producto de $a_n$ (y todos los factores
+son positivos). Además, $a_{n+1}$ posee un sumando \emph{adicional}, el de
+índice $k=n+1$, que es estrictamente positivo. Por lo tanto
+\[
+   a_{n+1}>a_n\qquad\text{para todo }n\in\N,
+\]
+es decir, la sucesión es estrictamente creciente. En particular
+$a_n\ge a_1=\bigl(1+1\bigr)^1=2$.
+
+\medskip
+\noindent\textbf{La sucesión es acotada superiormente.}
+En la identidad (I) cada factor de la forma $\bigl(1-\tfrac{j}{n}\bigr)$ con
+$1\le j\le k-1$ es menor que $1$; reemplazándolos todos por $1$ obtenemos
+\[
+   a_n\le\sum_{k=0}^{n}\frac{1}{k!}=1+\sum_{k=1}^{n}\frac{1}{k!}.
+\]
+Por otra parte, para $k\in\N$,
+\[
+   k!=1\cdot 2\cdot 3\cdots k\ \ge\ 2\cdot 2\cdots 2=2^{\,k-1},
+   \qquad\text{luego}\qquad \frac{1}{k!}\le\frac{1}{2^{\,k-1}} .
+\]
+Sumando la progresión geométrica de razón $\tfrac12$,
+\[
+   a_n\le 1+\sum_{k=1}^{n}\frac{1}{2^{\,k-1}}
+       =1+\frac{1-\bigl(\tfrac12\bigr)^{n}}{1-\tfrac12}
+       =1+2\Bigl(1-\bigl(\tfrac12\bigr)^{n}\Bigr)
+       <1+2=3 .
+\]
+Hemos probado entonces que
+\[
+   2\le a_n<3\qquad\text{para todo }n\in\N,
+\]
+de modo que la sucesión es acotada.
+
+\medskip
+\noindent\textbf{Conclusión.}
+Siendo $(a_n)_{n\ge 1}$ estrictamente creciente y acotada, la
+Proposición~\ref{prop:mon} asegura que converge. Su límite se indica con la
+letra $e$:
+\[
+   e=\lim_{n\to\infty}\left(1+\frac1n\right)^{\!n}.
+\]
+Finalmente, pasando al límite en las desigualdades $2\le a_n<3$ (que se
+conservan en sentido amplio al tomar límite) se obtiene $2\le e\le 3$.
+\end{demostracion}
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  % ejes
+  \draw[-{Stealth}] (-0.3,0) -- (8.6,0) node[right] {$n$};
+  \draw[-{Stealth}] (0,-0.3) -- (0,3.6) node[above] {$a_n$};
+  % cota superior y=3
+  \draw[dashed] (0,3) -- (8.3,3);
+  \node[left] at (0,3) {$3$};
+  % limite e ~ 2.718
+  \draw[dashed,thick] (0,2.718) -- (8.3,2.718);
+  \node[left] at (0,2.718) {$e$};
+  \node[left] at (0,2) {$2$};
+  % puntos de la sucesion creciente acotada (valores ilustrativos)
+  \foreach \x/\y in {1/2.00, 2/2.25, 3/2.37, 4/2.44, 5/2.49, 6/2.52, 7/2.55, 8/2.57}{
+     \fill (\x,\y) circle (1.6pt);
+  }
+  \node[below right] at (5.2,2.49) {\footnotesize $a_n$ crece hacia $e$};
+\end{tikzpicture}
+\end{center}
+
+% ====================================================================
+\subsection{T4. La función $e^{x}$ es biyectiva}
+% ====================================================================
+
+Para $a>1$ el libro define la potencia de exponente real $a^{x}$ ($x\in\R$)
+mediante un supremo, y prueba que así definida es estrictamente creciente. Esos
+hechos, junto con el axioma de completitud, son la base de la biyectividad de
+$e^{x}$.
+
+\begin{definicion}[Potencia de exponente real, $a>1$]
+Sea $a>1$ y sea $x\in\R$. Se define
+\[
+   a^{x}=\sup\{\,a^{t}: t\in\Q,\ t\le x\,\}.
+\]
+\end{definicion}
+\enlibro{Libro: Cap.~I, \S 1.11 (Potencias de exponente real), p\'ag.~51.
+(Definici\'on 1.34 del libro.)}
+
+\begin{lema}[Monotonía estricta de $a^{x}$]\label{lem:mon-pot}
+Sea $a>1$ y sean $x,y\in\R$ con $x<y$. Entonces $a^{x}<a^{y}$.
+\end{lema}
+\enlibro{Libro: Cap.~I, \S 1.11, p\'ag.~51. (Proposici\'on 1.35 del libro.)}
+
+\begin{lema}[Aproximación de $a^{x}$ por exponentes racionales]\label{lem:133}
+Sea $a>1$ y sea $x\in\R$. Entonces, cualquiera sea $\varepsilon>0$, existen
+números racionales $r,r'$ tales que
+\[
+   r<x<r'
+   \qquad\text{y}\qquad
+   a^{r'}-a^{r}<\varepsilon .
+\]
+\end{lema}
+\enlibro{Libro: Cap.~I, \S 1.11, p\'ag.~50. (Lema 1.33 del libro; su demostraci\'on usa la desigualdad de Bernoulli, Lema~\ref{lem:bern}.)}
+
+\begin{observacion}[Comportamiento de $e^{n}$]\label{obs:lim}
+Como $e>1$, se tiene
+\[
+   \lim_{n\to\infty}e^{n}=+\infty
+   \qquad\text{y}\qquad
+   \lim_{n\to\infty}e^{-n}=0 .
+\]
+\end{observacion}
+\enlibro{Libro: Cap.~III, \S 3.7, p\'ag.~119. (Usado en la demostraci\'on de la Proposici\'on 3.20.)}
+
+\begin{teorema}[Biyectividad de $e^{x}$]
+La función $f:\R\to\R_{>0}$ dada por $f(x)=e^{x}$ es biyectiva.
+\end{teorema}
+\enlibro{Libro: Cap.~III, \S 3.7 (La función logaritmo), p\'ag.~119.
+(Proposici\'on 3.20 del libro.)}
+
+\begin{demostracion}
+Observemos primero que, por ser $e^{x}$ una potencia de exponente real con base
+$e>0$, es $e^{x}>0$ para todo $x\in\R$; tiene sentido entonces considerar $f$ con
+imagen en $\R_{>0}$.
+
+\medskip
+\noindent\textbf{Inyectividad.}
+Sean $x,x'\in\R$ con $x\neq x'$; podemos suponer $x<x'$. Como $e>1$, el
+Lema~\ref{lem:mon-pot} (monotonía estricta) da $e^{x}<e^{x'}$, en particular
+$f(x)\neq f(x')$. Por lo tanto $f$ es inyectiva.
+
+\medskip
+\noindent\textbf{Suryectividad.}
+Sea $y\in\R_{>0}$ arbitrario, es decir $y>0$. Debemos hallar $s\in\R$ con
+$e^{s}=y$. Consideremos el conjunto
+\[
+   A=\{\,c\in\R: e^{c}<y\,\}.
+\]
+
+\emph{$A$ es no vacío.} Por la Observación~\ref{obs:lim}, $e^{-n}\to 0$; luego
+existe $m\in\N$ con $e^{-m}<y$, de modo que $c=-m\in A$.
+
+\emph{$A$ es acotado superiormente.} De nuevo por la Observación~\ref{obs:lim},
+$e^{n}\to+\infty$; luego existe $n_0\in\N$ con $e^{n_0}>y$. Afirmamos que $n_0$
+es cota superior de $A$: si $c\in A$, entonces $e^{c}<y<e^{n_0}$ y, por la
+monotonía estricta (Lema~\ref{lem:mon-pot}), debe ser $c<n_0$.
+
+Como $A$ es no vacío y acotado superiormente, el axioma de completitud asegura
+la existencia de
+\[
+   s=\sup A .
+\]
+Probaremos que $e^{s}=y$, con lo que quedará probada la suryectividad. Si fuese
+$e^{s}\neq y$ se tendría una de las alternativas $e^{s}<y$ o $e^{s}>y$;
+descartamos ambas.
+
+\medskip
+\emph{Caso $e^{s}<y$.} Pongamos $\varepsilon=y-e^{s}>0$. Por el
+Lema~\ref{lem:133} (aplicado a $a=e>1$ y al punto $s$) existen racionales
+$r<s<r'$ con $e^{r'}-e^{r}<\varepsilon$. Como $r<s$, la monotonía estricta da
+$e^{r}<e^{s}$, de modo que
+\[
+   e^{r'}-e^{s}<e^{r'}-e^{r}<\varepsilon=y-e^{s},
+\]
+y cancelando $e^{s}$ resulta $e^{r'}<y$. Esto significa que $r'\in A$. Pero
+$s=\sup A$ es, en particular, cota superior de $A$, luego $r'\le s$, lo que
+contradice $s<r'$.
+
+\medskip
+\emph{Caso $e^{s}>y$.} Pongamos $\varepsilon=e^{s}-y>0$. Usando nuevamente el
+Lema~\ref{lem:133} obtenemos racionales $r<s<r'$ con
+$e^{r'}-e^{r}<\varepsilon$. Como $s<r'$, la monotonía estricta da
+$e^{s}<e^{r'}$, de modo que
+\[
+   e^{s}-e^{r}<e^{r'}-e^{r}<\varepsilon=e^{s}-y,
+\]
+y cancelando $e^{s}$ resulta $-e^{r}<-y$, es decir $e^{r}>y$. Entonces, para
+todo $c\in A$ es $e^{c}<y<e^{r}$ y, por monotonía estricta, $c<r$; luego $r$ es
+cota superior de $A$. Pero $r<s=\sup A$, y por ser $s$ la \emph{menor} cota
+superior debería ser $s\le r$, lo que contradice $r<s$.
+
+\medskip
+Ambos casos son imposibles; por lo tanto $e^{s}=y$. Como $y>0$ era arbitrario,
+$f$ es suryectiva sobre $\R_{>0}$.
+
+\medskip
+Siendo $f$ inyectiva y suryectiva, $f:\R\to\R_{>0}$, $f(x)=e^{x}$, es
+biyectiva.
+\end{demostracion}
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  % ejes
+  \draw[-{Stealth}] (-3.2,0) -- (2.4,0) node[right] {$x$};
+  \draw[-{Stealth}] (0,-0.4) -- (0,4.2) node[above] {$y$};
+  % grafica de e^x
+  \draw[thick,domain=-3.1:1.35,samples=80,smooth] plot (\x,{exp(\x)});
+  % marcas
+  \draw[dashed] (-3.1,0) -- (-3.1,{exp(-3.1)});
+  \node[below] at (0,0) {\footnotesize $0$};
+  \fill (0,1) circle (1.4pt) node[above left] {\footnotesize $1$};
+  \node[right] at (1.35,{exp(1.35)}) {\footnotesize $y=e^{x}$};
+  \node[align=left] at (-1.9,2.6)
+     {\footnotesize estrictamente creciente,\\[-2pt]\footnotesize $e^{x}>0$, biyectiva sobre $\R_{>0}$};
+\end{tikzpicture}
+\end{center}
+
+
+% ===== sec2 =====
+\section{Sucesiones}
+
+En esta sección reunimos tres resultados centrales de la teoría de sucesiones de
+números reales, tal como se desarrollan en el Capítulo~III del libro de Noriega: el
+\emph{teorema de encaje de intervalos}, el \emph{teorema de Bolzano--Weierstrass} y la
+caracterización de la convergencia mediante la \emph{condición de Cauchy}. Los tres se
+apoyan, en última instancia, en la propiedad de completitud de $\R$ (existencia de
+supremo). Conviene recordar de antemano el resultado sobre sucesiones monótonas, que
+usaremos en la demostración del primero.
+
+\begin{proposicion}[Sucesión monótona y acotada]\label{prop:monotona}
+Sea $\sucesion{a_n}$ una sucesión monótona y acotada. Entonces $\sucesion{a_n}$ es
+convergente. Además, si es creciente, $\ds\lim_{n\to\infty}a_n=\sup\{a_n:n\in\N\}$, y si es
+decreciente, $\ds\lim_{n\to\infty}a_n=\inf\{a_n:n\in\N\}$.
+\end{proposicion}
+
+\enlibro{Libro: Cap.~III, \S\,Sucesiones mon\'otonas, p\'ag.~112. (Proposici\'on 3.19 del
+libro.)}
+
+\par\noindent\emph{Nota:} no reproducimos aquí su demostración (que es una aplicación
+directa de la propiedad de completitud: el límite es el supremo del conjunto de valores en
+el caso creciente, y el ínfimo en el caso decreciente). La usaremos como herramienta ya
+disponible.
+
+% ==========================================================================
+\subsection{T5. Teorema de encaje de intervalos}
+% ==========================================================================
+
+\begin{definicion}[Encaje de intervalos]\label{def:encaje}
+Un \emph{encaje de intervalos} es una sucesión de intervalos cerrados
+$I_n=[a_n,b_n]$, con $a_n\le b_n$, tal que
+\[
+I_1\supseteq I_2\supseteq\cdots\supseteq I_n\supseteq\cdots
+\]
+o, equivalentemente, tal que se verifican las dos condiciones
+\[
+\text{(i)}\quad a_1\le a_2\le\cdots\le a_n\le\cdots,
+\qquad
+\text{(ii)}\quad b_1\ge b_2\ge\cdots\ge b_n\ge\cdots
+\]
+Al número $b_n-a_n$ se lo llama \emph{longitud} del intervalo $I_n=[a_n,b_n]$.
+\end{definicion}
+
+\enlibro{Libro: Cap.~III, \S\,3.9 (Teoremas de encaje de intervalos y de
+Bolzano--Weierstrass), p\'ag.~123. (Definici\'on 3.27 del libro.)}
+
+\begin{teorema}[De encaje de intervalos]\label{teo:encaje}
+Sea $(I_n)_{n\in\N}$ un encaje de intervalos cerrados $I_n=[a_n,b_n]$ tal que su longitud
+tiende a cero, es decir $\ds\lim_{n\to\infty}(b_n-a_n)=0$. Entonces existe un único
+$x\in\R$ que pertenece a todos esos intervalos:
+\[
+\bigcap_{n=1}^{\infty} I_n=\{x\}.
+\]
+\end{teorema}
+
+\enlibro{Libro: Cap.~III, \S\,3.9, p\'ag.~124. (Teorema 3.28 del libro.)}
+
+\begin{demostracion}
+Por definición de encaje sabemos que $a_n\le b_n$ para todo $n\in\N$. Probamos primero
+algo más fuerte:
+\[
+a_k\le b_j\qquad\text{cualesquiera sean } k,j\in\N. \tag{$\ast$}
+\]
+En efecto, sea $n$ un natural mayor que $k$ y que $j$. Por la condición (i) es
+$a_k\le a_n$; sabemos que $a_n\le b_n$; y por la condición (ii) es $b_n\le b_j$. Por
+transitividad, $a_k\le b_j$, lo que prueba $(\ast)$.
+
+De $(\ast)$ resulta que la sucesión $\sucesion{a_n}$ está acotada superiormente por
+cualquier $b_j$, por ejemplo por $b_1$. Como la condición (i) dice que es creciente,
+por la Proposición~\ref{prop:monotona} existe
+\[
+a=\lim_{n\to\infty}a_n=\sup\{a_n:n\in\N\}.
+\]
+En particular $a_n\le a$ para todo $n\in\N$. Análogamente, $\sucesion{b_n}$ está acotada
+inferiormente por cualquier $a_k$, por ejemplo por $a_1$, y por la condición (ii) es
+decreciente; de nuevo por la Proposición~\ref{prop:monotona} existe
+\[
+b=\lim_{n\to\infty}b_n=\inf\{b_n:n\in\N\},
+\]
+con $b\le b_n$ para todo $n\in\N$. Como cada $b_j$ es cota superior del conjunto
+$\{a_n:n\in\N\}$ por $(\ast)$, y $a$ es la \emph{menor} de esas cotas superiores, se
+deduce $a\le b_j$ para todo $j$; luego $a$ es cota inferior de $\{b_j:j\in\N\}$ y, siendo
+$b$ la mayor de ellas, concluimos
+\[
+a\le b.
+\]
+
+Reuniendo lo anterior, para todo $n\in\N$ vale
+\[
+a_n\le a\le b\le b_n,
+\]
+de modo que $[a,b]\subseteq[a_n,b_n]=I_n$. Por lo tanto $[a,b]\subseteq\bigcap_{n=1}^\infty
+I_n$, y en particular la intersección \emph{no es vacía} (contiene a $a$).
+
+Resta ver que esa intersección se reduce a un punto. Sean $x,x'\in\bigcap_{n=1}^\infty I_n$
+y supongamos, sin pérdida de generalidad, que $x\ge x'$. Como ambos pertenecen a todo
+$I_n=[a_n,b_n]$, se tiene $a_n\le x'\le x\le b_n$, de donde
+\[
+0\le x-x'\le b_n-a_n\qquad\text{para todo } n\in\N.
+\]
+Dado $\varepsilon>0$, como $\lim_{n\to\infty}(b_n-a_n)=0$ existe $n_0$ tal que
+$b_{n_0}-a_{n_0}<\varepsilon$; en particular
+\[
+0\le x-x'\le b_{n_0}-a_{n_0}<\varepsilon.
+\]
+Como esto vale cualquiera sea $\varepsilon>0$, resulta $x-x'=0$, o sea $x=x'$. Esto prueba
+que la intersección de todos los $I_n$ se reduce a un punto (necesariamente $a=b$, y ese
+punto es $x=a=b$).
+\end{demostracion}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1]
+  \draw[->] (-0.3,0) -- (11,0) node[right]{$\R$};
+  % intervalos encajados a distintas alturas
+  \foreach \y/\l/\r in {1.7/1/9.6, 1.25/2.7/8.2, 0.85/3.9/7.1, 0.5/4.9/6.5}{
+     \draw[very thick] (\l,\y)--(\r,\y);
+     \draw (\l,\y+0.12)--(\l,\y-0.12);
+     \draw (\r,\y+0.12)--(\r,\y-0.12);
+  }
+  \node[above] at (1,1.78){$a_1$};   \node[above] at (9.6,1.78){$b_1$};
+  \node[above] at (2.7,1.33){$a_2$};  \node[above] at (8.2,1.33){$b_2$};
+  \node[above] at (3.9,0.93){$a_3$};  \node[above] at (7.1,0.93){$b_3$};
+  % el punto común
+  \fill (5.85,0) circle (1.6pt);
+  \node[below] at (5.85,-0.05){$x$};
+  \draw[dashed] (5.85,0)--(5.85,1.78);
+  \node at (10.4,0.7){$\vdots$};
+\end{tikzpicture}
+\caption{Encaje de intervalos cerrados $I_1\supseteq I_2\supseteq\cdots$ cuyas longitudes
+tienden a cero: existe un único punto $x$ común a todos ellos.}
+\end{figure}
+
+% ==========================================================================
+\subsection{T6. Teorema de Bolzano--Weierstrass}
+% ==========================================================================
+
+Antes del enunciado precisamos la noción de subsucesión.
+
+\begin{definicion}[Subsucesión]\label{def:subsucesion}
+Sea $a:\N\to\R$ una sucesión, $a_n=a(n)$. Una \emph{subsucesión} de $a$ es la composición
+$a\circ \mathbf{n}:\N\to\R$ de $a$ con una función estrictamente creciente
+$\mathbf{n}:\N\to\N$. Escribiendo $n_k=\mathbf{n}(k)$, la subsucesión es
+\[
+a_{n_1},a_{n_2},a_{n_3},\ldots,a_{n_k},\ldots,
+\qquad\text{con}\qquad n_1<n_2<n_3<\cdots<n_k<\cdots
+\]
+\end{definicion}
+
+\enlibro{Libro: Cap.~III, \S\,3.9, p\'ag.~125. (Definici\'on 3.29 del libro.)}
+
+\begin{observacion}
+Toda sucesión convergente es acotada (Proposición 3.4 del libro), pero la recíproca es
+falsa: la sucesión $a_n=(-1)^n$ es acotada y no convergente. El teorema de
+Bolzano--Weierstrass es precisamente lo que sí puede afirmarse de toda sucesión acotada.
+\end{observacion}
+
+\begin{teorema}[Bolzano--Weierstrass]\label{teo:bw}
+Toda sucesión acotada contiene una subsucesión convergente.
+\end{teorema}
+
+\enlibro{Libro: Cap.~III, \S\,3.9, p\'ag.~125. (Teorema 3.30 del libro.)}
+
+\begin{demostracion}
+Sea $\sucesion{a_n}$ una sucesión acotada. Esto significa que existe un número real
+$M>0$ tal que $\abs{a_n}\le M$ para todo $n\in\N$, o sea
+\[
+-M\le a_n\le M\qquad\text{para todo } n\in\N.
+\]
+Por lo tanto todos los términos de la sucesión están dentro del intervalo cerrado
+$[-M,M]$.
+
+\medskip
+\noindent\emph{Construcción del encaje por bisección.}
+Consideremos el punto medio de $[-M,M]$, o sea $0$, y los dos intervalos cerrados
+$[-M,0]$ y $[0,M]$. Ocurre necesariamente al menos una de estas dos alternativas: o bien
+hay infinitos valores de $n$ con $a_n\in[-M,0]$, o bien hay infinitos valores de $n$ con
+$a_n\in[0,M]$. (Si en ambos hubiera sólo una cantidad finita, habría sólo finitos $n$ con
+$a_n\in[-M,M]$, contra lo supuesto.) Elegimos uno de los dos semiintervalos en el que
+$a_n$ caiga para infinitos valores de $n$ (si las dos alternativas valen a la vez,
+elegimos el de la izquierda) y lo llamamos $I_1=[b_1,c_1]$; su longitud es $M$.
+
+Repetimos el procedimiento con $I_1=[b_1,c_1]$: consideramos su punto medio
+$\tfrac{b_1+c_1}{2}$ y los dos semiintervalos cerrados que determina. Por el mismo
+argumento, en al menos uno de ellos cae $a_n$ para infinitos valores de $n$; elegimos uno
+así (la izquierda si valen ambos) y lo llamamos $I_2=[b_2,c_2]$, de longitud $M/2$.
+
+Reiterando el procedimiento (que se formaliza por inducción), obtenemos una sucesión de
+intervalos cerrados $I_k=[b_k,c_k]$ tales que
+\[
+[-M,M]\supseteq I_1\supseteq I_2\supseteq\cdots\supseteq I_k\supseteq\cdots,
+\]
+cada uno conteniendo $a_n$ para infinitos valores de $n$, y con longitud
+\[
+c_k-b_k=\frac{M}{2^{\,k-1}}\xrightarrow[k\to\infty]{}0,
+\]
+ya que $M$ es fijo. Luego $(I_k)_{k\in\N}$ es un encaje de intervalos cuyas longitudes
+tienden a cero; por el Teorema~\ref{teo:encaje} (de encaje de intervalos) existe un único
+$x\in\R$ tal que
+\[
+x\in\bigcap_{k=1}^{\infty} I_k.
+\]
+
+\medskip
+\noindent\emph{Elección de la subsucesión.}
+Como hay infinitos valores de $n$ con $a_n\in I_1$, elegimos uno cualquiera y lo llamamos
+$n_1$. Como hay infinitos valores de $n$ con $a_n\in I_2$, seguramente hay alguno mayor que
+$n_1$; elegimos uno y lo llamamos $n_2$, de modo que $n_1<n_2$ y $a_{n_2}\in I_2$.
+Reiterando (siempre hay infinitos índices con $a_n\in I_k$, luego siempre hay uno mayor que
+los ya elegidos), obtenemos naturales
+\[
+n_1<n_2<\cdots<n_k<\cdots,\qquad\text{con}\qquad a_{n_k}\in I_k\ \text{para todo } k\in\N,
+\]
+es decir una subsucesión $(a_{n_k})_{k\in\N}$ de la original.
+
+\medskip
+\noindent\emph{Convergencia.}
+Afirmamos que $\ds\lim_{k\to\infty}a_{n_k}=x$. En efecto, dado $\varepsilon>0$, como
+$c_k-b_k=M/2^{\,k-1}\to 0$, existe $k_0\in\N$ tal que $c_k-b_k<\varepsilon$ para $k\ge k_0$.
+Si $k\ge k_0$, tanto $a_{n_k}$ (por construcción) como $x$ (porque $x\in I_k$) pertenecen a
+$I_k=[b_k,c_k]$; por lo tanto
+\[
+\abs{a_{n_k}-x}\le c_k-b_k<\varepsilon\qquad\text{para } k\ge k_0,
+\]
+lo cual prueba que $a_{n_k}\to x$.
+\end{demostracion}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  % nivel 0: [-M,M]
+  \draw[thick] (0,2)--(8,2);
+  \foreach \x in {0,4,8}{\draw (\x,2.12)--(\x,1.88);}
+  \node[above] at (0,2.16){$-M$}; \node[above] at (4,2.16){$0$}; \node[above] at (8,2.16){$M$};
+  \draw[line width=2.6pt,gray!55!black] (4,2)--(8,2);
+  % nivel 1: I_1=[0,M]
+  \draw[thick] (4,1.1)--(8,1.1);
+  \foreach \x in {4,6,8}{\draw (\x,1.22)--(\x,0.98);}
+  \node[below] at (4,0.95){$0$}; \node[below] at (6,0.95){$\tfrac{M}{2}$}; \node[below] at (8,0.95){$M$};
+  \draw[line width=2.6pt,gray!55!black] (4,1.1)--(6,1.1);
+  \node[right] at (8.1,1.1){$I_1$};
+  % nivel 2: I_2=[0,M/2]
+  \draw[thick] (4,0.2)--(6,0.2);
+  \foreach \x in {4,5,6}{\draw (\x,0.32)--(\x,0.08);}
+  \draw[line width=2.6pt,gray!55!black] (4,0.2)--(5,0.2);
+  \node[right] at (8.1,0.2){$I_2$};
+  % conectores
+  \draw[dashed,gray] (4,1.88)--(4,1.22);
+  \draw[dashed,gray] (8,1.88)--(8,1.22);
+  \draw[dashed,gray] (4,0.98)--(4,0.32);
+  \draw[dashed,gray] (6,0.98)--(6,0.32);
+  \node at (5,-0.35){$\vdots$};
+\end{tikzpicture}
+\caption{Bisección de Bolzano--Weierstrass: en cada paso se conserva el semiintervalo
+(sombreado) que contiene términos $a_n$ para infinitos índices $n$. Las longitudes
+$M/2^{\,k-1}$ tienden a $0$, y el Teorema~\ref{teo:encaje} de encaje provee el punto
+límite $x$.}
+\end{figure}
+
+% ==========================================================================
+\subsection{T7. Convergencia y condición de Cauchy}
+% ==========================================================================
+
+Para definir sucesión convergente se precisó la idea de que los términos se acercan a un
+cierto número. Ahora precisamos la idea de que los términos se acercan \emph{entre sí}.
+
+\begin{proposicion}[Subsucesiones de una sucesión convergente]\label{prop:subconv}
+Una sucesión $\sucesion{a_n}$ es convergente con límite $a$ si y sólo si toda subsucesión
+de $\sucesion{a_n}$ es convergente con límite $a$.
+\end{proposicion}
+
+\enlibro{Libro: Cap.~III, \S\,3.10 (Sucesiones de Cauchy), p\'ag.~128. (Proposici\'on 3.31
+del libro.)}
+
+\begin{proof}
+($\Rightarrow$) Supongamos $\ds\lim_{n\to\infty}a_n=a$ y sea $(a_{n_k})_{k\in\N}$ una
+subsucesión. Dado $\varepsilon>0$ existe $n_0$ tal que $\abs{a_n-a}<\varepsilon$ para
+$n\ge n_0$. Como $\mathbf{n}$ es estrictamente creciente, $n_k\ge k$ para todo $k$; luego
+si $k\ge n_0$ es $n_k\ge k\ge n_0$ y por lo tanto $\abs{a_{n_k}-a}<\varepsilon$. Esto prueba
+$\ds\lim_{k\to\infty}a_{n_k}=a$.
+
+\noindent($\Leftarrow$) Es inmediato, pues toda sucesión es subsucesión de sí misma (el
+caso $n_k=k$).
+\end{proof}
+
+\begin{definicion}[Sucesión de Cauchy]\label{def:cauchy}
+Una sucesión $\sucesion{a_n}$ se dice \emph{de Cauchy} si tiene la siguiente propiedad:
+dado $\varepsilon>0$, existe $n_0\in\N$ tal que, si $n\ge n_0$ y $m\ge n_0$, entonces
+\[
+\abs{a_n-a_m}<\varepsilon.
+\]
+\end{definicion}
+
+\enlibro{Libro: Cap.~III, \S\,3.10, p\'ag.~128. (Definici\'on 3.32 del libro.)}
+
+Necesitamos dos resultados auxiliares antes del teorema principal.
+
+\begin{lema}[Toda sucesión de Cauchy es acotada]\label{lem:cauchyacot}
+Si $\sucesion{a_n}$ es de Cauchy, entonces es acotada.
+\end{lema}
+
+\enlibro{Libro: Cap.~III, \S\,3.10, p\'ag.~128--129. (Proposici\'on 3.33 del libro.)}
+
+\begin{proof}
+Tomemos $\varepsilon=1$ en la Definición~\ref{def:cauchy}: existe $n_0\in\N$ tal que
+$\abs{a_n-a_m}<1$ para $n,m\ge n_0$. En particular, para $n\ge n_0$,
+\[
+\abs{a_n-a_{n_0}}<1,\qquad\text{o sea}\qquad a_{n_0}-1<a_n<a_{n_0}+1.
+\]
+Los términos $a_1,a_2,\dots,a_{n_0-1}$ son finitos en número. Pongamos
+\[
+m'=\min\{a_1,\dots,a_{n_0-1}\},\qquad M'=\max\{a_1,\dots,a_{n_0-1}\},
+\]
+\[
+m=\min\{m',\,a_{n_0}-1\},\qquad M=\max\{M',\,a_{n_0}+1\}.
+\]
+Entonces, claramente, $m\le a_n\le M$ para todo $n\in\N$, de modo que $\sucesion{a_n}$ es
+acotada.
+\end{proof}
+
+\begin{lema}[Cauchy con subsucesión convergente]\label{lem:cauchysub}
+Sea $\sucesion{a_n}$ una sucesión de Cauchy y supongamos que existe una subsucesión
+$(a_{n_k})_{k\in\N}$ tal que $\ds\lim_{k\to\infty}a_{n_k}=a$. Entonces
+$\ds\lim_{n\to\infty}a_n=a$.
+\end{lema}
+
+\enlibro{Libro: Cap.~III, \S\,3.10, p\'ag.~129. (Proposici\'on 3.34 del libro.)}
+
+\begin{proof}
+Dado $\varepsilon>0$, como la sucesión es de Cauchy existe $n_0$ tal que
+\[
+\abs{a_n-a_m}<\tfrac{\varepsilon}{2}\qquad\text{para } n,m\ge n_0,
+\]
+y como $a_{n_k}\to a$ existe $k_0$ tal que
+\[
+\abs{a_{n_k}-a}<\tfrac{\varepsilon}{2}\qquad\text{para } k\ge k_0.
+\]
+Sea $n\ge n_0$. Elijamos un índice $k$ con $k\ge k_0$ y, además, $n_k\ge n_0$ (es posible
+porque $n_k\to\infty$). Entonces
+\[
+\abs{a_n-a}=\abs{(a_n-a_{n_k})+(a_{n_k}-a)}
+\le \abs{a_n-a_{n_k}}+\abs{a_{n_k}-a}
+<\tfrac{\varepsilon}{2}+\tfrac{\varepsilon}{2}=\varepsilon,
+\]
+donde usamos que $n,n_k\ge n_0$ en el primer sumando y $k\ge k_0$ en el segundo. Esto
+prueba que $\ds\lim_{n\to\infty}a_n=a$.
+\end{proof}
+
+\begin{teorema}[Criterio de Cauchy]\label{teo:cauchy}
+Una sucesión $\sucesion{a_n}$ es convergente si y sólo si es de Cauchy.
+\end{teorema}
+
+\enlibro{Libro: Cap.~III, \S\,3.10, p\'ag.~129. (Teorema 3.35 del libro.)}
+
+\begin{demostracion}
+\noindent\emph{(Convergente $\Rightarrow$ Cauchy.)} Supongamos $\ds\lim_{n\to\infty}a_n=a$.
+Dado $\varepsilon>0$ existe $n_0\in\N$ tal que $\abs{a_n-a}<\tfrac{\varepsilon}{2}$ para
+$n\ge n_0$. Entonces, si $n,m\ge n_0$,
+\[
+\abs{a_n-a_m}=\abs{(a_n-a)+(a-a_m)}\le\abs{a_n-a}+\abs{a_m-a}
+<\tfrac{\varepsilon}{2}+\tfrac{\varepsilon}{2}=\varepsilon,
+\]
+lo cual prueba que la sucesión es de Cauchy.
+
+\medskip
+\noindent\emph{(Cauchy $\Rightarrow$ convergente.)} Supongamos ahora que $\sucesion{a_n}$
+es de Cauchy. Por el Lema~\ref{lem:cauchyacot} dicha sucesión es acotada. Entonces, por el
+Teorema~\ref{teo:bw} de Bolzano--Weierstrass, contiene una subsucesión convergente, digamos
+$a_{n_k}\to a$. Pero entonces el Lema~\ref{lem:cauchysub} asegura que la sucesión completa
+converge: $\ds\lim_{n\to\infty}a_n=a$.
+\end{demostracion}
+
+\begin{observacion}
+La implicación no trivial (Cauchy $\Rightarrow$ convergente) es la que expresa la
+\emph{completitud} de $\R$: encadena que toda sucesión de Cauchy es acotada
+(Lema~\ref{lem:cauchyacot}), el teorema de Bolzano--Weierstrass
+(Teorema~\ref{teo:bw}) y la recuperación del límite a partir de una subsucesión
+(Lema~\ref{lem:cauchysub}). En última instancia, todo descansa sobre el teorema de encaje
+de intervalos (Teorema~\ref{teo:encaje}) y, por su intermedio, sobre la existencia de
+supremo.
+\end{observacion}
+
+
+% ===== sec3 =====
+\section{Continuidad}
+
+En esta sección reunimos los teoremas fundamentales sobre funciones continuas
+definidas en un intervalo cerrado $[a,b]$, tal como se desarrollan en el
+Capítulo~VI del libro de Noriega: el \emph{teorema de acotación}, el de
+\emph{existencia de máximo y mínimo}, el \emph{teorema de Bolzano}, el
+\emph{teorema del valor intermedio} y, finalmente, la \emph{continuidad
+uniforme} con el teorema de Heine--Cantor. Todos ellos descansan, en última
+instancia, sobre la propiedad de completitud de $\R$, que aquí interviene a
+través del teorema de Bolzano--Weierstrass (Capítulo~III).
+
+Recordamos primero, como herramientas ya disponibles, tres resultados que se
+usan repetidamente en las demostraciones que siguen.
+
+\begin{proposicion}[Caracterización de la continuidad por sucesiones]\label{prop:contsuc}
+Sea $f$ continua en un punto $c$ y sea $\sucesion{x_n}$ una sucesión de puntos
+del dominio de $f$ tal que $\ds\lim_{n\to\infty}x_n=c$. Entonces
+\[
+\lim_{n\to\infty}f(x_n)=f(c).
+\]
+\end{proposicion}
+
+\enlibro{Libro: Cap.~VI, \S\,6.1 (L\'imite de una funci\'on), p\'ag.~190.
+(Proposici\'on 6.4 del libro, aplicada a la definici\'on de continuidad
+$\lim_{x\to c}f(x)=f(c)$.)}
+
+\begin{proposicion}[Bolzano--Weierstrass]\label{prop:bwc}
+Toda sucesión acotada de números reales contiene una subsucesión convergente.
+\end{proposicion}
+
+\enlibro{Libro: Cap.~III, \S\,3.9, p\'ag.~125. (Teorema 3.30 del libro; su
+demostraci\'on por bisecci\'on figura en la secci\'on de Sucesiones.)}
+
+\begin{proposicion}[Conservación del signo]\label{prop:signo}
+Sea $f$ continua en un punto $x_0$ y supongamos $a<f(x_0)<b$. Entonces existe
+$\delta>0$ tal que, para todo $x$ del dominio de $f$ con $\abs{x-x_0}<\delta$, se
+verifica $a<f(x)<b$. En particular, si $f(x_0)>0$ existe un entorno de $x_0$ en
+el que $f$ es positiva, y si $f(x_0)<0$ existe un entorno en el que $f$ es
+negativa.
+\end{proposicion}
+
+\enlibro{Libro: Cap.~VI, \S\,6.5 (Funciones continuas), p\'ag.~202.
+(Proposici\'on 6.22.a del libro.)}
+
+% ==========================================================================
+\subsection{T8. Toda función continua en un cerrado es acotada}
+% ==========================================================================
+
+Una función $f:A\to\R$ se dice \emph{acotada} si su imagen
+$\{f(x):x\in A\}$ es un conjunto acotado, es decir, si existe $K>0$ tal que
+$\abs{f(x)}\le K$ para todo $x\in A$.
+
+\begin{teorema}[De acotación]\label{teo:acotacion}
+Si $f$ es continua en el intervalo cerrado $[a,b]$, entonces $f$ es acotada en
+$[a,b]$.
+\end{teorema}
+
+\enlibro{Libro: Cap.~VI, \S\,6.6 (Funciones continuas en un intervalo cerrado),
+p\'ag.~207. (Teorema 6.25 del libro.)}
+
+\begin{demostracion}
+Razonamos por el absurdo: supongamos que $f$ \emph{no} es acotada en $[a,b]$.
+Entonces, dado cualquier número $M>0$, no puede ser $\abs{f(x)}\le M$ para todo
+$x\in[a,b]$; luego existe al menos un punto $x\in[a,b]$ tal que
+\[
+\abs{f(x)}>M.
+\]
+
+Apliquemos esto sucesivamente con $M=1,2,3,\dots$: para cada $n\in\N$ elegimos un
+punto $x_n\in[a,b]$ tal que
+\[
+\abs{f(x_n)}>n\qquad\text{para todo } n\in\N. \tag{1}
+\]
+Obtenemos así una sucesión $\sucesion{x_n}$ contenida en $[a,b]$.
+
+Como todos los $x_n$ pertenecen a $[a,b]$, se tiene $a\le x_n\le b$ para todo
+$n$, de modo que $\sucesion{x_n}$ es una sucesión \emph{acotada}. Por la
+Proposición~\ref{prop:bwc} (Bolzano--Weierstrass), existe una subsucesión
+convergente $(x_{n_k})_{k\in\N}$, digamos
+\[
+\lim_{k\to\infty}x_{n_k}=c.
+\]
+Como $a\le x_{n_k}\le b$ para todo $k$, pasando al límite resulta $a\le c\le b$,
+o sea $c\in[a,b]$; en particular $f(c)$ está definido. Siendo $f$ continua en
+$c$, la Proposición~\ref{prop:contsuc} asegura que
+\[
+\lim_{k\to\infty}f(x_{n_k})=f(c).
+\]
+Por lo tanto $(f(x_{n_k}))_{k\in\N}$ es una sucesión \emph{convergente} y, en
+consecuencia, acotada (toda sucesión convergente es acotada, Proposición~3.4 del
+libro): existe $L>0$ con $\abs{f(x_{n_k})}\le L$ para todo $k$.
+
+Pero esto es incompatible con $(1)$. En efecto, de $(1)$, aplicada a los índices
+$n_k$, se sigue
+\[
+\abs{f(x_{n_k})}>n_k\ge k\qquad\text{para todo } k\in\N,
+\]
+puesto que $n_k\ge k$ por ser $\mathbf{n}$ estrictamente creciente. Así
+$\abs{f(x_{n_k})}\to\infty$, en contra de que esté acotada por $L$. Esta
+contradicción provino de suponer que $f$ no era acotada. Por lo tanto $f$ es
+acotada en $[a,b]$.
+\end{demostracion}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1]
+  \draw[-{Stealth}] (-0.3,0) -- (9,0) node[right]{$x$};
+  \draw[-{Stealth}] (0,-1.5) -- (0,2.3) node[above]{$y$};
+  % cotas horizontales
+  \draw[dashed] (0,1.7) -- (8.2,1.7) node[right]{$K$};
+  \draw[dashed] (0,-1.2) -- (8.2,-1.2) node[right]{$-K$};
+  % grafica continua dentro de la banda
+  \draw[very thick,domain=1:7.6,smooth,samples=120,variable=\x]
+       plot (\x,{1.05*sin(120*\x)+0.25});
+  % extremos del intervalo
+  \draw (1,0.08)--(1,-0.08) node[below]{$a$};
+  \draw (7.6,0.08)--(7.6,-0.08) node[below]{$b$};
+\end{tikzpicture}
+\caption{Una función continua sobre el cerrado $[a,b]$ no puede escaparse a
+infinito: su gráfica queda atrapada en una banda horizontal $-K\le y\le K$.}
+\end{figure}
+
+% ==========================================================================
+\subsection{T9. Existencia de máximo y mínimo}
+% ==========================================================================
+
+\begin{teorema}[De los extremos (Weierstrass)]\label{teo:maxmin}
+Toda función continua en un intervalo cerrado $[a,b]$ alcanza un máximo y un
+mínimo en $[a,b]$; es decir, existen $x_0,x_1\in[a,b]$ tales que
+\[
+f(x_0)\le f(x)\le f(x_1)\qquad\text{para todo } x\in[a,b].
+\]
+\end{teorema}
+
+\enlibro{Libro: Cap.~VI, \S\,6.6, p\'ag.~208. (Teorema 6.26 del libro.)}
+
+\begin{demostracion}
+Al ser $f$ continua en $[a,b]$, por el Teorema~\ref{teo:acotacion} su imagen
+\[
+\operatorname{Im}(f)=\{f(x):x\in[a,b]\}
+\]
+es un conjunto acotado (inferior y superiormente) y no vacío. Por la propiedad de
+completitud de $\R$ existen entonces
+\[
+m=\inf\operatorname{Im}(f),\qquad M=\sup\operatorname{Im}(f).
+\]
+Probaremos que el supremo $M$ se \emph{alcanza}, esto es, que existe
+$x_1\in[a,b]$ con $f(x_1)=M$; el caso del mínimo es enteramente análogo.
+
+Supongamos, por el absurdo, que no existe tal $x_1$, o sea que $f(x)\neq M$ para
+todo $x\in[a,b]$. Como $M$ es cota superior de la imagen, será entonces
+$f(x)<M$, y por lo tanto $M-f(x)>0$, para todo $x\in[a,b]$. Definimos
+\[
+g(x)=\frac{1}{M-f(x)},\qquad x\in[a,b].
+\]
+Esta función está bien definida (el denominador nunca se anula) y es continua en
+$[a,b]$: en efecto, $M-f(x)$ es continua por ser diferencia de funciones
+continuas, no se anula, y el cociente de funciones continuas con denominador no
+nulo es continuo (Proposición 6.22.b del libro). Por el
+Teorema~\ref{teo:acotacion} aplicado a $g$, esta es acotada; en particular
+existe $K>0$ tal que
+\[
+g(x)=\frac{1}{M-f(x)}\le K\qquad\text{para todo } x\in[a,b].
+\]
+Como $M-f(x)>0$, de aquí deducimos $M-f(x)\ge\tfrac{1}{K}$, es decir
+\[
+f(x)\le M-\frac{1}{K}\qquad\text{para todo } x\in[a,b].
+\]
+Esto dice que $M-\tfrac{1}{K}$ es cota superior de $\operatorname{Im}(f)$; pero
+$M-\tfrac{1}{K}<M$, lo cual contradice que $M$ es la \emph{menor} de las cotas
+superiores. La contradicción proviene de suponer que $M$ no se alcanza; luego
+existe $x_1\in[a,b]$ con $f(x_1)=M$. Siendo $M=\sup\operatorname{Im}(f)$ una cota
+superior, se tiene $f(x)\le M=f(x_1)$ para todo $x\in[a,b]$: $x_1$ es un máximo.
+
+Razonando de igual modo con la función auxiliar
+\[
+h(x)=\frac{1}{f(x)-m},
+\]
+se prueba que existe $x_0\in[a,b]$ con $f(x_0)=m=\inf\operatorname{Im}(f)$, y por
+lo tanto $f(x_0)\le f(x)$ para todo $x\in[a,b]$: $x_0$ es un mínimo.
+\end{demostracion}
+
+\begin{observacion}
+La hipótesis de que el intervalo sea \emph{cerrado} es esencial. La función
+continua $f(x)=1/x$ en el intervalo \emph{abierto} $(0,1]$ no es acotada
+superiormente y no alcanza máximo; y $f(x)=x$ en $(0,1)$ no alcanza ni máximo ni
+mínimo. Sin la clausura del intervalo, el argumento anterior se viene abajo
+porque ya no se dispone del Teorema~\ref{teo:acotacion}.
+\end{observacion}
+
+% ==========================================================================
+\subsection{T10. Teorema de Bolzano}
+% ==========================================================================
+
+\begin{teorema}[De Bolzano]\label{teo:bolzano}
+Sea $f$ una función continua en $[a,b]$ tal que $f(a)<0$ y $f(b)>0$. Entonces
+existe $c\in(a,b)$ tal que $f(c)=0$.
+\end{teorema}
+
+\enlibro{Libro: Cap.~VI, \S\,6.6, p\'ag.~210. (Teorema 6.27 del libro.)}
+
+\begin{demostracion}
+La idea geométrica es transparente: si un punto de la gráfica de una función
+continua está por debajo del eje de abscisas y otro está por encima, entonces la
+gráfica debe cortar al eje en algún punto intermedio. Para demostrarlo,
+consideremos el conjunto
+\[
+A=\{x\in[a,b]:f(x)<0\}.
+\]
+Este conjunto está acotado superiormente por $b$ (si $x\in A$, en particular
+$x\in[a,b]$, luego $x\le b$) y es no vacío (pues $f(a)<0$, de modo que $a\in A$).
+Por la completitud de $\R$ existe
+\[
+c=\sup A.
+\]
+Como $A\subseteq[a,b]$ y $b$ es cota superior, se tiene $a\le c\le b$, o sea
+$c\in[a,b]$. Afirmamos que $f(c)=0$; para verlo descartamos por absurdo las dos
+desigualdades posibles.
+
+\medskip
+\noindent\emph{No puede ser $f(c)<0$.} Si fuera $f(c)<0$, por la
+Proposición~\ref{prop:signo} (conservación del signo) existiría $\delta>0$ tal
+que $f(x)<0$ para todo $x\in(c-\delta,c+\delta)\cap[a,b]$. En particular
+$c<b$ (pues $f(b)>0$), de modo que podemos elegir un punto $x_1$ con
+$c<x_1<c+\delta$ y $x_1\in[a,b]$. Para ese $x_1$ sería $f(x_1)<0$, luego
+$x_1\in A$ con $x_1>c$, lo que contradice que $c$ es cota superior de $A$.
+
+\medskip
+\noindent\emph{No puede ser $f(c)>0$.} Si fuera $f(c)>0$, de nuevo por la
+Proposición~\ref{prop:signo} existiría $\delta>0$ tal que $f(x)>0$ para todo
+$x\in(c-\delta,c+\delta)\cap[a,b]$. En particular $c>a$ (pues $f(a)<0$); elijamos
+un número $x_2$ con $c-\delta<x_2<c$. Como $x_2<c=\sup A$ y $c$ es la
+\emph{menor} cota superior, $x_2$ no es cota superior de $A$, así que existe
+$x_3\in A$ con $x_2<x_3\le c$. Pero entonces, por un lado $f(x_3)<0$ (por ser
+$x_3\in A$) y, por otro, $f(x_3)>0$ (por estar $x_3\in(c-\delta,c+\delta)$),
+absurdo.
+
+\medskip
+Descartadas ambas posibilidades, queda $f(c)=0$. Finalmente, como $f(a)<0$ y
+$f(b)>0$, es $c\neq a$ y $c\neq b$; por lo tanto $c\in(a,b)$.
+\end{demostracion}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1]
+  \draw[-{Stealth}] (-0.3,0) -- (9,0) node[right]{$x$};
+  \draw[-{Stealth}] (0,-1.6) -- (0,2) node[above]{$y$};
+  % grafica que cruza el eje x
+  \draw[very thick,domain=1:7.8,smooth,samples=120,variable=\x]
+       plot (\x,{0.45*(\x-1)*sin(60*(\x-1))-1.0+0.28*(\x-1)});
+  % puntos a y b
+  \draw (1,0.08)--(1,-0.08);
+  \node[below] at (1,-0.12){$a$};
+  \draw (7.8,0.08)--(7.8,-0.08);
+  \node[below] at (7.8,-0.12){$b$};
+  % marcar f(a)<0 y f(b)>0
+  \fill (1,{0.45*0*sin(0)-1.0+0}) circle (1.4pt);
+  \node[left] at (1,-1.0){$f(a)$};
+  % raiz c
+  \fill (3.0,0) circle (1.6pt);
+  \node[above right] at (3.0,0.05){$c$};
+\end{tikzpicture}
+\caption{Teorema de Bolzano: una gráfica continua que pasa de valores negativos
+a positivos corta necesariamente al eje $x$ en un punto $c$, donde $f(c)=0$.}
+\end{figure}
+
+% ==========================================================================
+\subsection{T11. Teorema del valor intermedio}
+% ==========================================================================
+
+\begin{teorema}[Del valor intermedio]\label{cor:vi}
+Sea $f$ una función continua en $[a,b]$ con $f(a)\neq f(b)$, y sea $d$ un número
+cualquiera comprendido entre $f(a)$ y $f(b)$. Entonces existe $c\in(a,b)$ tal que
+$f(c)=d$.
+\end{teorema}
+
+\enlibro{Libro: Cap.~VI, \S\,6.6, p\'ag.~210. (Corolario 6.28 del libro, teorema
+del valor intermedio.)}
+
+\begin{demostracion}
+Supongamos primero $f(a)<f(b)$, de modo que $f(a)<d<f(b)$. Consideremos la
+función auxiliar
+\[
+g(x)=f(x)-d,\qquad x\in[a,b].
+\]
+Es continua en $[a,b]$ por ser diferencia de $f$ (continua) y la constante $d$.
+Además
+\[
+g(a)=f(a)-d<0\qquad\text{y}\qquad g(b)=f(b)-d>0,
+\]
+precisamente porque $f(a)<d<f(b)$. Estamos pues en las hipótesis del
+Teorema~\ref{teo:bolzano} de Bolzano aplicado a $g$: existe $c\in(a,b)$ tal que
+$g(c)=0$, es decir $f(c)-d=0$, o sea $f(c)=d$.
+
+Si en cambio $f(b)<f(a)$, basta aplicar lo anterior a la función $-f$ (también
+continua), o equivalentemente considerar $g(x)=d-f(x)$, que cumple $g(a)<0<g(b)$;
+de nuevo el Teorema~\ref{teo:bolzano} provee $c\in(a,b)$ con $f(c)=d$.
+\end{demostracion}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1]
+  \draw[-{Stealth}] (-0.3,0) -- (9,0) node[right]{$x$};
+  \draw[-{Stealth}] (0,-0.3) -- (0,3) node[above]{$y$};
+  % grafica creciente-oscilante de f(a) a f(b)
+  \draw[very thick,domain=1:7.8,smooth,samples=120,variable=\x]
+       plot (\x,{0.35*(\x-1)+0.45+0.35*sin(90*(\x-1))});
+  % nivel y = d
+  \draw[dashed] (0,1.6) -- (8.2,1.6) node[right]{$y=d$};
+  % extremos
+  \draw (1,0.08)--(1,-0.08) node[below]{$a$};
+  \draw (7.8,0.08)--(7.8,-0.08) node[below]{$b$};
+  \node[left] at (0,0.45){$f(a)$};
+  \node[left] at (0,2.78){$f(b)$};
+  % un punto c donde la curva cruza y=d
+  \fill (3.05,1.6) circle (1.6pt);
+  \draw[dashed] (3.05,1.6)--(3.05,0);
+  \node[below] at (3.05,-0.02){$c$};
+\end{tikzpicture}
+\caption{Valor intermedio: si $d$ está entre $f(a)$ y $f(b)$, la recta horizontal
+$y=d$ corta a la gráfica continua en algún punto de abscisa $c\in(a,b)$.}
+\end{figure}
+
+% ==========================================================================
+\subsection{T23. Continuidad uniforme: teorema de Heine--Cantor}
+% ==========================================================================
+
+\begin{definicion}[Continuidad uniforme]\label{def:unif}
+Sea $f:A\to\R$. Se dice que $f$ es \emph{uniformemente continua} en $A$ si para
+cada $\varepsilon>0$ existe $\delta>0$ tal que, para todo par de puntos
+$x,x'\in A$,
+\[
+\abs{x-x'}<\delta\ \Longrightarrow\ \abs{f(x)-f(x')}<\varepsilon.
+\]
+La diferencia con la continuidad ordinaria es que aquí el mismo $\delta$ sirve
+\emph{simultáneamente} para todos los puntos de $A$: no depende del punto, sólo
+de $\varepsilon$.
+\end{definicion}
+
+\enlibro{Libro: Cap.~VI, \S\,6.7 (Continuidad uniforme), p\'ag.~213.
+(Definici\'on del libro; la negaci\'on aparece como la f\'ormula (12) de esa
+secci\'on.)}
+
+\begin{observacion}
+Negar la continuidad uniforme equivale a afirmar: \emph{existe} $\varepsilon_0>0$
+tal que, cualquiera sea $\delta>0$, hay puntos $x,x'\in A$ con $\abs{x-x'}<\delta$
+y, sin embargo, $\abs{f(x)-f(x')}\ge\varepsilon_0$. Esta es la forma que usaremos
+en la demostración del teorema siguiente.
+\end{observacion}
+
+\begin{teorema}[Heine--Cantor]\label{teo:heinecantor}
+Si $f$ es continua en el intervalo cerrado $[a,b]$, entonces $f$ es
+uniformemente continua en $[a,b]$.
+\end{teorema}
+
+\enlibro{Libro: Cap.~VI, \S\,6.7, p\'ag.~214. (Teorema 6.31 del libro,
+Heine--Cantor.)}
+
+\begin{demostracion}
+Razonamos por el absurdo: supongamos que $f$ \emph{no} es uniformemente continua
+en $[a,b]$. Por la observación anterior, existe entonces un $\varepsilon_0>0$ tal
+que, para todo $\delta>0$, hay puntos de $[a,b]$ a distancia menor que $\delta$
+cuyas imágenes difieren al menos en $\varepsilon_0$.
+
+Apliquemos esto con $\delta=\tfrac1n$, $n\in\N$: para cada $n$ existen
+$x_n,x_n'\in[a,b]$ tales que
+\[
+\abs{x_n-x_n'}<\frac1n \tag{2}
+\]
+y, no obstante,
+\[
+\abs{f(x_n)-f(x_n')}\ge\varepsilon_0. \tag{3}
+\]
+Obtenemos así dos sucesiones $\sucesion{x_n}$ y $\sucesion{x_n'}$ contenidas en
+$[a,b]$.
+
+\medskip
+\noindent\emph{Extracción de una subsucesión convergente.}
+Como $\sucesion{x_n}$ está contenida en $[a,b]$, es acotada; por la
+Proposición~\ref{prop:bwc} (Bolzano--Weierstrass) admite una subsucesión
+convergente $(x_{n_k})_{k\in\N}$, digamos
+\[
+\lim_{k\to\infty}x_{n_k}=c. \tag{4}
+\]
+Como $a\le x_{n_k}\le b$ para todo $k$, pasando al límite $c\in[a,b]$.
+
+\medskip
+\noindent\emph{La subsucesión $(x_{n_k}')$ tiene el mismo límite.} Afirmamos que
+\[
+\lim_{k\to\infty}x_{n_k}'=c. \tag{5}
+\]
+En efecto, por la desigualdad triangular y por $(2)$,
+\[
+\abs{x_{n_k}'-c}\le\abs{x_{n_k}'-x_{n_k}}+\abs{x_{n_k}-c}
+<\frac{1}{n_k}+\abs{x_{n_k}-c}
+\le\frac1k+\abs{x_{n_k}-c},
+\]
+donde se usó $n_k\ge k$. Dado $\varepsilon>0$, sea $k_1$ tal que
+$\tfrac1k<\tfrac{\varepsilon}{2}$ para $k\ge k_1$, y, por $(4)$, sea $k_2$ tal que
+$\abs{x_{n_k}-c}<\tfrac{\varepsilon}{2}$ para $k\ge k_2$. Entonces, para
+$k\ge k_0=\max\{k_1,k_2\}$,
+\[
+\abs{x_{n_k}'-c}<\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon,
+\]
+lo que prueba $(5)$.
+
+\medskip
+\noindent\emph{Contradicción.}
+Siendo $f$ continua en $c\in[a,b]$, las relaciones $(4)$ y $(5)$ junto con la
+Proposición~\ref{prop:contsuc} dan
+\[
+\lim_{k\to\infty}f(x_{n_k})=f(c)\qquad\text{y}\qquad
+\lim_{k\to\infty}f(x_{n_k}')=f(c),
+\]
+de donde
+\[
+\lim_{k\to\infty}\bigl(f(x_{n_k})-f(x_{n_k}')\bigr)=f(c)-f(c)=0.
+\]
+Pero esto es imposible: aplicando $(3)$ a los índices $n_k$ se tiene
+$\abs{f(x_{n_k})-f(x_{n_k}')}\ge\varepsilon_0>0$ para todo $k$, de modo que la
+diferencia no puede tender a $0$. La contradicción provino de suponer que $f$ no
+era uniformemente continua. Por lo tanto $f$ es uniformemente continua en
+$[a,b]$.
+\end{demostracion}
+
+\begin{observacion}
+La clausura del intervalo vuelve a ser esencial. La función $f(x)=1/x$ es
+continua en $(0,1]$ pero no uniformemente continua allí: tomando
+$x_n=\tfrac1n$ y $x_n'=\tfrac{1}{2n}$ se tiene $\abs{x_n-x_n'}=\tfrac{1}{2n}\to0$,
+mientras que $\abs{f(x_n)-f(x_n')}=\abs{n-2n}=n\to\infty$. Es justamente la
+compacidad de $[a,b]$ (vía Bolzano--Weierstrass) lo que impide este fenómeno.
+\end{observacion}
+
+
+% ===== sec4 =====
+\section{Derivaci\'on}
+
+En esta secci\'on reunimos los resultados centrales del c\'alculo diferencial tal como se
+desarrollan en el Cap\'itulo~VII (\emph{Derivadas}) del libro de Noriega. Se parte de la
+relaci\'on entre derivabilidad y continuidad, se establecen las reglas de derivaci\'on
+(suma, producto, cociente, constante por funci\'on y regla de la cadena) y se llega a los
+teoremas del valor medio: Fermat, Rolle, Lagrange y Cauchy. Recordamos la definici\'on de
+derivada que el libro fija en el par\'agrafo~7.1: si $f$ est\'a definida en un intervalo
+abierto que contiene a $x_0$, se dice que $f$ es \emph{derivable en $x_0$} si existe el
+l\'imite
+\[
+f'(x_0)=\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}
+=\lim_{h\to 0}\frac{f(x_0+h)-f(x_0)}{h},
+\]
+y a ese n\'umero se lo llama \emph{derivada de $f$ en $x_0$}.
+
+% ==========================================================================
+\subsection{T13. Derivabilidad implica continuidad}
+% ==========================================================================
+
+\begin{teorema}[Derivable $\Rightarrow$ continua]\label{teo:der-cont}
+Si una funci\'on $f$ es derivable en $x_0$, entonces $f$ es continua en $x_0$. En
+consecuencia, si $f$ es derivable en todo punto de $(a,b)$, entonces $f$ es continua en
+$(a,b)$.
+\end{teorema}
+
+\enlibro{Libro: Cap.~VII (Derivadas), \S\,7.2 (La funci\'on derivada), p\'ag.~220.
+(Proposici\'on 7.2 del libro.)}
+
+\begin{demostracion}
+Si $f$ es derivable en $x_0$, entonces existe
+\[
+f'(x_0)=\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}.
+\]
+Calculemos el l\'imite de $f(x)-f(x_0)$ cuando $x\to x_0$. Para $x\neq x_0$ podemos
+escribir
+\[
+f(x)-f(x_0)=\frac{f(x)-f(x_0)}{x-x_0}\,(x-x_0),
+\]
+y entonces, por el \'algebra de l\'imites (producto de l\'imites),
+\[
+\lim_{x\to x_0}\bigl(f(x)-f(x_0)\bigr)
+=\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}\cdot\lim_{x\to x_0}(x-x_0)
+=f'(x_0)\cdot 0=0.
+\]
+Luego $\ds\lim_{x\to x_0}\bigl(f(x)-f(x_0)\bigr)=0$, lo que equivale a decir que
+$\ds\lim_{x\to x_0}f(x)=f(x_0)$; esto es precisamente la continuidad de $f$ en $x_0$, que es
+lo que quer\'iamos probar.
+
+Si $f$ es derivable en cada punto de $(a,b)$, lo anterior vale para todo $x_0\in(a,b)$, de
+modo que $f$ resulta continua en $(a,b)$.
+\end{demostracion}
+
+\par\noindent\emph{Nota:} la rec\'iproca es falsa. La funci\'on $f(x)=\abs{x}$ es continua
+en $x_0=0$ pero no es derivable all\'i, porque las derivadas laterales valen $+1$ y $-1$ y
+no coinciden; este es el ejemplo can\'onico que el libro discute a continuaci\'on
+(p\'ag.~220--221).
+
+% ==========================================================================
+\subsection{T14. Reglas de derivaci\'on}
+% ==========================================================================
+
+Reunimos aqu\'i las reglas que describen el comportamiento de la derivada frente a las
+operaciones elementales. En todos los casos suponemos que $f$ y $g$ son derivables en
+$x_0$. La cuesti\'on de los dominios se trata de la misma manera en las tres primeras
+reglas: si $f$ est\'a definida en un intervalo abierto alrededor de $x_0$ y $g$ tambi\'en,
+entonces la funci\'on resultante est\'a definida en un intervalo abierto alrededor de $x_0$
+(la intersecci\'on de los anteriores), de modo que tiene sentido calcular su cociente
+incremental.
+
+\begin{teorema}[Derivada de una constante]\label{prop:der-cte}
+Sea $c\in\R$ y $f(x)=c$ para todo $x$. Entonces $f$ es derivable en todo punto y
+$f'(x)=0$.
+\end{teorema}
+
+\enlibro{Libro: Cap.~VII (Derivadas), \S\,7.2, p\'ag.~224. (F\'ormula (5) del libro:
+$(c)'=0$.)}
+
+\begin{demostracion}
+El cociente incremental es, para todo $h\neq 0$,
+\[
+\frac{f(x_0+h)-f(x_0)}{h}=\frac{c-c}{h}=0,
+\]
+cuyo l\'imite cuando $h\to 0$ es $0$. Luego $f'(x_0)=0$.
+\end{demostracion}
+
+\begin{teorema}[Derivada de la suma]\label{prop:der-suma}
+Si $f$ y $g$ son derivables en $x_0$, entonces $f+g$ es derivable en $x_0$ y adem\'as
+\[
+(f+g)'(x_0)=f'(x_0)+g'(x_0).
+\]
+\end{teorema}
+
+\enlibro{Libro: Cap.~VII (Derivadas), \S\,7.2, p\'ag.~224. (Proposici\'on 7.3 del libro.)}
+
+\begin{demostracion}
+Calculemos el cociente incremental de $f+g$ en $x_0$:
+\[
+\frac{(f+g)(x_0+h)-(f+g)(x_0)}{h}
+=\frac{\bigl(f(x_0+h)+g(x_0+h)\bigr)-\bigl(f(x_0)+g(x_0)\bigr)}{h}
+\]
+\[
+=\frac{f(x_0+h)-f(x_0)}{h}+\frac{g(x_0+h)-g(x_0)}{h}.
+\]
+Cuando $h\to 0$, el primer sumando tiende a $f'(x_0)$ y el segundo a $g'(x_0)$. Luego, por
+la suma de l\'imites, existe el l\'imite del cociente incremental indicado y vale
+$f'(x_0)+g'(x_0)$.
+\end{demostracion}
+
+\begin{teorema}[Derivada del producto]\label{prop:der-prod}
+Si $f$ y $g$ son derivables en $x_0$, entonces $f\cdot g$ es derivable en $x_0$ y adem\'as
+\[
+(f\cdot g)'(x_0)=f'(x_0)\,g(x_0)+f(x_0)\,g'(x_0).
+\]
+\end{teorema}
+
+\enlibro{Libro: Cap.~VII (Derivadas), \S\,7.2, p\'ag.~224--225. (Proposici\'on 7.4 del
+libro.)}
+
+\begin{demostracion}
+El cociente incremental de $f\cdot g$ se transforma sumando y restando $f(x_0)\,g(x_0+h)$
+en el numerador:
+\begin{align*}
+\frac{(f\cdot g)(x_0+h)-(f\cdot g)(x_0)}{h}
+&=\frac{f(x_0+h)\,g(x_0+h)-f(x_0)\,g(x_0)}{h}\\[2pt]
+&=\frac{1}{h}\Bigl[\,f(x_0+h)g(x_0+h)-f(x_0)g(x_0+h)\\
+&\hphantom{{}=\frac{1}{h}\Bigl[\,}{}+f(x_0)g(x_0+h)-f(x_0)g(x_0)\,\Bigr]\\[2pt]
+&=\frac{f(x_0+h)-f(x_0)}{h}\,g(x_0+h)
+ +f(x_0)\,\frac{g(x_0+h)-g(x_0)}{h}.
+\end{align*}
+Analicemos cada sumando cuando $h\to 0$. En el primero, el factor
+$\frac{f(x_0+h)-f(x_0)}{h}$ tiende a $f'(x_0)$, mientras que el factor $g(x_0+h)$ tiende a
+$g(x_0)$, pues al ser $g$ derivable en $x_0$ es continua en $x_0$
+(Teorema~\ref{teo:der-cont}). En el segundo sumando, $\frac{g(x_0+h)-g(x_0)}{h}$ tiende a
+$g'(x_0)$. Luego, por el \'algebra de l\'imites, existe $(f\cdot g)'(x_0)$ y vale
+$f'(x_0)\,g(x_0)+f(x_0)\,g'(x_0)$.
+\end{demostracion}
+
+\begin{teorema}[Constante por funci\'on]\label{cor:der-cf}
+Si $c\in\R$ y $f$ es derivable en $x_0$, entonces $c\,f$ es derivable en $x_0$ y
+\[
+(c\,f)'(x_0)=c\,f'(x_0).
+\]
+\end{teorema}
+
+\enlibro{Libro: Cap.~VII (Derivadas), \S\,7.2, p\'ag.~225. (Consecuencia inmediata de las
+Proposiciones 7.3 y 7.4 del libro.)}
+
+\begin{demostracion}
+Aplicamos la regla del producto (Teorema~\ref{prop:der-prod}) a la funci\'on constante
+$x\mapsto c$ y a $f$, usando que su derivada es nula (Teorema~\ref{prop:der-cte}):
+\[
+(c\,f)'(x_0)=(c)'\,f(x_0)+c\,f'(x_0)=0\cdot f(x_0)+c\,f'(x_0)=c\,f'(x_0).\qedhere
+\]
+\end{demostracion}
+
+\begin{teorema}[Derivada del cociente]\label{prop:der-coc}
+Sean $f$ y $g$ derivables en $x_0$ y supongamos $g(x_0)\neq 0$. Entonces $f/g$ es derivable
+en $x_0$ y adem\'as
+\[
+\left(\frac{f}{g}\right)'(x_0)=\frac{f'(x_0)\,g(x_0)-f(x_0)\,g'(x_0)}{g(x_0)^2}.
+\]
+\end{teorema}
+
+\enlibro{Libro: Cap.~VII (Derivadas), \S\,7.2, p\'ag.~225--226. (Proposici\'on 7.5 del
+libro.)}
+
+\begin{demostracion}
+Primero aseguremos el dominio. Al ser $g$ derivable en $x_0$, es continua en $x_0$
+(Teorema~\ref{teo:der-cont}); como $g(x_0)\neq 0$, existe un intervalo abierto alrededor de
+$x_0$ en el cual $g$ no se anula. En la intersecci\'on de ese intervalo con los dominios de
+$f$ y $g$, el cociente $f/g$ est\'a definido. Calculemos su cociente incremental $E$:
+\begin{align*}
+E&=\frac{1}{h}\left(\frac{f(x_0+h)}{g(x_0+h)}-\frac{f(x_0)}{g(x_0)}\right)
+ =\frac{1}{g(x_0+h)\,g(x_0)}\cdot\frac{f(x_0+h)\,g(x_0)-f(x_0)\,g(x_0+h)}{h}.
+\end{align*}
+Sumando y restando $f(x_0)\,g(x_0)$ en el \'ultimo numerador,
+\[
+E=\frac{1}{g(x_0+h)\,g(x_0)}
+\left(\frac{f(x_0+h)-f(x_0)}{h}\,g(x_0)
+-f(x_0)\,\frac{g(x_0+h)-g(x_0)}{h}\right).
+\]
+Ahora bien, cuando $h\to 0$ el denominador $g(x_0+h)\,g(x_0)$ tiende a $g(x_0)^2$ (por la
+continuidad de $g$ en $x_0$), y dentro del par\'entesis el primer sumando tiende a
+$f'(x_0)\,g(x_0)$ y el segundo a $f(x_0)\,g'(x_0)$. Luego existe $(f/g)'(x_0)$ y vale
+\[
+\frac{1}{g(x_0)^2}\bigl(f'(x_0)\,g(x_0)-f(x_0)\,g'(x_0)\bigr),
+\]
+que es lo que quer\'iamos probar.
+\end{demostracion}
+
+% ==========================================================================
+\subsection{T15. Regla de la cadena}
+% ==========================================================================
+
+\begin{teorema}[Regla de la cadena]\label{teo:cadena}
+Si $g$ es derivable en $x_0$ y $f$ es derivable en $g(x_0)$, entonces $f\circ g$ es
+derivable en $x_0$ y adem\'as
+\[
+(f\circ g)'(x_0)=f'\bigl(g(x_0)\bigr)\,g'(x_0).
+\]
+\end{teorema}
+
+\enlibro{Libro: Cap.~VII (Derivadas), \S\,7.2, p\'ag.~227. (Teorema 7.6 del libro.)}
+
+\begin{demostracion}
+La dificultad t\'ecnica est\'a en que, al escribir el cociente incremental de $f\circ g$,
+se quisiera dividir por $g(x_0+h)-g(x_0)$, cantidad que puede anularse aunque $h\neq 0$.
+Para evitarlo, el libro introduce una funci\'on auxiliar. Definimos, en un intervalo
+alrededor de $0$,
+\[
+\varphi(k)=
+\begin{cases}
+\ds\frac{f\bigl(g(x_0)+k\bigr)-f\bigl(g(x_0)\bigr)}{k}-f'\bigl(g(x_0)\bigr), & k\neq 0,\\[10pt]
+0, & k=0.
+\end{cases}
+\]
+Por la definici\'on de derivada de $f$ en el punto $g(x_0)$, se tiene
+$\ds\lim_{k\to 0}\varphi(k)=0=\varphi(0)$, es decir, $\varphi$ es continua en $0$.
+
+Despejando de la definici\'on, para $k\neq 0$ vale
+\[
+f\bigl(g(x_0)+k\bigr)-f\bigl(g(x_0)\bigr)=k\,f'\bigl(g(x_0)\bigr)+k\,\varphi(k).
+\tag{$\ast$}
+\]
+Lo importante es que la igualdad $(\ast)$ \emph{tambi\'en vale para $k=0$}: en ese caso ambos
+miembros son nulos. Luego $(\ast)$ vale para todo $k$ del dominio de $\varphi$, anule o no la
+diferencia.
+
+Calculemos ahora el cociente incremental de $f\circ g$ en $x_0$. Llamando
+$k=g(x_0+h)-g(x_0)$ (de modo que $g(x_0+h)=g(x_0)+k$), y usando $(\ast)$,
+\begin{align*}
+\frac{(f\circ g)(x_0+h)-(f\circ g)(x_0)}{h}
+&=\frac{f\bigl(g(x_0+h)\bigr)-f\bigl(g(x_0)\bigr)}{h}
+ =\frac{f\bigl(g(x_0)+k\bigr)-f\bigl(g(x_0)\bigr)}{h}\\[2pt]
+&=\frac{k\,f'\bigl(g(x_0)\bigr)+k\,\varphi(k)}{h}\\[2pt]
+&=\frac{g(x_0+h)-g(x_0)}{h}\,f'\bigl(g(x_0)\bigr)
+  +\frac{g(x_0+h)-g(x_0)}{h}\,\varphi(k).
+\end{align*}
+Analicemos el l\'imite cuando $h\to 0$. En el primer sumando,
+$\frac{g(x_0+h)-g(x_0)}{h}\to g'(x_0)$, de modo que ese sumando tiende a
+$g'(x_0)\,f'(g(x_0))=f'(g(x_0))\,g'(x_0)$. En el segundo sumando, cuando $h\to 0$ tambi\'en
+$k=g(x_0+h)-g(x_0)\to 0$ (pues $g$ es continua en $x_0$ por ser derivable,
+Teorema~\ref{teo:der-cont}); por la continuidad de $\varphi$ en $0$ resulta
+$\varphi(k)\to 0$, y entonces ese segundo sumando tiende a $g'(x_0)\cdot 0=0$. En
+definitiva,
+\[
+\lim_{h\to 0}\frac{(f\circ g)(x_0+h)-(f\circ g)(x_0)}{h}=f'\bigl(g(x_0)\bigr)\,g'(x_0).
+\qedhere
+\]
+\end{demostracion}
+
+\begin{observacion}
+El libro advierte expl\'icitamente por qu\'e la demostraci\'on ``directa'' es incorrecta. Si
+uno escribiera
+\[
+\frac{f\bigl(g(x_0+h)\bigr)-f\bigl(g(x_0)\bigr)}{h}
+=\frac{f\bigl(g(x_0+h)\bigr)-f\bigl(g(x_0)\bigr)}{g(x_0+h)-g(x_0)}
+\cdot\frac{g(x_0+h)-g(x_0)}{h},
+\]
+estar\'ia multiplicando y dividiendo por $g(x_0+h)-g(x_0)$, que puede valer $0$ aun siendo
+$h\neq 0$ (por ejemplo, si $g$ es constante). La funci\'on auxiliar $\varphi$ evita esa
+divisi\'on, ya que la f\'ormula $(\ast)$ sigue siendo v\'alida cuando $g(x_0+h)-g(x_0)=0$.
+\end{observacion}
+
+% ==========================================================================
+\subsection{T16. Teorema de Fermat (extremos interiores)}
+% ==========================================================================
+
+\begin{teorema}[Fermat]\label{teo:fermat}
+Si $f$ est\'a definida en el intervalo abierto $(a,b)$, si $x_0\in(a,b)$ es un m\'aximo o un
+m\'inimo de $f$, y si $f$ es derivable en $x_0$, entonces
+\[
+f'(x_0)=0.
+\]
+\end{teorema}
+
+\enlibro{Libro: Cap.~VII (Derivadas), \S\,7.3 (Teoremas del valor medio), p\'ag.~233.
+(Teorema 7.7 del libro.)}
+
+\begin{demostracion}
+Supongamos que $x_0$ es un \emph{m\'inimo} de $f$ (el caso del m\'aximo es totalmente
+an\'alogo). Entonces, para todo $x\in(a,b)$,
+\[
+f(x_0)\le f(x),\qquad\text{o sea}\qquad f(x)-f(x_0)\ge 0.
+\]
+Como $f$ es derivable en $x_0$, sus derivadas laterales existen y coinciden con $f'(x_0)$.
+Calcul\'emoslas. Para la \emph{derivada por la derecha}, cuando $x\to x_0^{+}$ es $x>x_0$,
+luego $x-x_0>0$; junto con $f(x)-f(x_0)\ge 0$ resulta $\frac{f(x)-f(x_0)}{x-x_0}\ge 0$ y,
+por conservaci\'on del signo en el l\'imite,
+\[
+f'_{+}(x_0)=\lim_{x\to x_0^{+}}\frac{f(x)-f(x_0)}{x-x_0}\ge 0.
+\tag{10}
+\]
+Para la \emph{derivada por la izquierda}, cuando $x\to x_0^{-}$ es $x<x_0$, luego
+$x-x_0<0$; siendo a\'un $f(x)-f(x_0)\ge 0$, resulta $\frac{f(x)-f(x_0)}{x-x_0}\le 0$ y por lo
+tanto
+\[
+f'_{-}(x_0)=\lim_{x\to x_0^{-}}\frac{f(x)-f(x_0)}{x-x_0}\le 0.
+\tag{11}
+\]
+Como $f$ es derivable en $x_0$, es $f'_{-}(x_0)=f'_{+}(x_0)=f'(x_0)$. Por $(10)$ es
+$f'(x_0)\ge 0$ y por $(11)$ es $f'(x_0)\le 0$; luego $f'(x_0)=0$, que es lo que
+quer\'iamos demostrar.
+\end{demostracion}
+
+\par\noindent\emph{Nota:} la hip\'otesis de que $x_0$ sea \emph{interior} es esencial. Si $f$
+estuviera definida en un cerrado $[a,b]$ y alcanzara su extremo en un borde, la derivada
+(lateral) no tiene por qu\'e anularse; el argumento usa derivadas por ambos lados.
+
+% ==========================================================================
+\subsection{T17. Teorema de Rolle}
+% ==========================================================================
+
+\begin{teorema}[Rolle]\label{teo:rolle}
+Si $f$ es continua en $[a,b]$, derivable en $(a,b)$ y $f(a)=f(b)$, entonces existe
+$c\in(a,b)$ tal que
+\[
+f'(c)=0.
+\]
+\end{teorema}
+
+\enlibro{Libro: Cap.~VII (Derivadas), \S\,7.3, p\'ag.~234. (Teorema 7.8 del libro.)}
+
+\begin{demostracion}
+Al ser $f$ continua en el intervalo cerrado $[a,b]$, por el Teorema de Weierstrass
+(Teorema 6.26 del libro: una funci\'on continua en un cerrado y acotado alcanza su m\'aximo
+y su m\'inimo) existen $x_1,x_2\in[a,b]$ tales que $f(x_1)$ es el valor m\'inimo y $f(x_2)$
+el valor m\'aximo de $f$ en $[a,b]$. Distinguimos dos casos.
+
+\emph{Caso 1: alguno de los extremos est\'a en el interior.} Si $x_1\neq a$ y $x_1\neq b$,
+entonces $x_1\in(a,b)$ y, considerando $f$ restringida a $(a,b)$, estamos en las condiciones
+del Teorema de Fermat (Teorema~\ref{teo:fermat}); luego $f'(x_1)=0$ y basta tomar $c=x_1$.
+An\'alogamente si $x_2\neq a$ y $x_2\neq b$, sirve $c=x_2$.
+
+\emph{Caso 2: tanto el m\'inimo como el m\'aximo se alcanzan en los bordes.} Es decir, cada
+uno de $x_1,x_2$ es $a$ o $b$. Como $f(a)=f(b)$, en todos los casos resulta
+$f(x_1)=f(x_2)$. Pero entonces, para todo $x\in[a,b]$,
+\[
+f(x_1)\le f(x)\le f(x_2)=f(x_1),
+\]
+por ser $x_1$ m\'inimo y $x_2$ m\'aximo, de modo que $f(x)=f(x_1)$ para todo $x\in[a,b]$:
+la funci\'on es constante. Toda funci\'on constante tiene derivada nula en todo punto, as\'i
+que $f'(c)=0$ para cualquier $c\in(a,b)$.
+\end{demostracion}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.1]
+  \draw[->] (-0.4,0) -- (5.2,0) node[right]{$x$};
+  \draw[->] (0,-0.3) -- (0,3) node[above]{$y$};
+  % curva con máximo interior
+  \draw[thick,blue] plot[domain=0.6:4.4,samples=80]
+     ({\x},{1.1+1.4*sin((\x-0.6)/3.8*180)});
+  \def\cx{2.5}
+  \draw[dashed] (0.6,1.1) -- (4.4,1.1);
+  \draw[densely dashed] (\cx,0) -- (\cx,2.5);
+  % tangente horizontal en c
+  \draw[red,thick] (\cx-1.0,2.5) -- (\cx+1.0,2.5);
+  \filldraw (\cx,2.5) circle (1.4pt);
+  \node[below] at (0.6,0) {$a$};
+  \node[below] at (4.4,0) {$b$};
+  \node[below] at (\cx,0) {$c$};
+  \node[left] at (0.6,1.1) {$f(a)\!=\!f(b)$};
+  \node[red,above right] at (\cx+0.2,2.55) {$f'(c)=0$};
+\end{tikzpicture}
+\end{center}
+
+\par\noindent\emph{Interpretaci\'on geom\'etrica:} si los valores en los extremos coinciden,
+en alg\'un punto interior la recta tangente es horizontal.
+
+% ==========================================================================
+\subsection{T18. Teorema de Lagrange (del valor medio)}
+% ==========================================================================
+
+\begin{teorema}[Lagrange / del valor medio]\label{teo:lagrange}
+Si $f$ es continua en $[a,b]$ y derivable en $(a,b)$, entonces existe $c\in(a,b)$ tal que
+\[
+\frac{f(b)-f(a)}{b-a}=f'(c).
+\]
+\end{teorema}
+
+\enlibro{Libro: Cap.~VII (Derivadas), \S\,7.3, p\'ag.~235. (Teorema 7.9 del libro.)}
+
+\begin{demostracion}
+La idea es restar a $f$ la cuerda que une $\bigl(a,f(a)\bigr)$ con $\bigl(b,f(b)\bigr)$, para
+caer en las hip\'otesis de Rolle. La ecuaci\'on de dicha cuerda es
+\[
+y-f(a)=\frac{f(b)-f(a)}{b-a}\,(x-a),
+\]
+de modo que consideramos la funci\'on
+\[
+g(x)=f(x)-\frac{f(b)-f(a)}{b-a}\,(x-a)-f(a),
+\]
+que mide la distancia vertical entre el gr\'afico de $f$ y la cuerda. Esta funci\'on es
+continua en $[a,b]$ y derivable en $(a,b)$, por ser resta de funciones de ese tipo (la
+funci\'on af\'in es derivable en todo $\R$). Adem\'as,
+\begin{align*}
+g(a)&=f(a)-\frac{f(b)-f(a)}{b-a}\,(a-a)-f(a)=f(a)-0-f(a)=0,\\[2pt]
+g(b)&=f(b)-\frac{f(b)-f(a)}{b-a}\,(b-a)-f(a)=f(b)-\bigl(f(b)-f(a)\bigr)-f(a)=0.
+\end{align*}
+Luego $g(a)=g(b)$ y, por el Teorema de Rolle (Teorema~\ref{teo:rolle}), existe $c\in(a,b)$
+tal que $g'(c)=0$. Pero
+\[
+g'(x)=f'(x)-\frac{f(b)-f(a)}{b-a},
+\]
+de manera que $g'(c)=0$ da
+\[
+0=f'(c)-\frac{f(b)-f(a)}{b-a},
+\]
+equivalente a $\ds\frac{f(b)-f(a)}{b-a}=f'(c)$, que es lo que quer\'iamos demostrar.
+\end{demostracion}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.1]
+  \draw[->] (-0.4,0) -- (5.6,0) node[right]{$x$};
+  \draw[->] (0,-0.3) -- (0,3.2) node[above]{$y$};
+  \def\ax{0.7} \def\bx{4.8}
+  % curva
+  \draw[thick,blue] plot[domain=\ax:\bx,samples=80]
+     ({\x},{0.5+0.9*(\x-0.7)-0.13*(\x-0.7)*(\x-0.7)});
+  \def\fa{0.5}
+  \def\fb{0.5+0.9*(4.8-0.7)-0.13*(4.8-0.7)*(4.8-0.7)}
+  % cuerda
+  \draw[red,thick] (\ax,{\fa}) -- (\bx,{\fb});
+  % punto c: pendiente de la cuerda
+  \def\cx{2.16}
+  \def\fc{0.5+0.9*(\cx-0.7)-0.13*(\cx-0.7)*(\cx-0.7)}
+  % tangente en c (pendiente cuerda = (fb-fa)/(bx-ax))
+  \pgfmathsetmacro{\m}{(0.5+0.9*(4.8-0.7)-0.13*(4.8-0.7)*(4.8-0.7)-0.5)/(4.8-0.7)}
+  \draw[red,thick,dashed] ({\cx-1.2},{\fc-1.2*\m}) -- ({\cx+1.2},{\fc+1.2*\m});
+  \filldraw (\cx,{\fc}) circle (1.4pt);
+  \filldraw (\ax,{\fa}) circle (1.2pt);
+  \filldraw (\bx,{\fb}) circle (1.2pt);
+  \draw[densely dotted] (\cx,0) -- (\cx,{\fc});
+  \node[below] at (\ax,0) {$a$};
+  \node[below] at (\bx,0) {$b$};
+  \node[below] at (\cx,0) {$c$};
+\end{tikzpicture}
+\end{center}
+
+\par\noindent\emph{Interpretaci\'on geom\'etrica:} existe un punto interior $c$ en el que la
+tangente al gr\'afico es paralela a la cuerda que une los extremos. Observemos que, rec\'i\-pro\-camente,
+si se admite Lagrange, el Teorema de Rolle se obtiene como caso particular tomando
+$f(a)=f(b)$.
+
+% ==========================================================================
+\subsection{T19. Teorema de Cauchy (del valor medio generalizado)}
+% ==========================================================================
+
+\begin{teorema}[Cauchy]\label{teo:cauchy-vm}
+Si $f$ y $g$ son continuas en $[a,b]$ y derivables en $(a,b)$, entonces existe $c\in(a,b)$
+tal que
+\[
+\bigl(f(b)-f(a)\bigr)\,g'(c)=\bigl(g(b)-g(a)\bigr)\,f'(c).
+\]
+Si, adem\'as, $g'(x)\neq 0$ para todo $x\in(a,b)$ (con lo cual tambi\'en $g(b)\neq g(a)$),
+entonces
+\[
+\frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(c)}{g'(c)}.
+\]
+\end{teorema}
+
+\enlibro{Libro: Cap.~VII (Derivadas), \S\,7.3, p\'ag.~235--236. (Teorema 7.10 del libro.)}
+
+\begin{demostracion}
+Imitando la idea de Lagrange, consideramos la funci\'on
+\[
+h(x)=\bigl(f(b)-f(a)\bigr)\,g(x)-\bigl(g(b)-g(a)\bigr)\,f(x),
+\]
+que es continua en $[a,b]$ y derivable en $(a,b)$, por ser resta de productos de funciones
+de ese tipo. Adem\'as, evaluando en los extremos,
+\begin{align*}
+h(a)&=\bigl(f(b)-f(a)\bigr)g(a)-\bigl(g(b)-g(a)\bigr)f(a)=f(b)\,g(a)-g(b)\,f(a),\\[2pt]
+h(b)&=\bigl(f(b)-f(a)\bigr)g(b)-\bigl(g(b)-g(a)\bigr)f(b)=f(b)\,g(a)-g(b)\,f(a),
+\end{align*}
+de modo que $h(b)-h(a)=0$, es decir $h(a)=h(b)$. Entonces $h$ satisface las condiciones del
+Teorema de Rolle (Teorema~\ref{teo:rolle}); por lo tanto existe $c\in(a,b)$ tal que
+$h'(c)=0$. Pero
+\[
+h'(x)=\bigl(f(b)-f(a)\bigr)\,g'(x)-\bigl(g(b)-g(a)\bigr)\,f'(x),
+\]
+luego
+\[
+0=h'(c)=\bigl(f(b)-f(a)\bigr)\,g'(c)-\bigl(g(b)-g(a)\bigr)\,f'(c),
+\]
+que es la primera igualdad buscada. Si adem\'as $g'(x)\neq 0$ en todo $(a,b)$, entonces, en
+particular, $g(b)\neq g(a)$ (de lo contrario Rolle aplicado a $g$ dar\'ia un punto con
+derivada nula) y $g'(c)\neq 0$, de modo que podemos dividir miembro a miembro y obtener
+\[
+\frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(c)}{g'(c)}.\qedhere
+\]
+\end{demostracion}
+
+\par\noindent\emph{Nota:} para $g(x)=x$ se recupera el Teorema de Lagrange. El libro
+subraya que la ``demostraci\'on'' de Cauchy que consiste en aplicar Lagrange por separado a
+$f$ y a $g$ y dividir las dos igualdades \emph{es incorrecta}, porque el punto $c$ que da
+Lagrange depende de la funci\'on y no tiene por qu\'e ser el mismo para $f$ y para $g$; la
+funci\'on auxiliar $h$ es la que produce un \'unico $c$ v\'alido para ambas.
+
+
+% ===== sec5 =====
+\section{Integraci\'on}
+
+En esta secci\'on desarrollamos cuatro resultados centrales de la teor\'ia de la
+integral de Riemann, tal como se construye en el Cap\'itulo~VIII del libro de Noriega
+(\emph{La Integral Definida}): el criterio $\varepsilon$--particiones de
+integrabilidad, la integrabilidad de $\abs{f}$, la integrabilidad de las funciones
+continuas y, finalmente, el Teorema Fundamental del C\'alculo junto con la regla de
+Barrow. Todos ellos descansan, en \'ultima instancia, sobre las nociones de
+\emph{suma inferior} y \emph{suma superior} y sobre la propiedad de completitud de
+$\R$ (existencia de supremo e \'infimo). Conviene, por ello, recordar primero esas
+definiciones.
+
+% ==========================================================================
+\subsection{T20. Condici\'on necesaria y suficiente de integrabilidad}
+% ==========================================================================
+
+A lo largo de toda la secci\'on, $f\colon[a,b]\to\R$ designa una funci\'on
+\emph{acotada} (con $a<b$). Recordamos las definiciones b\'asicas del par\'agrafo
+$8.1$ del libro.
+
+\begin{definicion}[Partici\'on]\label{def:particion}
+Una \emph{partici\'on} de $[a,b]$ es una familia finita
+$\pi=\{t_0,t_1,\dots,t_n\}$ de puntos tales que
+\[
+a=t_0<t_1<t_2<\cdots<t_{n-1}<t_n=b .
+\]
+Cada partici\'on determina los subintervalos $[t_{i-1},t_i]$, $1\le i\le n$. Decimos
+que $\pi$ es \emph{m\'as fina} que otra partici\'on $\pi'$ si $\pi'\subseteq\pi$ (todo
+punto de $\pi'$ es punto de $\pi$).
+\end{definicion}
+
+\enlibro{Libro: Cap.~VIII, \S\,8.1 (Funciones integrables), p\'ag.~254--255.
+(Definiciones 8.1 y 8.3 del libro.)}
+
+\begin{definicion}[Sumas inferior y superior]\label{def:sumas}
+Sea $f\colon[a,b]\to\R$ acotada y sea $\pi=\{t_0,\dots,t_n\}$ una partici\'on de
+$[a,b]$. Para cada $i$, $1\le i\le n$, definimos
+\[
+m_i=\inf\{f(x):x\in[t_{i-1},t_i]\},\qquad
+M_i=\sup\{f(x):x\in[t_{i-1},t_i]\}.
+\]
+Llamamos \emph{suma inferior} y \emph{suma superior} de $f$ correspondientes a $\pi$
+a los n\'umeros
+\[
+s_\pi(f)=\sum_{i=1}^{n} m_i\,(t_i-t_{i-1}),
+\qquad
+S_\pi(f)=\sum_{i=1}^{n} M_i\,(t_i-t_{i-1}).
+\]
+\end{definicion}
+
+\enlibro{Libro: Cap.~VIII, \S\,8.1, p\'ag.~255. (Definici\'on 8.2 del libro.)}
+
+\par\noindent\emph{Nota:} al exigir s\'olo que $f$ sea acotada (y no continua) puede
+no existir un m\'aximo ni un m\'inimo de $f$ sobre cada $[t_{i-1},t_i]$, pero el
+conjunto $\{f(x):x\in[t_{i-1},t_i]\}$ es no vac\'io y acotado, de modo que su \'infimo
+$m_i$ y su supremo $M_i$ existen siempre. Geom\'etricamente, $s_\pi(f)$ y $S_\pi(f)$
+miden el \'area total de los rect\'angulos inscriptos y circunscriptos a la
+gr\'afica de $f$ (figura~\ref{fig:riemann}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.95]
+  % --- suma inferior ---
+  \begin{scope}
+    \foreach \i in {0,1,2,3}{
+      \fill[gray!25] (\i,0) rectangle ({\i+1},{0.5+1.4*sqrt(\i)});
+    }
+    \foreach \i in {0,1,2,3}{
+      \draw[gray!60] (\i,0) rectangle ({\i+1},{0.5+1.4*sqrt(\i)});
+    }
+    \draw[->] (-0.2,0) -- (4.6,0) node[right]{$x$};
+    \draw[->] (0,-0.2) -- (0,4) node[above]{$y$};
+    \draw[thick,blue] plot[domain=0:4,samples=80] (\x,{0.5+1.4*sqrt(\x)});
+    \foreach \i/\lab in {0/{t_0},1/{t_1},2/{t_2},3/{t_3},4/{t_4}}{
+      \draw (\i,0.06) -- (\i,-0.06) node[below,font=\scriptsize]{$\lab$};
+    }
+    \node[font=\small] at (2,-0.9) {suma inferior $s_\pi(f)$};
+  \end{scope}
+  % --- suma superior ---
+  \begin{scope}[xshift=6cm]
+    \foreach \i in {0,1,2,3}{
+      \fill[blue!12] (\i,0) rectangle ({\i+1},{0.5+1.4*sqrt(\i+1)});
+    }
+    \foreach \i in {0,1,2,3}{
+      \draw[blue!50] (\i,0) rectangle ({\i+1},{0.5+1.4*sqrt(\i+1)});
+    }
+    \draw[->] (-0.2,0) -- (4.6,0) node[right]{$x$};
+    \draw[->] (0,-0.2) -- (0,4) node[above]{$y$};
+    \draw[thick,blue] plot[domain=0:4,samples=80] (\x,{0.5+1.4*sqrt(\x)});
+    \foreach \i/\lab in {0/{t_0},1/{t_1},2/{t_2},3/{t_3},4/{t_4}}{
+      \draw (\i,0.06) -- (\i,-0.06) node[below,font=\scriptsize]{$\lab$};
+    }
+    \node[font=\small] at (2,-0.9) {suma superior $S_\pi(f)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Para una misma partici\'on, $s_\pi(f)$ aproxima el \'area por defecto y
+$S_\pi(f)$ por exceso; siempre $s_\pi(f)\le S_\pi(f)$.}
+\label{fig:riemann}
+\end{figure}
+
+El conjunto $\{s_\pi(f):\pi \text{ partici\'on de }[a,b]\}$ es no vac\'io y acotado
+superiormente (toda suma inferior es menor o igual que toda suma superior), luego tiene
+supremo; an\'alogamente, el conjunto de las sumas superiores tiene \'infimo. Esto da
+sentido a la siguiente definici\'on.
+
+\begin{definicion}[Integral inferior y superior; integrabilidad]\label{def:integrable}
+Sea $f\colon[a,b]\to\R$ acotada. Llamamos \emph{integral inferior} e \emph{integral
+superior} de $f$ sobre $[a,b]$, respectivamente, a
+\[
+\underline{\int_a^b} f
+   =\sup\{s_\pi(f):\pi \text{ partici\'on de }[a,b]\},
+\qquad
+\overline{\int_a^b} f
+   =\inf\{S_\pi(f):\pi \text{ partici\'on de }[a,b]\}.
+\]
+Decimos que $f$ es \emph{integrable} sobre $[a,b]$ si ambas coinciden, y en tal caso a
+ese valor com\'un lo llamamos \emph{integral} de $f$ y lo denotamos $\int_a^b f$ (o
+$\int_a^b f(x)\,dx$).
+\end{definicion}
+
+\enlibro{Libro: Cap.~VIII, \S\,8.1, p\'ag.~257--258. (Definiciones 8.6 y 8.7 del
+libro.)}
+
+Usaremos dos hechos elementales, demostrados en el libro inmediatamente antes del
+criterio:
+\begin{itemize}[nosep,left=0pt]
+\item \emph{(Monoton\'ia respecto del refinamiento.)} Si $\pi$ es m\'as fina que
+$\pi'$, entonces $s_{\pi'}(f)\le s_\pi(f)$ y $S_\pi(f)\le S_{\pi'}(f)$: al afinar, las
+sumas inferiores crecen y las superiores decrecen. (Proposici\'on~8.4, p\'ag.~255--256.)
+\item \emph{(Toda suma inferior $\le$ toda suma superior.)} Para particiones
+cualesquiera $\pi,\tau$ es $s_\pi(f)\le S_\tau(f)$; en consecuencia
+$\underline{\int_a^b} f\le \overline{\int_a^b} f$. (Proposici\'on~8.5, p\'ag.~257.)
+\end{itemize}
+
+\begin{teorema}[Criterio de integrabilidad de Riemann]\label{teo:criterio}
+Sea $f\colon[a,b]\to\R$ acotada. Entonces $f$ es integrable sobre $[a,b]$ si y s\'olo
+si para todo $\varepsilon>0$ existe una partici\'on $\pi$ de $[a,b]$ tal que
+\[
+S_\pi(f)-s_\pi(f)<\varepsilon .
+\]
+\end{teorema}
+
+\enlibro{Libro: Cap.~VIII, \S\,8.1, p\'ag.~260--261. (Proposici\'on 8.8 del libro.)}
+
+\begin{demostracion}
+$(\Rightarrow)$ Supongamos que $f$ es integrable, es decir
+\[
+\underline{\int_a^b} f=\overline{\int_a^b} f=\int_a^b f,
+\]
+y sea $\varepsilon>0$ arbitrario. Como $\int_a^b f=\underline{\int_a^b} f=
+\sup\{s_\pi(f)\}$, por la propiedad caracter\'istica del supremo existe una partici\'on
+$\pi_1$ tal que
+\[
+\int_a^b f-\frac{\varepsilon}{2}<s_{\pi_1}(f).
+\]
+An\'alogamente, como $\int_a^b f=\overline{\int_a^b} f=\inf\{S_\pi(f)\}$, por la
+propiedad del \'infimo existe una partici\'on $\pi_2$ tal que
+\[
+S_{\pi_2}(f)<\int_a^b f+\frac{\varepsilon}{2}.
+\]
+Sea $\pi=\pi_1\cup\pi_2$; entonces $\pi$ es m\'as fina que $\pi_1$ y que $\pi_2$, de
+modo que, por la monoton\'ia respecto del refinamiento (Proposici\'on~8.4),
+\[
+s_{\pi_1}(f)\le s_\pi(f)\qquad\text{y}\qquad S_\pi(f)\le S_{\pi_2}(f).
+\]
+Combinando estas desigualdades,
+\[
+S_\pi(f)-s_\pi(f)\le S_{\pi_2}(f)-s_{\pi_1}(f)
+   <\Bigl(\int_a^b f+\tfrac{\varepsilon}{2}\Bigr)
+    -\Bigl(\int_a^b f-\tfrac{\varepsilon}{2}\Bigr)=\varepsilon,
+\]
+que es lo que quer\'iamos.
+
+$(\Leftarrow)$ Rec\'iprocamente, supongamos que para todo $\varepsilon>0$ existe una
+partici\'on $\pi$ con $S_\pi(f)-s_\pi(f)<\varepsilon$. Como
+$s_\pi(f)\le\underline{\int_a^b} f\le\overline{\int_a^b} f\le S_\pi(f)$
+(por definici\'on de supremo e \'infimo y por la Proposici\'on~8.5), resulta, para ese
+$\pi$,
+\[
+0\le \overline{\int_a^b} f-\underline{\int_a^b} f\le S_\pi(f)-s_\pi(f)<\varepsilon .
+\]
+Como esto vale para todo $\varepsilon>0$, el n\'umero no negativo
+$\overline{\int_a^b} f-\underline{\int_a^b} f$ es menor que cualquier positivo, luego es
+nulo:
+\[
+\underline{\int_a^b} f=\overline{\int_a^b} f.
+\]
+Por la Definici\'on~\ref{def:integrable}, $f$ es integrable sobre $[a,b]$.
+\end{demostracion}
+
+% ==========================================================================
+\subsection{T21. Si $f$ es integrable, $\abs{f}$ es integrable}
+% ==========================================================================
+
+La idea, que se apoya directamente en el criterio anterior, es que la oscilaci\'on de
+$\abs{f}$ sobre cada subintervalo no supera la de $f$. En s\'imbolos, si sobre
+$[t_{i-1},t_i]$ llamamos $m_i,M_i$ al \'infimo y supremo de $f$ y $m_i',M_i'$ a los de
+$\abs{f}$, probaremos que $M_i'-m_i'\le M_i-m_i$.
+
+\begin{teorema}\label{teo:absint}
+Si $f$ es integrable sobre $[a,b]$, entonces $\abs{f}$ es integrable sobre $[a,b]$.
+\end{teorema}
+
+\enlibro{Libro: Cap.~VIII, \S\,8.2 (Propiedades de la integral), p\'ag.~271--272.
+(Proposici\'on 8.14 del libro.)}
+
+\begin{demostracion}
+Al ser $f$ integrable, $f$ es acotada: existe $M>0$ con $\abs{f(x)}\le M$ para todo
+$x\in[a,b]$. Entonces $\bigl|\,\abs{f(x)}\,\bigr|=\abs{f(x)}\le M$, de modo que
+$\abs{f}$ tambi\'en es acotada (con la misma cota $M$).
+
+Sea $\varepsilon>0$ arbitrario. Como $f$ es integrable, por el
+criterio~\ref{teo:criterio} existe una partici\'on $\pi=\{t_0,\dots,t_n\}$ de $[a,b]$
+tal que $S_\pi(f)-s_\pi(f)<\varepsilon$. Fijemos un subintervalo $[t_{i-1},t_i]$ y
+escribamos
+\[
+m_i=\inf_{[t_{i-1},t_i]} f,\quad M_i=\sup_{[t_{i-1},t_i]} f,\quad
+m_i'=\inf_{[t_{i-1},t_i]} \abs{f},\quad M_i'=\sup_{[t_{i-1},t_i]} \abs{f}.
+\]
+\emph{Afirmaci\'on:} $M_i'-m_i'\le M_i-m_i$. En efecto, dados $x,y\in[t_{i-1},t_i]$
+cualesquiera, de $m_i\le f(x)\le M_i$ y $m_i\le f(y)\le M_i$ se obtiene
+\[
+f(x)-f(y)\le M_i-m_i\qquad\text{y}\qquad f(y)-f(x)\le M_i-m_i,
+\]
+es decir $\abs{f(x)-f(y)}\le M_i-m_i$. Por la desigualdad triangular inversa,
+\[
+\bigl|\,\abs{f(x)}-\abs{f(y)}\,\bigr|\le \abs{f(x)-f(y)}\le M_i-m_i,
+\]
+de donde $\abs{f(x)}\le \abs{f(y)}+(M_i-m_i)$ para todos $x,y\in[t_{i-1},t_i]$.
+Fijado $y$, tomando supremo en $x$ resulta $M_i'\le \abs{f(y)}+(M_i-m_i)$, o sea
+$M_i'-(M_i-m_i)\le\abs{f(y)}$. As\'i, $M_i'-(M_i-m_i)$ es cota inferior del conjunto
+$\{\abs{f(y)}:y\in[t_{i-1},t_i]\}$, luego es menor o igual que su \'infimo:
+$M_i'-(M_i-m_i)\le m_i'$. Esto es precisamente $M_i'-m_i'\le M_i-m_i$, como
+afirmamos.
+
+Por consiguiente,
+\[
+S_\pi(\abs{f})-s_\pi(\abs{f})
+  =\sum_{i=1}^n (M_i'-m_i')(t_i-t_{i-1})
+  \le \sum_{i=1}^n (M_i-m_i)(t_i-t_{i-1})
+  =S_\pi(f)-s_\pi(f)<\varepsilon .
+\]
+Como para cada $\varepsilon>0$ hemos hallado una partici\'on $\pi$ con
+$S_\pi(\abs{f})-s_\pi(\abs{f})<\varepsilon$, el criterio~\ref{teo:criterio} asegura que
+$\abs{f}$ es integrable sobre $[a,b]$.
+\end{demostracion}
+
+% ==========================================================================
+\subsection{T22. Toda funci\'on continua es integrable}
+% ==========================================================================
+
+La demostraci\'on combina el criterio~\ref{teo:criterio} con dos resultados del
+cap\'itulo de continuidad: toda funci\'on continua en un intervalo cerrado y acotado es
+acotada y, m\'as a\'un, \emph{uniformemente continua}. Recordamos este \'ultimo, que se
+demuestra en el Cap\'itulo~VI.
+
+\begin{proposicion}[Heine--Cantor]\label{prop:heinecantor}
+Si $f\colon[a,b]\to\R$ es continua, entonces $f$ es uniformemente continua en $[a,b]$;
+es decir, para todo $\varepsilon>0$ existe $\delta>0$ tal que
+\[
+x,y\in[a,b],\ \abs{x-y}<\delta\ \Longrightarrow\ \abs{f(x)-f(y)}<\varepsilon .
+\]
+\end{proposicion}
+
+\enlibro{Libro: Cap.~VI (Funciones continuas), \S\,Continuidad uniforme, p\'ag.~214.
+(Teorema 6.31 del libro, \emph{Teorema de Heine--Cantor}; all\'i se demuestra.)}
+
+\begin{teorema}\label{teo:contint}
+Si $f\colon[a,b]\to\R$ es continua, entonces $f$ es integrable sobre $[a,b]$.
+\end{teorema}
+
+\enlibro{Libro: Cap.~VIII, \S\,8.3 (Integrabilidad de las funciones continuas),
+p\'ag.~275--276. (Teorema 8.17 del libro.)}
+
+\begin{demostracion}
+Al ser $f$ continua en $[a,b]$, $f$ es acotada (Teorema~6.25) y, por el Teorema de
+Heine--Cantor (Proposici\'on~\ref{prop:heinecantor}), $f$ es uniformemente continua en
+$[a,b]$. Luego, dado $\varepsilon>0$, existe $\delta>0$ tal que
+\[
+x,y\in[a,b],\ \abs{x-y}<\delta\ \Longrightarrow\
+\abs{f(x)-f(y)}<\frac{\varepsilon}{b-a}.
+\]
+Elijamos $n\in\N$ con $\dfrac{b-a}{n}<\delta$ y consideremos la partici\'on regular
+\[
+\pi=\{t_0,t_1,\dots,t_n\},\qquad t_i=a+i\,\frac{b-a}{n}\quad(0\le i\le n),
+\]
+de modo que $t_i-t_{i-1}=\dfrac{b-a}{n}<\delta$ para todo $i$.
+
+Como $f$ es continua en cada $[t_{i-1},t_i]$, por el teorema de Weierstrass
+(Teorema~6.26) alcanza all\'i su m\'inimo y su m\'aximo: existen
+$c_i,d_i\in[t_{i-1},t_i]$ con
+\[
+m_i=\inf_{[t_{i-1},t_i]} f=f(c_i),\qquad
+M_i=\sup_{[t_{i-1},t_i]} f=f(d_i).
+\]
+Siendo $c_i,d_i\in[t_{i-1},t_i]$, es $\abs{c_i-d_i}\le t_i-t_{i-1}<\delta$, con lo cual
+\[
+M_i-m_i=f(d_i)-f(c_i)=\abs{f(d_i)-f(c_i)}<\frac{\varepsilon}{b-a}.
+\]
+Por lo tanto,
+\[
+S_\pi(f)-s_\pi(f)=\sum_{i=1}^n (M_i-m_i)(t_i-t_{i-1})
+ <\frac{\varepsilon}{b-a}\sum_{i=1}^n (t_i-t_{i-1})
+ =\frac{\varepsilon}{b-a}\,(b-a)=\varepsilon .
+\]
+Como esta partici\'on se consigue para cada $\varepsilon>0$, el
+criterio~\ref{teo:criterio} garantiza que $f$ es integrable sobre $[a,b]$.
+\end{demostracion}
+
+% ==========================================================================
+\subsection{T24. Teorema Fundamental del C\'alculo y regla de Barrow}
+% ==========================================================================
+
+El v\'inculo entre derivada e integral se establece a trav\'es de la \emph{funci\'on
+integral}. Si $f$ es integrable sobre $[a,b]$, entonces $f$ es integrable sobre $[a,x]$
+para cada $x\in[a,b]$, y queda definida $F\colon[a,b]\to\R$,
+\[
+F(x)=\int_a^x f(t)\,dt ,
+\]
+llamada \emph{funci\'on integral} de $f$ (figura~\ref{fig:funint}). El libro prueba
+primero que $F$ es uniformemente continua; nosotros vamos directamente al resultado
+central.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.0]
+  \draw[->] (-0.2,0) -- (5.4,0) node[right]{$t$};
+  \draw[->] (0,-0.2) -- (0,3.2) node[above]{$y$};
+  \draw[thick,blue] plot[domain=0:5,samples=100]
+        (\x,{1.1+0.9*sin(\x r)+0.18*\x});
+  % área acumulada de a a x
+  \fill[gray!22,domain=0.7:3.4,variable=\x]
+        (0.7,0) -- plot[samples=60] (\x,{1.1+0.9*sin(\x r)+0.18*\x})
+        -- (3.4,0) -- cycle;
+  \draw[dashed] (0.7,0) -- (0.7,{1.1+0.9*sin(0.7 r)+0.18*0.7});
+  \draw[dashed] (3.4,0) -- (3.4,{1.1+0.9*sin(3.4 r)+0.18*3.4});
+  \draw (0.7,0.06) -- (0.7,-0.06) node[below]{$a$};
+  \draw (3.4,0.06) -- (3.4,-0.06) node[below]{$x$};
+  \node[font=\small] at (2.05,0.55) {$F(x)=\displaystyle\int_a^x f$};
+  \node[blue,font=\small] at (4.6,2.9) {$y=f(t)$};
+\end{tikzpicture}
+\caption{La funci\'on integral $F(x)$ mide el \'area acumulada bajo la gr\'afica de
+$f$ entre $a$ y $x$. El Teorema Fundamental afirma que, donde $f$ es continua,
+$F'=f$.}
+\label{fig:funint}
+\end{figure}
+
+\begin{teorema}[Teorema Fundamental del C\'alculo]\label{teo:tfc}
+Sea $f$ integrable sobre $[a,b]$ y sea $F\colon[a,b]\to\R$ definida por
+$F(x)=\int_a^x f(t)\,dt$. Si $f$ es continua en un punto $x_0\in[a,b]$, entonces $F$ es
+derivable en $x_0$ y
+\[
+F'(x_0)=f(x_0).
+\]
+En particular, si $f$ es continua en todo $[a,b]$, entonces $F$ es derivable en
+$[a,b]$ y $F'=f$.
+\end{teorema}
+
+\enlibro{Libro: Cap.~VIII, \S\,8.4 (El Teorema Fundamental del C\'alculo),
+p\'ag.~280--281. (Teorema 8.20 del libro.)}
+
+\begin{demostracion}
+Supongamos primero $x_0\in(a,b)$. Sea $\varepsilon>0$ arbitrario; como $f$ es continua
+en $x_0$, existe $\delta>0$ tal que, para $\abs{t-x_0}<\delta$, es
+$\abs{f(t)-f(x_0)}<\varepsilon$. Tomemos $h$ con $0<h<\delta$. Usando la aditividad de
+la integral respecto del intervalo (Proposici\'on~8.9), $\int_a^{x_0+h} f-\int_a^{x_0}
+f=\int_{x_0}^{x_0+h} f$, y observando que $f(x_0)=\frac{1}{h}\int_{x_0}^{x_0+h}
+f(x_0)\,dt$, se tiene
+\[
+\frac{F(x_0+h)-F(x_0)}{h}-f(x_0)
+   =\frac{1}{h}\int_{x_0}^{x_0+h} f(t)\,dt-f(x_0)
+   =\frac{1}{h}\int_{x_0}^{x_0+h}\bigl(f(t)-f(x_0)\bigr)\,dt .
+\]
+Por lo tanto, acotando el m\'odulo de la integral (recu\'erdese que $\abs{f}$ es
+integrable, T21, y que $\abs{\int g}\le\int\abs{g}$),
+\[
+\left|\frac{F(x_0+h)-F(x_0)}{h}-f(x_0)\right|
+   \le\frac{1}{h}\int_{x_0}^{x_0+h}\abs{f(t)-f(x_0)}\,dt
+   \le\frac{1}{h}\int_{x_0}^{x_0+h}\varepsilon\,dt
+   =\frac{1}{h}\,\varepsilon\,h=\varepsilon .
+\]
+De manera enteramente an\'aloga se procede con $-\delta<h<0$. En consecuencia,
+\[
+\lim_{h\to 0}\frac{F(x_0+h)-F(x_0)}{h}=f(x_0),
+\]
+es decir $F'(x_0)=f(x_0)$. Si $x_0=a$ o $x_0=b$, el mismo c\'alculo con la derivada
+lateral correspondiente da el resultado. Por \'ultimo, si $f$ es continua en todo
+$[a,b]$, lo anterior vale para cada $x_0\in[a,b]$, de donde $F'=f$.
+\end{demostracion}
+
+\par\noindent\emph{Nota:} en el libro la demostraci\'on de la
+Proposici\'on~\ref{teo:tfc} se escribe para $0<h<\delta$ (derivada por la derecha) y
+se indica que el caso $-\delta<h<0$ es an\'alogo; aqu\'i lo explicitamos del mismo
+modo. La continuidad uniforme de $F$ (Teorema~8.19, p\'ag.~279) no se usa en esta
+prueba y por eso s\'olo la mencionamos.
+
+\begin{teorema}[Regla de Barrow]\label{cor:barrow}
+Sea $f\colon[a,b]\to\R$ continua y sea $g$ una \emph{primitiva} de $f$, es decir, una
+funci\'on con $g'(x)=f(x)$ para todo $x\in[a,b]$. Entonces
+\[
+\int_a^b f(x)\,dx=g(b)-g(a).
+\]
+\end{teorema}
+
+\enlibro{Libro: Cap.~VIII, \S\,8.4, p\'ag.~281--282. (Corolario 8.21 del libro,
+\emph{Regla de Barrow}.)}
+
+\begin{demostracion}
+Consideremos la funci\'on integral $F(x)=\int_a^x f(t)\,dt$. Como $f$ es continua en
+$[a,b]$, por el Teorema Fundamental (Teorema~\ref{teo:tfc}) $F$ es derivable y
+$F'(x)=f(x)$ para todo $x\in[a,b]$. Por hip\'otesis tambi\'en $g'(x)=f(x)$, de modo que
+\[
+(F-g)'(x)=F'(x)-g'(x)=f(x)-f(x)=0\qquad\text{para todo }x\in[a,b].
+\]
+Una funci\'on con derivada id\'enticamente nula en un intervalo es constante
+(Corolario~7.12); luego existe $c\in\R$ con $F(x)-g(x)=c$ para todo $x\in[a,b]$.
+Evaluando en $x=a$ y usando $F(a)=\int_a^a f=0$,
+\[
+0-g(a)=c,\qquad\text{esto es}\qquad c=-g(a).
+\]
+Por lo tanto $F(x)=g(x)-g(a)$ para todo $x\in[a,b]$. En particular, para $x=b$,
+\[
+\int_a^b f(x)\,dx=F(b)=g(b)-g(a),
+\]
+que es lo que quer\'iamos demostrar.
+\end{demostracion}
+
+\par\noindent\emph{Nota:} la regla de Barrow reduce el c\'alculo de $\int_a^b f$ a
+hallar \emph{una} primitiva cualquiera de $f$ (dos primitivas difieren en una constante,
+Corolario~7.12). Es la herramienta con la que el libro calcula, por ejemplo,
+$\int_a^b x\,dx=\tfrac{b^2}{2}-\tfrac{a^2}{2}$ y, en general,
+$\int_a^b x^n\,dx=\tfrac{b^{n+1}-a^{n+1}}{n+1}$.
+
+\end{document}
