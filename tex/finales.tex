@@ -1,0 +1,322 @@
+\documentclass[11pt,oneside]{article}
+\input{preamble}
+
+% --- Entorno para cada pregunta del final ---------------------------------
+\newcounter{preg}
+\newcommand{\pregunta}[1]{%
+  \refstepcounter{preg}%
+  \medskip\par\noindent\textbf{\arabic{preg})} #1\par}
+\newenvironment{modelo}[1]
+  {\newpage\setcounter{preg}{0}%
+   \begin{center}\Large\bfseries Modelo de Final N.\textsuperscript{\underline{o}}~#1\end{center}
+   \vspace{1mm}\noindent\fbox{\parbox{\linewidth}{\small
+   \textbf{Consigna.} El final consta de \textbf{4 demostraciones}. En cada una se pide
+   enunciar (cuando corresponda) y \textbf{demostrar} el resultado con todo rigor, indicando
+   las hip\'otesis que se usan. \textbf{Se aprueba realizando correctamente al menos
+   2 de las 4 demostraciones.} No se permite material de consulta.}}\par\vspace{2mm}}
+  {\par}
+
+\title{\textbf{Modelos de Final --- An\'alisis Matem\'atico}\\[2mm]
+\large 5 modelos de examen con clave de respuestas\\[1mm]
+\normalsize Basado en \emph{C\'alculo diferencial e integral}, R.\,J.\,Noriega (1991)\\
+\normalsize Las referencias ``Doc.'' remiten a \texttt{main.pdf} (documento de demostraciones).}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent Este cuadernillo re\'une \textbf{cinco modelos de final}. Cada modelo propone
+cuatro consignas de demostraci\'on, en dos formatos posibles:
+
+\begin{itemize}[nosep,left=4pt]
+  \item se \emph{enuncia} el teorema y se pide \emph{demostrarlo}; o bien
+  \item se da el \emph{nombre} del teorema y se pide \emph{enunciarlo y demostrarlo}.
+\end{itemize}
+
+\noindent Al final (p\'agina de \textbf{clave de respuestas}) se indica, para cada modelo y
+pregunta, una \emph{idea breve} de la demostraci\'on tal como figura en nuestro documento de
+demostraciones (\texttt{main.pdf}), junto con la p\'agina donde encontrar la prueba completa
+\emph{en el libro de Noriega} y \emph{en nuestro documento}.
+
+% =====================================================================
+\begin{modelo}{1}
+\pregunta{\textbf{Teorema de Rolle.} Enuncie y demuestre el teorema de Rolle.}
+
+\pregunta{Sea $A\subseteq\R$ acotado inferiormente y no vac\'io. Demuestre que existe
+$d=\inf A$. (Puede usar la existencia del supremo como axioma de completitud.)}
+
+\pregunta{\textbf{Teorema de Bolzano--Weierstrass.} Enuncie y demuestre el teorema.}
+
+\pregunta{Demuestre que si $f\colon[a,b]\to\R$ es continua, entonces $f$ es integrable
+sobre $[a,b]$.}
+\end{modelo}
+
+% =====================================================================
+\begin{modelo}{2}
+\pregunta{\textbf{Teorema de Lagrange (del valor medio).} Enuncie y demuestre el teorema.}
+
+\pregunta{Demuestre que la sucesi\'on de t\'ermino general $a_n=\left(1+\tfrac1n\right)^{n}$
+es estrictamente creciente y acotada, y que en consecuencia converge (su l\'imite es el
+n\'umero $e$).}
+
+\pregunta{\textbf{Teorema de Bolzano.} Enuncie y demuestre el teorema.}
+
+\pregunta{Demuestre que si $f$ es integrable sobre $[a,b]$, entonces $\abs{f}$ es integrable
+sobre $[a,b]$.}
+\end{modelo}
+
+% =====================================================================
+\begin{modelo}{3}
+\pregunta{\textbf{Teorema Fundamental del C\'alculo y regla de Barrow.} Enuncie ambos
+resultados y demu\'estrelos.}
+
+\pregunta{Demuestre que si una funci\'on $f$ es derivable en $x_0$, entonces $f$ es continua
+en $x_0$.}
+
+\pregunta{\textbf{Teorema de encaje de intervalos.} Enuncie y demuestre el teorema.}
+
+\pregunta{Demuestre que toda funci\'on continua en un intervalo cerrado $[a,b]$ alcanza un
+m\'aximo y un m\'inimo absolutos en $[a,b]$.}
+\end{modelo}
+
+% =====================================================================
+\begin{modelo}{4}
+\pregunta{\textbf{Teorema de Cauchy (del valor medio generalizado).} Enuncie y demuestre el
+teorema.}
+
+\pregunta{Demuestre que una sucesi\'on $\sucesion{a_n}$ es convergente si y s\'olo si es de
+Cauchy.}
+
+\pregunta{\textbf{Teorema del valor intermedio.} Enuncie y demuestre el teorema.}
+
+\pregunta{Sean $g$ derivable en $x_0$ y $f$ derivable en $g(x_0)$. Demuestre que $f\circ g$
+es derivable en $x_0$ y que $(f\circ g)'(x_0)=f'\bigl(g(x_0)\bigr)\,g'(x_0)$ (regla de la
+cadena).}
+\end{modelo}
+
+% =====================================================================
+\begin{modelo}{5}
+\pregunta{\textbf{Teorema de Fermat (extremos interiores).} Enuncie y demuestre el teorema.}
+
+\pregunta{Demuestre que si $f$ es continua en el intervalo cerrado $[a,b]$, entonces $f$ es
+acotada en $[a,b]$.}
+
+\pregunta{\textbf{Teorema de Heine--Cantor (continuidad uniforme).} Enuncie y demuestre el
+teorema.}
+
+\pregunta{Demuestre la condici\'on necesaria y suficiente de integrabilidad: una funci\'on
+acotada $f\colon[a,b]\to\R$ es integrable si y s\'olo si para todo $\varepsilon>0$ existe una
+partici\'on $\pi$ de $[a,b]$ tal que $S_\pi(f)-s_\pi(f)<\varepsilon$.}
+\end{modelo}
+
+% =====================================================================
+%  CLAVE DE RESPUESTAS
+% =====================================================================
+\newpage
+\begin{center}\Large\bfseries Clave de respuestas\end{center}
+\vspace{1mm}
+
+\noindent\emph{Para cada pregunta se da una idea breve de la demostraci\'on (seg\'un nuestro
+documento), la ubicaci\'on de la prueba completa en el \textbf{libro} de Noriega (1991) y en
+nuestro \textbf{documento} \texttt{main.pdf} (n.\textsuperscript{o} de teorema y p\'agina del
+PDF compilado).}
+
+\newcommand{\resp}[4]{%
+  \par\smallskip\noindent\textbf{#1} \emph{#2}\par
+  \noindent #3\par
+  \noindent{\small\textbf{Libro:} #4}\par}
+
+% ---------------- Modelo 1 ----------------
+\subsection*{Modelo 1}
+\resp{1) Teorema de Rolle.}{(enunciar y demostrar)}
+{Por Weierstrass, $f$ continua en $[a,b]$ alcanza m\'aximo y m\'inimo. Si alguno se alcanza
+en un punto interior, por el teorema de Fermat la derivada all\'i es $0$ y ese punto sirve
+como $c$. Si tanto el m\'aximo como el m\'inimo se alcanzan en los bordes, como $f(a)=f(b)$
+resulta $f$ constante, y entonces $f'(c)=0$ para cualquier $c\in(a,b)$.
+\textbf{Doc.:} Teorema~4.10 (T17), \texttt{main.pdf} p\'ag.~24.}
+{Cap.~VII, \S\,7.3, p\'ag.~234 (Teorema 7.8).}
+
+\resp{2) Existencia del \'infimo.}{(enunciado dado; demostrar)}
+{Se forma $B=\{x\in\R: x\text{ es cota inferior de }A\}$. Es no vac\'io (porque $A$ est\'a
+acotado inferiormente) y acotado superiormente (cualquier $a\in A$ lo acota). Por
+completitud existe $d=\sup B$. Se verifica que $d$ es la mayor cota inferior de $A$: $I_2$ es
+inmediata ($d\ge$ toda cota inferior) y $I_1$ se prueba por absurdo usando la
+caracterizaci\'on $\varepsilon$ del supremo. Luego $d=\inf A$.
+\textbf{Doc.:} Teorema~1.4 (T1), \texttt{main.pdf} p\'ag.~3.}
+{Cap.~I, \S\,1.8, p\'ag.~40 (Proposici\'on 1.25).}
+
+\resp{3) Teorema de Bolzano--Weierstrass.}{(enunciar y demostrar)}
+{Si $\sucesion{a_n}$ es acotada, todos sus t\'erminos est\'an en $[-M,M]$. Por bisecciones
+sucesivas se elige en cada paso el semiintervalo que contiene a $a_n$ para infinitos
+\'indices; se obtiene un encaje de longitud $M/2^{k-1}\to0$. Por el teorema de encaje existe
+un \'unico $x$ com\'un. Eligiendo $n_1<n_2<\cdots$ con $a_{n_k}\in I_k$ se obtiene una
+subsucesi\'on con $\abs{a_{n_k}-x}\le M/2^{k-1}\to0$, es decir $a_{n_k}\to x$.
+\textbf{Doc.:} Teorema~2.6 (T6), \texttt{main.pdf} p\'ag.~11.}
+{Cap.~III, \S\,3.9, p\'ag.~125 (Teorema 3.30).}
+
+\resp{4) Continua $\Rightarrow$ integrable.}{(enunciado dado; demostrar)}
+{$f$ continua en $[a,b]$ es acotada y, por Heine--Cantor, uniformemente continua. Dado
+$\varepsilon$, sea $\delta$ tal que $\abs{x-y}<\delta\Rightarrow\abs{f(x)-f(y)}<\varepsilon/(b-a)$.
+Se toma la partici\'on regular de paso $(b-a)/n<\delta$. En cada subintervalo
+$M_i-m_i<\varepsilon/(b-a)$, luego $S_\pi(f)-s_\pi(f)<\varepsilon$. Por el criterio de
+integrabilidad, $f$ es integrable.
+\textbf{Doc.:} Teorema~5.7 (T22), \texttt{main.pdf} p\'ag.~30.}
+{Cap.~VIII, \S\,8.3, p\'ag.~275--276 (Teorema 8.17).}
+
+% ---------------- Modelo 2 ----------------
+\subsection*{Modelo 2}
+\resp{1) Teorema de Lagrange.}{(enunciar y demostrar)}
+{Se resta a $f$ la cuerda que une los extremos:
+$g(x)=f(x)-\frac{f(b)-f(a)}{b-a}(x-a)-f(a)$. Entonces $g(a)=g(b)=0$ y $g$ es continua en
+$[a,b]$, derivable en $(a,b)$; por Rolle existe $c$ con $g'(c)=0$. Como
+$g'(x)=f'(x)-\frac{f(b)-f(a)}{b-a}$, se obtiene $f'(c)=\frac{f(b)-f(a)}{b-a}$.
+\textbf{Doc.:} Teorema~4.11 (T18), \texttt{main.pdf} p\'ag.~25.}
+{Cap.~VII, \S\,7.3, p\'ag.~235 (Teorema 7.9).}
+
+\resp{2) La sucesi\'on $(1+1/n)^n$ y el n\'umero $e$.}{(enunciado dado; demostrar)}
+{Por el binomio de Newton se obtiene la identidad
+$a_n=\sum_{k=0}^n \frac{1}{k!}\prod_{j=1}^{k-1}\!\bigl(1-\tfrac{j}{n}\bigr)$. Comparando
+t\'ermino a t\'ermino con $a_{n+1}$ (cada factor crece y hay un sumando m\'as) se ve que es
+estrictamente creciente. Acotando cada factor por $1$ y usando $k!\ge2^{k-1}$ (suma
+geom\'etrica) se obtiene $2\le a_n<3$. Monotona y acotada $\Rightarrow$ converge; su
+l\'imite es $e$, con $2\le e\le3$.
+\textbf{Doc.:} Teorema~1.10 (T3), \texttt{main.pdf} p\'ag.~6.}
+{Cap.~III, \S\,3.6, p\'ag.~114--115.}
+
+\resp{3) Teorema de Bolzano.}{(enunciar y demostrar)}
+{Con $f(a)<0<f(b)$ se considera $A=\{x\in[a,b]:f(x)<0\}$, no vac\'io ($a\in A$) y acotado por
+$b$; sea $c=\sup A$. Por conservaci\'on del signo se descarta $f(c)<0$ (habr\'ia puntos de
+$A$ mayores que $c$) y $f(c)>0$ ($c$ no ser\'ia la menor cota superior); luego $f(c)=0$, y
+como $f(a)<0$, $f(b)>0$, es $c\in(a,b)$.
+\textbf{Doc.:} Teorema~3.7 (T10), \texttt{main.pdf} p\'ag.~17.}
+{Cap.~VI, \S\,6.6, p\'ag.~210 (Teorema 6.27).}
+
+\resp{4) $f$ integrable $\Rightarrow\abs{f}$ integrable.}{(enunciado dado; demostrar)}
+{$f$ integrable es acotada, luego $\abs{f}$ tambi\'en. En cada subintervalo, por la
+desigualdad triangular inversa la oscilaci\'on de $\abs{f}$ no supera la de $f$:
+$M_i'-m_i'\le M_i-m_i$. Por el criterio, dado $\varepsilon$ hay $\pi$ con
+$S_\pi(f)-s_\pi(f)<\varepsilon$, y entonces
+$S_\pi(\abs{f})-s_\pi(\abs{f})\le S_\pi(f)-s_\pi(f)<\varepsilon$, de modo que $\abs{f}$ es
+integrable.
+\textbf{Doc.:} Teorema~5.5 (T21), \texttt{main.pdf} p\'ag.~30.}
+{Cap.~VIII, \S\,8.2, p\'ag.~271--272 (Proposici\'on 8.14).}
+
+% ---------------- Modelo 3 ----------------
+\subsection*{Modelo 3}
+\resp{1) Teorema Fundamental del C\'alculo y regla de Barrow.}{(enunciar y demostrar)}
+{\emph{TFC:} para $F(x)=\int_a^x f$ y $f$ continua en $x_0$,
+$\frac{F(x_0+h)-F(x_0)}{h}-f(x_0)=\frac{1}{h}\int_{x_0}^{x_0+h}(f(t)-f(x_0))\,dt$; acotando
+el m\'odulo por $\varepsilon$ (continuidad) resulta $F'(x_0)=f(x_0)$. \emph{Barrow:} si $g$ es
+primitiva de $f$, entonces $(F-g)'=0$, luego $F-g$ es constante; evaluando en $a$ esa
+constante es $-g(a)$, y en $b$ queda $\int_a^b f=F(b)=g(b)-g(a)$.
+\textbf{Doc.:} Teoremas~5.8 y 5.9 (T24), \texttt{main.pdf} p\'ags.~31--32.}
+{Cap.~VIII, \S\,8.4, p\'ag.~280--281 (Teorema 8.20) y p\'ag.~281--282 (Corolario 8.21).}
+
+\resp{2) Derivable $\Rightarrow$ continua.}{(enunciado dado; demostrar)}
+{Para $x\neq x_0$, $f(x)-f(x_0)=\frac{f(x)-f(x_0)}{x-x_0}(x-x_0)$. Tomando l\'imite
+$x\to x_0$, el cociente tiende a $f'(x_0)$ y $(x-x_0)\to0$, de modo que
+$f(x)-f(x_0)\to f'(x_0)\cdot0=0$. Luego $\lim_{x\to x_0}f(x)=f(x_0)$, es decir $f$ es continua
+en $x_0$.
+\textbf{Doc.:} Teorema~4.1 (T13), \texttt{main.pdf} p\'ag.~20.}
+{Cap.~VII, \S\,7.2, p\'ag.~220 (Proposici\'on 7.2).}
+
+\resp{3) Teorema de encaje de intervalos.}{(enunciar y demostrar)}
+{$\sucesion{a_n}$ es creciente y acotada superiormente (por $b_1$) y $\sucesion{b_n}$
+decreciente y acotada inferiormente; existen $a=\lim a_n=\sup a_n$ y $b=\lim b_n=\inf b_n$,
+con $a\le b$, y $[a,b]\subseteq I_n$ para todo $n$ (la intersecci\'on no es vac\'ia). Si
+$x,x'$ est\'an en todos los $I_n$, entonces $0\le\abs{x-x'}\le b_n-a_n\to0$, luego $x=x'$: la
+intersecci\'on es un \'unico punto.
+\textbf{Doc.:} Teorema~2.3 (T5), \texttt{main.pdf} p\'ag.~10.}
+{Cap.~III, \S\,3.9, p\'ag.~124 (Teorema 3.28).}
+
+\resp{4) Existencia de m\'aximo y m\'inimo (Weierstrass).}{(enunciado dado; demostrar)}
+{$f$ continua $\Rightarrow$ $\operatorname{Im}(f)$ acotada (teorema de acotaci\'on) y no
+vac\'ia; existen $m=\inf$ y $M=\sup$. Si $M$ no se alcanzara, $g=\frac{1}{M-f}$ ser\'ia
+continua y por tanto acotada por alg\'un $K$, lo que da $f\le M-\tfrac1K<M$, contra que $M$ es
+la menor cota superior. Luego $M$ se alcanza; an\'alogamente $m$ con $h=\frac{1}{f-m}$.
+\textbf{Doc.:} Teorema~3.5 (T9), \texttt{main.pdf} p\'ag.~16.}
+{Cap.~VI, \S\,6.6, p\'ag.~208 (Teorema 6.26).}
+
+% ---------------- Modelo 4 ----------------
+\subsection*{Modelo 4}
+\resp{1) Teorema de Cauchy (valor medio generalizado).}{(enunciar y demostrar)}
+{Se define $h(x)=(f(b)-f(a))\,g(x)-(g(b)-g(a))\,f(x)$, continua en $[a,b]$ y derivable en
+$(a,b)$. Un c\'alculo directo da $h(a)=h(b)$; por Rolle existe $c$ con $h'(c)=0$, es decir
+$(f(b)-f(a))g'(c)=(g(b)-g(a))f'(c)$. Si $g'\neq0$ en $(a,b)$ se divide y queda
+$\frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(c)}{g'(c)}$.
+\textbf{Doc.:} Teorema~4.12 (T19), \texttt{main.pdf} p\'ag.~26.}
+{Cap.~VII, \S\,7.3, p\'ag.~235--236 (Teorema 7.10).}
+
+\resp{2) Convergente $\Leftrightarrow$ de Cauchy.}{(enunciado dado; demostrar)}
+{($\Rightarrow$) Si $a_n\to a$, dados $n,m\ge n_0$:
+$\abs{a_n-a_m}\le\abs{a_n-a}+\abs{a_m-a}<\varepsilon/2+\varepsilon/2$, luego es de Cauchy.
+($\Leftarrow$) Toda sucesi\'on de Cauchy es acotada (lema); por Bolzano--Weierstrass tiene una
+subsucesi\'on convergente $a_{n_k}\to a$; y un lema asegura que entonces toda la sucesi\'on
+converge a $a$.
+\textbf{Doc.:} Teorema~2.11 (T7), \texttt{main.pdf} p\'ag.~14.}
+{Cap.~III, \S\,3.10, p\'ag.~129 (Teorema 3.35).}
+
+\resp{3) Teorema del valor intermedio.}{(enunciar y demostrar)}
+{Si $f(a)<d<f(b)$ se toma $g(x)=f(x)-d$, continua, con $g(a)<0<g(b)$; por el teorema de
+Bolzano existe $c\in(a,b)$ con $g(c)=0$, o sea $f(c)=d$. Si $f(b)<f(a)$ se aplica lo mismo a
+$-f$ (o a $g(x)=d-f(x)$).
+\textbf{Doc.:} Teorema~3.8 (T11), \texttt{main.pdf} p\'ag.~18.}
+{Cap.~VI, \S\,6.6, p\'ag.~210 (Corolario 6.28).}
+
+\resp{4) Regla de la cadena.}{(enunciado dado; demostrar)}
+{Se introduce $\varphi(k)=\frac{f(g(x_0)+k)-f(g(x_0))}{k}-f'(g(x_0))$ para $k\neq0$ y
+$\varphi(0)=0$; es continua en $0$. Vale la identidad
+$f(g(x_0)+k)-f(g(x_0))=k\,f'(g(x_0))+k\,\varphi(k)$ \emph{tambi\'en para} $k=0$, lo que evita
+dividir por $g(x_0+h)-g(x_0)$ (que puede anularse). Con $k=g(x_0+h)-g(x_0)$, el cociente
+incremental de $f\circ g$ tiende a $f'(g(x_0))\,g'(x_0)$ cuando $h\to0$.
+\textbf{Doc.:} Teorema~4.7 (T15), \texttt{main.pdf} p\'ag.~23.}
+{Cap.~VII, \S\,7.2, p\'ag.~227 (Teorema 7.6).}
+
+% ---------------- Modelo 5 ----------------
+\subsection*{Modelo 5}
+\resp{1) Teorema de Fermat.}{(enunciar y demostrar)}
+{Sea $x_0\in(a,b)$ un m\'inimo (el m\'aximo es an\'alogo): $f(x)-f(x_0)\ge0$. La derivada por
+la derecha cumple $f'_+(x_0)\ge0$ (cociente con $x-x_0>0$) y la izquierda $f'_-(x_0)\le0$
+(con $x-x_0<0$). Como $f$ es derivable, ambas coinciden con $f'(x_0)$; luego $f'(x_0)\ge0$ y
+$f'(x_0)\le0$, de donde $f'(x_0)=0$.
+\textbf{Doc.:} Teorema~4.9 (T16), \texttt{main.pdf} p\'ag.~24.}
+{Cap.~VII, \S\,7.3, p\'ag.~233 (Teorema 7.7).}
+
+\resp{2) Continua en $[a,b]$ $\Rightarrow$ acotada.}{(enunciado dado; demostrar)}
+{Por absurdo: si $f$ no es acotada, para cada $n$ existe $x_n\in[a,b]$ con
+$\abs{f(x_n)}>n$. Como $\sucesion{x_n}\subseteq[a,b]$ es acotada, por Bolzano--Weierstrass
+tiene una subsucesi\'on $x_{n_k}\to c\in[a,b]$. Por continuidad $f(x_{n_k})\to f(c)$, luego
+$(f(x_{n_k}))$ es acotada; pero $\abs{f(x_{n_k})}>n_k\ge k\to\infty$, contradicci\'on. Por lo
+tanto $f$ es acotada.
+\textbf{Doc.:} Teorema~3.4 (T8), \texttt{main.pdf} p\'ag.~15.}
+{Cap.~VI, \S\,6.6, p\'ag.~207 (Teorema 6.25).}
+
+\resp{3) Teorema de Heine--Cantor.}{(enunciar y demostrar)}
+{Por absurdo: si $f$ no es uniformemente continua, existe $\varepsilon_0>0$ tal que, tomando
+$\delta=1/n$, hay $x_n,x_n'\in[a,b]$ con $\abs{x_n-x_n'}<1/n$ pero
+$\abs{f(x_n)-f(x_n')}\ge\varepsilon_0$. Por Bolzano--Weierstrass $x_{n_k}\to c$, y como
+$\abs{x_{n_k}-x_{n_k}'}\to0$ tambi\'en $x_{n_k}'\to c$. Por continuidad
+$f(x_{n_k})-f(x_{n_k}')\to f(c)-f(c)=0$, lo que contradice $\ge\varepsilon_0$. Luego $f$ es
+uniformemente continua.
+\textbf{Doc.:} Teorema~3.11 (T23), \texttt{main.pdf} p\'ag.~19.}
+{Cap.~VI, \S\,6.7, p\'ag.~214 (Teorema 6.31).}
+
+\resp{4) Criterio de integrabilidad de Riemann.}{(enunciado dado; demostrar)}
+{($\Rightarrow$) Si $f$ es integrable, por la caracterizaci\'on del supremo y del \'infimo
+hay $\pi_1,\pi_2$ con $s_{\pi_1}>\int f-\varepsilon/2$ y $S_{\pi_2}<\int f+\varepsilon/2$;
+tomando $\pi=\pi_1\cup\pi_2$ (m\'as fina) se obtiene $S_\pi-s_\pi<\varepsilon$.
+($\Leftarrow$) Como $s_\pi\le\underline{\int}\le\overline{\int}\le S_\pi$, si
+$S_\pi-s_\pi<\varepsilon$ entonces $0\le\overline{\int}-\underline{\int}<\varepsilon$ para
+todo $\varepsilon$, luego $\overline{\int}=\underline{\int}$ y $f$ es integrable.
+\textbf{Doc.:} Teorema~5.4 (T20), \texttt{main.pdf} p\'ag.~28.}
+{Cap.~VIII, \S\,8.1, p\'ag.~260--261 (Proposici\'on 8.8).}
+
+\vfill
+\noindent{\small\emph{Nota.} Los cuatro teoremas de la lista de estudio que no aparecen en
+estos modelos son: \textbf{T2} (definiciones equivalentes de supremo, Doc.\ p\'ag.~4 / libro
+p\'ag.~39), \textbf{T4} (biyectividad de $e^{x}$, Doc.\ p\'ag.~8 / libro p\'ag.~119) y
+\textbf{T14} (reglas de derivaci\'on, Doc.\ p\'ags.~21--22 / libro p\'ag.~224--226).
+Conviene repasarlos igualmente.}
+
+\end{document}

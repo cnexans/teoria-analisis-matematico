@@ -2,6 +2,7 @@
 *.pdf
 !tex/main.pdf
 !tex/Demostraciones_Analisis_completo.pdf
+!tex/finales.pdf
 Ricardo J. Noriega*.pdf
 
 # Directorios de trabajo (OCR del libro, material derivado)

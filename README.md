@@ -63,9 +63,20 @@ y lemas auxiliares.
     ├── preamble.tex            # Preámbulo compartido (estilos, entornos, macros)
     ├── sec1.tex … sec5.tex     # Una sección por bloque temático
     ├── main.pdf                # PDF compilado (modular)
+    ├── finales.tex             # 5 modelos de final + clave de respuestas
+    ├── finales.pdf             # PDF de los modelos de final
     ├── Demostraciones_Analisis_completo.tex   # Versión en un solo archivo
     └── Demostraciones_Analisis_completo.pdf   # PDF de la versión monoarchivo
 ```
+
+## Modelos de final
+
+`tex/finales.pdf` contiene **5 modelos de examen final**, cada uno con **4 consignas de
+demostración** (se aprueba realizando 2 correctamente). Algunas consignas enuncian el
+teorema y piden demostrarlo; otras dan el nombre y piden enunciarlo y demostrarlo. Al final
+hay una **clave de respuestas** que, por cada modelo y pregunta, resume la idea de la prueba
+e indica la página de la demostración completa tanto en el libro de Noriega como en
+`main.pdf`.
 
 ## Cómo compilar
 
