@@ -1,0 +1,292 @@
+@page {
+  size: A4;
+  margin: 0;
+}
+body {
+  --ac: #12625f;
+  --wash: #e6f2e9;
+  background: white;
+  font-size: 17.5px;
+}
+.page {
+  page-break-after: always;
+  width: 210mm;
+  height: 296.93mm;
+  padding: 44px 56px 39px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.page:last-child {
+  page-break-after: auto;
+}
+.head,
+.foot,
+.nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+}
+.head,
+.foot {
+  border-top: 1px solid #bdc8c7;
+  padding-top: 12px;
+}
+.head {
+  border: 0;
+  border-bottom: 1px solid #bdc8c7;
+  padding: 0 0 12px;
+  margin-bottom: 22px;
+}
+.head,
+.foot,
+.kicker,
+.mini {
+  color: var(--ac);
+  font: 12px/1.3 Mono;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+.foot {
+  margin-top: auto;
+  color: #435b66;
+}
+.foot a {
+  color: var(--ac);
+}
+h1 {
+  font-size: 43px;
+  line-height: 1.06;
+  text-wrap: balance;
+  color: #152b37;
+}
+h2 {
+  font-size: 27px;
+  line-height: 1.15;
+}
+.page p {
+  line-height: 1.37;
+  text-wrap: pretty;
+}
+.lead {
+  font-size: 20.5px;
+  line-height: 1.32;
+  color: var(--ac);
+  margin: 15px 0;
+}
+.page .kicker {
+  margin-bottom: 8px;
+  color: var(--ac);
+}
+.page .id {
+  font-size: 15px;
+}
+.overview {
+  display: grid;
+  grid-template-columns: 1fr 170px;
+  align-items: center;
+  gap: 18px;
+}
+.overview h1 {
+  font-size: 36px;
+}
+.overview svg {
+  width: 100%;
+}
+.claim {
+  padding: 13px 16px;
+  background: var(--wash);
+  border-left: 4px solid var(--ac);
+  margin: 15px 0 19px;
+}
+.steps {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 13px;
+  flex: 1;
+  padding-bottom: 21px;
+}
+.step {
+  display: grid;
+  grid-template-columns: 116px 1fr;
+  gap: 18px;
+  border-top: 1px solid #d6dddc;
+  padding-top: 10px;
+}
+.steplabel {
+  font-size: 0.83em;
+  color: var(--ac);
+  font-weight: bold;
+  line-height: 1.17;
+}
+.steplabel .mini {
+  margin-bottom: 4px;
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.015em;
+}
+.qa {
+  padding: 14px 17px;
+  background: #f4f4ee;
+  margin-bottom: 21px;
+  font-size: 0.94em;
+}
+.qa p + p {
+  margin-top: 6px;
+}
+.lean .steps {
+  gap: 8px;
+  padding-bottom: 15px;
+}
+.lean .step {
+  padding-top: 7px;
+}
+.lean .qa {
+  margin-bottom: 14px;
+}
+.lean .lead {
+  margin: 8px 0;
+  font-size: 18px;
+}
+.lean .claim {
+  margin: 10px 0 13px;
+}
+.tocrow {
+  border-bottom: 1px solid #d4dddb;
+  display: grid;
+  grid-template-columns: 43px 1fr 140px 45px;
+  align-items: center;
+  height: 33px;
+  text-decoration: none;
+  line-height: 1.1;
+  font-size: 16px;
+}
+.tocrow b,
+.indexcode {
+  color: var(--ac);
+  font: 15px Mono;
+}
+.tocrow span:last-child {
+  text-align: right;
+  font-family: Mono;
+  font-size: 13px;
+}
+.tocrow small {
+  font-size: 14px;
+  color: var(--ac);
+}
+.intro h1 {
+  font-size: 58px;
+}
+.three {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 15px 0 21px;
+}
+.ex {
+  border: 1px solid #d5dedb;
+  border-top: 4px solid var(--ac);
+  border-radius: 5px;
+  padding: 11px;
+  background: linear-gradient(white, var(--wash));
+}
+.ex h2 {
+  font-size: 20px;
+  margin: 7px 0;
+  min-height: 48px;
+}
+.ex svg {
+  margin: 7px auto 9px;
+  width: 98%;
+}
+.ex p {
+  font-size: 15px;
+  line-height: 1.28;
+}
+.bloc {
+  border-top: 1px solid #bdc8c7;
+  padding: 15px 0 6px;
+  margin-top: 13px;
+}
+.bloc h2 {
+  margin: 0 0 8px;
+}
+.bloc p + p {
+  margin-top: 10px;
+}
+.note {
+  font-size: 15px;
+  color: #405662;
+}
+.sub {
+  font-size: 15.4px;
+}
+.indexlist {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 28px;
+}
+.indexlist div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 32px;
+  border-bottom: 1px solid #d7dfdd;
+}
+.indexcode {
+  min-width: 35px;
+}
+.band {
+  border-left: 3px solid var(--ac);
+  padding: 10px 16px;
+  background: var(--wash);
+  margin-top: 15px;
+}
+.band h2 {
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+.band p {
+  font-size: 16px;
+}
+.ruling {
+  background: repeating-linear-gradient(to bottom, #fff 0, #fff 32px, #b8caca 32px, #b8caca 33px);
+  margin: 0 0 5px;
+}
+.task {
+  margin-top: 24px;
+}
+.task h2 {
+  font-size: 23px;
+  margin-bottom: 5px;
+}
+#g3 .band {
+  padding: 9px 14px;
+  margin-top: 11px;
+}
+#g3 .band p {
+  font-size: 15.5px;
+}
+#g3 .indexlist div {
+  min-height: 30px;
+}
+#g3 .bloc {
+  padding-bottom: 0;
+}
+#g3 .lead,
+#g27 .lead {
+  font-size: 19px;
+  margin: 12px 0;
+}
+#g27 .band {
+  margin-top: 12px;
+}
+#g28 .task {
+  margin-top: 18px;
+}
+.steplabel a {
+  text-decoration: none;
+}

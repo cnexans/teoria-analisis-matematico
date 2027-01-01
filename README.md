@@ -57,6 +57,8 @@ y lemas auxiliares.
 
 ```
 .
+├── cartas/                     # Mazo de estudio, guía y generador del visor
+│   └── pdf/                    # Cartas para recortar y guía de demostraciones
 ├── teoremas.md                 # Lista original de teoremas a estudiar
 └── tex/
     ├── main.tex                # Documento maestro (modular)
@@ -68,6 +70,16 @@ y lemas auxiliares.
     ├── Demostraciones_Analisis_completo.tex   # Versión en un solo archivo
     └── Demostraciones_Analisis_completo.pdf   # PDF de la versión monoarchivo
 ```
+
+## Cartas de demostración
+
+El [mazo para imprimir](cartas/pdf/Cartas-de-analisis-real.pdf) reúne los 23 teoremas y
+21 cartas de apoyo. La [guía de demostraciones](cartas/pdf/Guia-de-demostraciones.pdf)
+indica qué carta usar en cada paso y enlaza con la prueba completa en LaTeX.
+
+Imprimí el mazo en A4 vertical, a doble cara y al 100 %, con giro por el borde largo.
+En [cartas/](cartas/) están las instrucciones para editar el contenido y generar
+el visor interactivo sin conexión y ambos PDF.
 
 ## Modelos de final
 
@@ -100,5 +112,5 @@ pdflatex Demostraciones_Analisis_completo.tex
 
 - El libro de Noriega **no** se incluye en el repositorio por tratarse de material
   con derechos de autor; el documento sólo cita capítulos y páginas.
-- Las figuras están hechas con **TikZ**.
+- Las figuras de los apuntes se generan con **TikZ** y las del mazo en **SVG**.
 - Material de estudio sin fines de lucro.

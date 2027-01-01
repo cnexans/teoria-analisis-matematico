@@ -1,0 +1,485 @@
+# El orden de las cartas fija su posición en las hojas para imprimir.
+
+[L1]
+titulo = "Demostración directa"
+pregunta = "¿Qué puedo deducir de la hipótesis hasta llegar a la tesis?"
+concepto = "Para probar una implicación, da por cierta la hipótesis y encadena consecuencias que justifiquen la conclusión."
+formulas = ['P\Rightarrow R,\quad R\Rightarrow Q', '\therefore\;P\Rightarrow Q']
+uso = "Escribe «Supongamos $P$». Despliega una definición, comprueba qué resultado puedes aplicar y explica por qué obtienes $Q$."
+conexiones = [
+  "T13 · Factoriza el incremento para hacerlo tender a cero.",
+  "L9 · Si cuesta partir de $P$, prueba su contraposición.",
+]
+
+[L2]
+titulo = "Reducción al absurdo"
+pregunta = "¿Qué afirmaciones incompatibles tendría que aceptar si la tesis fuese falsa?"
+concepto = "Conserva las hipótesis y añade la negación exacta de la conclusión. Si juntas llevan a una contradicción, la conclusión se sigue en lógica clásica."
+formulas = ['(H\land\neg Q)\Rightarrow\bot', '\therefore\;H\Rightarrow Q']
+uso = "Escribe «Supongamos que no se cumple $Q$». Busca una misma cantidad que satisfaga dos desigualdades incompatibles."
+conexiones = [
+  "T2 · Una cota menor contradice la minimalidad.",
+  "L5 · Si niegas un universal, obtienes un caso concreto.",
+]
+
+[L3]
+titulo = "Cuantificación universal"
+pregunta = "¿Cómo probar algo para todos estudiando un solo elemento?"
+concepto = "Elige un elemento arbitrario del dominio. La prueba debe funcionar con cualquier elección admisible."
+formulas = ['x\in A\ \text{arbitrario}\ \vdash P(x)', '\therefore\;\forall x\in A,\;P(x)']
+uso = 'Escribe «Sea $x\in A$ arbitrario». Usa lo que vale para todo elemento de $A$. Al final, explica por qué puedes generalizar.'
+conexiones = [
+  'D2 · Elige un $\varepsilon>0$ cualquiera antes de buscar $N$.',
+  "T5 · Compara extremos de dos índices arbitrarios.",
+]
+
+[L4]
+titulo = "Cuantificación existencial"
+pregunta = "¿Qué objeto concreto satisface la propiedad y cómo lo verifico?"
+concepto = "Para demostrar existencia basta dar un testigo que pertenezca al dominio y cumpla la propiedad. También puede aportarlo un teorema."
+formulas = ['w\in A,\quad P(w)', '\therefore\;\exists x\in A,\;P(x)']
+uso = 'Escribe «Tomemos $w=\ldots$». Verifica pertenencia y propiedad. En $\forall x\,\exists w$, el testigo puede depender de $x$.'
+conexiones = [
+  "T1 · El candidato a ínfimo es el supremo de las cotas inferiores.",
+  "T11 · Bolzano proporciona el punto que buscas.",
+]
+
+[L5]
+titulo = "Universal por contradicción"
+pregunta = "Si fallara «para todo», ¿qué único caso bastaría para refutarlo?"
+concepto = "Supón que hay un elemento del dominio en el que falla la propiedad. Deduce una imposibilidad para ese elemento."
+formulas = ['\neg(\forall x\in A,\;P(x))', '\iff \exists x\in A,\;\neg P(x)']
+uso = 'Escribe «Si la tesis fuera falsa, existiría $x_0\in A$ tal que…». Fija ese testigo. Si hay más cuantificadores, continúa negándolos en orden.'
+conexiones = [
+  "T1 · Si $d$ falla como cota inferior, existe $a<d$ en el conjunto.",
+  'T23 · Fija el mismo error $\varepsilon_0$ para todas las escalas.',
+]
+
+[L6]
+titulo = "Existencial por contradicción"
+pregunta = "¿Qué queda si ningún candidato puede ser testigo?"
+concepto = "Para demostrar que existe algún testigo, supón que todos fallan y llega a un absurdo."
+formulas = ['\neg(\exists x\in A,\;P(x))', '\iff\forall x\in A,\;\neg P(x)']
+uso = "Escribe «Ningún $x$ cumple $P$». La negación debe abarcar a todos los candidatos. El fracaso de uno solo no basta."
+conexiones = [
+  "T9 · Si nadie alcanza $M$, puedes dividir por $M-f(x)$.",
+  "T8 · Si ninguna cota sirve, cada $n$ admite una violación.",
+]
+
+[L7]
+titulo = "Doble implicación"
+pregunta = "¿Con qué hipótesis empiezas de nuevo al invertir la flecha?"
+concepto = "Una equivalencia exige dos pruebas. Cada dirección tiene su propia hipótesis y su propia conclusión."
+formulas = ['(P\Leftrightarrow Q)\iff', '(P\Rightarrow Q)\land(Q\Rightarrow P)']
+uso = "Separa el papel en dos. En la ida supón $P$ y prueba $Q$. Para la vuelta descarta ese supuesto y parte solo de $Q$ y los datos comunes."
+conexiones = [
+  "T7 · En una dirección ya tienes el límite. En la otra debes hallarlo.",
+  "T20 · Pasa de una integral común a una partición y vuelve.",
+]
+
+[L8]
+titulo = "Demostración por casos"
+pregunta = "¿Cubren las ramas todas las posibilidades?"
+concepto = "Divide el problema en alternativas exhaustivas. En cada rama demuestra la misma conclusión o descarta la rama por contradicción."
+formulas = ['A\lor B,\quad A\Rightarrow Q,\quad B\Rightarrow Q', '\therefore\; Q']
+uso = "Indica por qué al menos una alternativa vale. Para un real puedes separar signo positivo, negativo y cero. Incluye siempre la igualdad si es posible."
+conexiones = [
+  "T10 · Descarta ambos signos estrictos y conserva el cero.",
+  "T17 · Distingue un extremo interior del caso constante.",
+]
+
+[L9]
+titulo = "Contraposición"
+pregunta = "¿Resulta más fácil empezar por la negación de la conclusión?"
+concepto = "Una implicación equivale en lógica clásica a negar sus dos partes e intercambiar su orden."
+formulas = ['(P\Rightarrow Q)\iff(\neg Q\Rightarrow\neg P)']
+uso = 'Escribe «Probaremos la contraposición». Supón $\neg Q$ y deduce $\neg P$. La recíproca $Q\Rightarrow P$ sería una afirmación distinta.'
+conexiones = [
+  "T13 · Una discontinuidad descarta la derivabilidad.",
+  "T8 · Una función no acotada en $[a,b]$ no es continua en todo el intervalo.",
+]
+
+[L10]
+titulo = "Inducción"
+pregunta = "¿Qué propiedad se mantiene al pasar de un paso al siguiente?"
+concepto = "Prueba el caso inicial. A partir de un caso cualquiera ya válido demuestra el siguiente sin suponerlo de antemano."
+formulas = ['P(1),\quad\forall k\ge1,\;[P(k)\Rightarrow P(k+1)]', '\therefore\;\forall n\in\mathbb N_{\ge1},\;P(n)']
+uso = "Escribe la propiedad completa $P(k)$, incluida toda condición que necesites conservar. Verifica la base y cierra el paso para un $k$ arbitrario."
+conexiones = [
+  "T6 · Conserva infinitos índices al bisecar cada intervalo.",
+  'T3 · De $k!\ge2^{k-1}$ se sigue $(k+1)!\ge 2^k$.',
+]
+
+[D1]
+titulo = "Cotas y completitud"
+pregunta = "¿Qué hace que una cota sea la mejor posible? ¿Debe pertenecer al conjunto?"
+concepto = "El supremo es la menor cota superior. El ínfimo es la mayor cota inferior. La completitud de los reales garantiza el supremo para todo conjunto no vacío acotado por arriba."
+formulas = ['U=\{u\in\mathbb R:\forall x\in A,\ x\le u\}', 'A\ne\varnothing,\ U\ne\varnothing\Rightarrow\sup A=\min U']
+uso = 'Para $A\subseteq\mathbb R$, verifica ambas hipótesis. Para identificar el supremo prueba que acota por arriba y que es menor o igual que cualquier otra cota superior.'
+conexiones = [
+  "T1 · Aplica el axioma a las cotas inferiores.",
+  "T2 · Prueba la minimalidad aproximando desde abajo.",
+]
+
+[D2]
+titulo = "Límite de sucesión"
+pregunta = "¿A partir de qué índice quedan todos los términos en la franja?"
+concepto = "Una sucesión converge a $L$ si, para cualquier tolerancia positiva, todos los términos desde cierto índice distan de $L$ menos que esa tolerancia."
+formulas = ['a_n\to L\iff\forall\varepsilon>0\;\exists N\in\mathbb N', '\forall n\ge N,\quad \lvert a_n-L\rvert<\varepsilon']
+uso = 'Fija $\varepsilon$ y busca $N$ antes de elegir $n$. Para dos condiciones simultáneas usa $\max\{N_1,N_2\}$. Una subsucesión hereda el límite porque $n_k\ge k$.'
+conexiones = [
+  "D3 · Compara dos términos si no conoces $L$.",
+  "T6 · Acota el error por el largo del intervalo.",
+]
+
+[D3]
+titulo = "Sucesión de Cauchy"
+pregunta = "¿Cómo controlar una cola sin conocer su límite?"
+concepto = "Puedes exigir que cualesquiera dos términos suficientemente avanzados estén tan cerca entre sí como quieras."
+formulas = ['\forall\varepsilon>0\;\exists N\in\mathbb N\;\forall n,m\ge N,', ' \lvert a_n-a_m\rvert<\varepsilon']
+uso = 'El mismo $N$ sirve para ambos índices. Toma $\varepsilon=1$ y fija $m=N$ para acotar la cola. Incorpora después los primeros términos con un máximo finito.'
+conexiones = [
+  "H1 · Inserta un término de una subsucesión.",
+  'T7 · La completitud de $\mathbb R$ permite recuperar un límite.',
+]
+
+[D4]
+titulo = "Continuidad y uniformidad"
+pregunta = "¿En qué orden eliges el punto y el radio?"
+concepto = "En la continuidad puntual el radio puede depender del punto. En la uniforme, una misma distancia sirve en todo el dominio para el error elegido."
+formulas = ['\forall\varepsilon>0\;\exists\delta>0\;\forall x,y\in A,', ' \lvert x-y\rvert<\delta\Rightarrow\lvert f(x)-f(y)\rvert<\varepsilon']
+uso = 'Arriba está la versión uniforme. Para la puntual en todo $A$, mueve $\forall x\in A$ al inicio y deja $\forall y\in A$ detrás de $\delta$. Al negar, conserva el orden.'
+conexiones = [
+  "T23 · Prueba que un solo radio basta en $[a,b]$.",
+  "T22 · Elige una partición con todos sus tramos más cortos que ese radio.",
+]
+
+[D5]
+titulo = "Cociente incremental"
+pregunta = "¿Qué pasa con la pendiente de la secante cuando los puntos se acercan?"
+concepto = "La derivada es el límite finito de las pendientes entre el punto fijo y otro que se acerca. En un punto interior deben coincidir ambos límites laterales."
+formulas = ['Q_f(h)=\frac{f(x+h)-f(x)}{h},\quad h\ne0', '''f'(x)=\lim_{h\to0} Q_f(h)''']
+uso = "Escribe $f(x+h)-f(x)=hQ_f(h)$. Puedes estudiar por separado cada factor. Antes de cancelar una cantidad, comprueba que no se anula."
+conexiones = [
+  "T13 · Pendiente con límite finito por incremento que tiende a cero.",
+  "T16 · Compara pendientes a izquierda y derecha.",
+]
+
+[D6]
+titulo = "Sumas de Darboux"
+pregunta = "¿Cuánto falta entre la aproximación inferior y la superior?"
+concepto = 'Divide $[a,b]$ con una partición $\pi$. Para una función acotada toma el ínfimo $m_i$ y el supremo $M_i$ de cada tramo, de ancho $\Delta t_i$.'
+formulas = ['s_\pi=\sum_i m_i\Delta t_i,\quad S_\pi=\sum_i M_i\Delta t_i', '\text{Integrable}\iff \sup_\pi s_\pi=\inf_\pi S_\pi']
+uso = 'Escribe $\pi=\{a=t_0<\cdots<t_n=b\}$ y $\Delta t_i=t_i-t_{i-1}$. Para hallar la separación, resta las alturas en cada tramo antes de sumar.'
+conexiones = [
+  "P3 · Al agregar puntos se reduce o mantiene la separación.",
+  "T20 · Decide si la separación puede ser arbitrariamente pequeña.",
+]
+
+[P1]
+titulo = "Convergencia monótona"
+pregunta = "¿Qué impide que la sucesión salga de la franja una vez que entra?"
+concepto = "Una sucesión real no decreciente y acotada por arriba converge a su supremo. Para una no creciente acotada por abajo se usa el ínfimo."
+formulas = ['a_n\le a_{n+1}\le M\quad(\forall n)', '\Rightarrow\quad a_n\to L=\sup_n a_n']
+uso = 'Por T2 elige $N$ con $a_N>L-\varepsilon$. Si $n\ge N$, la monotonía da $L-\varepsilon<a_N\le a_n\le L$. Así queda controlada toda la cola.'
+conexiones = [
+  "T3 · Compara sumandos y busca una cota fija.",
+  "T5 · Aplica las dos versiones a los extremos.",
+]
+
+[P2]
+titulo = "Continuidad por sucesiones"
+pregunta = "¿Dónde debe caer el límite para poder aplicar continuidad?"
+concepto = "Una función es continua en un punto de su dominio si y solo si lleva toda sucesión del dominio que converge allí a una sucesión que converge al valor de la función."
+formulas = ['c\in A,\quad f:A\to\mathbb R', 'f\text{ continua en }c\iff \big(x_n\to c\Rightarrow f(x_n)\to f(c)\big)']
+uso = "La implicación se exige para toda $(x_n)$ en $A$. En la ida usa el radio de D4 como tolerancia de D2. Si falla continuidad, elige contraejemplos a distancia menor que $1/n$."
+conexiones = [
+  "T8 · Las imágenes convergentes quedan acotadas.",
+  "T23 · Dos sucesiones con el mismo límite comparten límite de imágenes.",
+]
+
+[P3]
+titulo = "Oscilación y refinamiento"
+pregunta = "¿Qué ocurre con el error al dividir un tramo en dos?"
+concepto = "La oscilación es la diferencia entre supremo e ínfimo. Al refinar una partición, las cotas de cada tramo nuevo quedan dentro de las anteriores."
+formulas = ['S_\pi-s_\pi=\sum_i\omega_i(f)\,\Delta t_i', '\pi\subseteq\rho\Rightarrow s_\pi\le s_\rho\le S_\rho\le S_\pi']
+uso = 'Usa $\omega_i(f)=M_i-m_i$. Para combinar estimaciones de dos particiones, toma su unión. Los anchos de las partes suman el ancho original.'
+conexiones = [
+  "T20 · Reúne las dos aproximaciones.",
+  "T21 · Compara oscilaciones sobre una misma partición.",
+]
+
+[H1]
+titulo = "Triangular y reparto del error"
+pregunta = "¿Qué punto intermedio permite controlar cada distancia?"
+concepto = "Descompón la distancia que te falta en otras que ya sabes estimar. En la versión inversa, tomar módulos no aumenta la distancia."
+formulas = ['\lvert x-z\rvert\le\lvert x-y\rvert+\lvert y-z\rvert', '\big\lvert\lvert x\rvert-\lvert z\rvert\big\rvert\le\lvert x-z\rvert']
+uso = 'Elige un puente $y$. Exige que ambos errores sean menores que $\varepsilon/2$ simultáneamente. Para la inversa, usa la triangular en ambos sentidos con el cero como tercer punto.'
+conexiones = [
+  "T7 · Usa como puente el límite o un término elegido.",
+  "T21 · Controla la oscilación del valor absoluto.",
+]
+
+[H2]
+titulo = "Función auxiliar"
+pregunta = "¿Qué puedes restar para transformar el objetivo en un cero?"
+concepto = "Construye una función que cumpla las hipótesis de otro teorema. Después traduce su conclusión a la función original."
+formulas = ['h=f-g,\quad h(c)=0\iff f(c)=g(c)', '''h'(c)=0\iff f'(c)=g'(c)''']
+uso = "Elige $g$ según el objetivo. Para un nivel resta una constante. Para igualar extremos resta una secante. Verifica continuidad y, si corresponde, derivabilidad."
+conexiones = [
+  "T11 · Convierte una altura en una raíz.",
+  "T18 · Convierte una pendiente dada en una derivada nula.",
+]
+
+[T1]
+titulo = "Existencia del ínfimo"
+pregunta = "¿A qué conjunto le aplicarías el axioma del supremo?"
+concepto = "Todo conjunto no vacío de reales acotado por abajo tiene una mayor cota inferior, aunque esta no pertenezca al conjunto."
+formulas = ['\varnothing\ne A\subseteq\mathbb R,\quad B=\{u:\forall a\in A,\ u\le a\}', 'B\ne\varnothing\Rightarrow\inf A=\sup B']
+uso = 'Cada $a\in A$ acota $B$ por arriba. Toma $d=\sup B$. Si algún $a\in A$ cumple $a<d$, aproxima $d$ desde abajo y hallarás una cota inferior mayor que ese $a$.'
+conexiones = [
+  'D1 · La completitud da $d$ y la definición exige probar $d\in B$.',
+  'T2 · Usa $\varepsilon=d-a$ para obtener la contradicción.',
+]
+
+[T2]
+titulo = "Aproximar el supremo"
+pregunta = "Si bajas la cota un poco, ¿qué elemento queda encima?"
+concepto = "Una cota superior de un conjunto no vacío es su supremo si y solo si hay elementos del conjunto tan cerca de ella como se quiera."
+formulas = ['A\ne\varnothing,\quad\forall a\in A,\ a\le c', 'c=\sup A\iff\forall\varepsilon>0\;\exists a\in A:\ c-\varepsilon<a']
+uso = 'En la ida, $c-\varepsilon$ no puede seguir siendo cota. En la vuelta, si otra cota $d$ fuese menor que $c$, con $\varepsilon=c-d$ algún elemento superaría a $d$.'
+conexiones = [
+  "L7 · Distingue minimalidad de aproximación y prueba ambas direcciones.",
+  "T20 · Aproxima una integral desde abajo y otra desde arriba.",
+]
+
+[T3]
+titulo = "La sucesión que define e"
+pregunta = "Al pasar de $n$ a $n+1$, ¿qué sumando hace estricto el crecimiento?"
+concepto = "La sucesión que define el número $e$ crece estrictamente y queda acotada por tres. Su límite existe."
+formulas = ['a_n=(1+1/n)^n,\quad n\ge1', '2\le a_n<a_{n+1}<3,\qquad a_n\to e']
+uso = 'Newton da el término $\frac1{k!}\prod_{j=0}^{k-1}(1-j/n)$. Los comunes no decrecen y aparece uno positivo. Acota por $1+\sum_{k=1}^n 2^{1-k}<3$.'
+conexiones = [
+  'L10 · Para $k\ge1$ usa $k!\ge2^{k-1}$.',
+  "P1 · La monotonía y la cota dan el límite.",
+]
+
+[T4]
+titulo = "Biyectividad de la exponencial"
+pregunta = "¿Qué asegura que cada altura positiva se alcance una sola vez?"
+concepto = "Toda altura positiva corresponde a un único exponente real. La monotonía estricta garantiza la unicidad. La completitud permite hallar el exponente."
+formulas = ['\exp:\mathbb R\longrightarrow(0,\infty)', '\forall y>0\;\exists!\,s\in\mathbb R:\ e^s=y']
+uso = '''Toma $s=\sup\{x:e^x<y\}$. Si $e^s\ne y$, usa racionales $r<s<r'$ con $e^{r'}-e^r<\lvert e^s-y\rvert$. O $r'$ entra al conjunto o $r$ es una cota menor.'''
+conexiones = [
+  "T3 · Como $e>1$, elige $n$ con $e^{-n}<y<e^n$.",
+  "L8 · Distingue cuál de las dos propiedades del supremo falla.",
+]
+
+[T5]
+titulo = "Encaje de intervalos"
+pregunta = "¿Qué da la existencia del punto y qué garantiza que sea único?"
+concepto = "Los intervalos cerrados, no vacíos y encajados de longitud que tiende a cero tienen exactamente un punto común."
+formulas = ['I_n=[a_n,b_n],\quad I_{n+1}\subseteq I_n', 'b_n-a_n\to0\Rightarrow\exists!\,x:\ \forall n,\ x\in I_n']
+uso = 'Compara $a_k$ y $b_j$ con $n=\max\{k,j\}$. Así $\sup a_k\le\inf b_j$ y hay un punto común. Dos puntos comunes distan a lo sumo $b_n-a_n$ para todo $n$.'
+conexiones = [
+  "P1 · Los extremos convergen desde lados opuestos.",
+  "T6 · La bisección produce estos intervalos.",
+]
+
+[T6]
+titulo = "Bolzano-Weierstrass"
+pregunta = "Al bisecar, ¿qué debe conservarse para elegir un índice mayor?"
+concepto = "Toda sucesión real acotada contiene una subsucesión convergente. Los índices elegidos deben crecer estrictamente."
+formulas = ['\exists M>0\;\forall n,\ \lvert a_n\rvert\le M', '\Rightarrow \exists L\in\mathbb R,\ \exists n_1<n_2<\cdots:\ a_{n_k}\to L']
+uso = "Biseca $[-M,M]$ y conserva una mitad con infinitos índices. Repite. En cada intervalo elige $n_k>n_{k-1}$ con $a_{n_k}$ dentro. Su distancia al punto común es a lo sumo $2M/2^k$."
+conexiones = [
+  "T5 · Da el punto común de todos los intervalos.",
+  "T8 · Extrae una subsucesión de puntos del dominio.",
+]
+
+[T7]
+titulo = "Criterio de Cauchy"
+pregunta = "¿Dónde aparece por primera vez el candidato a límite en la vuelta?"
+concepto = "Una sucesión real converge si y solo si, para cualquier tolerancia, todos los pares de términos de alguna cola están a distancia menor que ella."
+formulas = ['(\exists L\in\mathbb R:\ a_n\to L)\iff', ' \forall\varepsilon>0\;\exists N\;\forall n,m\ge N,\ \lvert a_n-a_m\rvert<\varepsilon']
+uso = 'En la ida pasa por $L$. En la vuelta usa D3 con tolerancia $1$ para acotar, extrae $a_{n_k}\to L$ y pasa por $a_{n_k}$ para controlar el error de toda la cola.'
+conexiones = [
+  "T6 · Aporta el candidato $L$ a partir de la acotación.",
+  'H1 · Reparte $\varepsilon$ entre los dos errores en cada dirección.',
+]
+
+[T8]
+titulo = "Acotación por continuidad"
+pregunta = "¿Qué sucesión construirías si ninguna cota funcionara?"
+concepto = "Una función continua en un intervalo cerrado y acotado tiene una cota global en valor absoluto."
+formulas = ['f\in C([a,b])\Rightarrow', '\exists K>0\;\forall x\in[a,b],\quad \lvert f(x)\rvert\le K']
+uso = 'Si falla, elige $x_n$ con $\lvert f(x_n)\rvert>n$. Extrae $x_{n_k}\to c\in[a,b]$. Las imágenes convergen a $f(c)$ y quedan acotadas, pero sus módulos superan $n_k\ge k$.'
+conexiones = [
+  "L6 · Niega la existencia de una cota global.",
+  "T6 y P2 · Extrae en el dominio y pasa a las imágenes.",
+]
+
+[T9]
+titulo = "Extremos de Weierstrass"
+pregunta = "¿Por qué la mejor cota debe ser un valor de la función?"
+concepto = "Una función continua en un intervalo cerrado y acotado alcanza allí un mínimo y un máximo absolutos, incluso si caen en los bordes."
+formulas = ['f\in C([a,b])\Rightarrow\exists u,v\in[a,b]', ' \forall x\in[a,b],\quad f(u)\le f(x)\le f(v)']
+uso = 'Sea $M=\sup f([a,b])$. Si no se alcanza, $1/(M-f)$ es continua y acotada por algún $K>0$. Entonces $M-1/K$ sería una cota menor. Para el mínimo aplica lo mismo a $-f$.'
+conexiones = [
+  "T8 · Acota primero $f$ y luego la auxiliar.",
+  "T17 · Localiza un extremo donde aplicar Fermat.",
+]
+
+[T10]
+titulo = "Teorema de Bolzano"
+pregunta = "¿Qué signo puede tener la función en el supremo de los puntos donde es negativa?"
+concepto = "Si una función continua toma signos opuestos en los extremos del intervalo, tiene al menos una raíz interior."
+formulas = ['f\in C([a,b]),\quad f(a)f(b)<0', '\Rightarrow\exists c\in(a,b):\ f(c)=0']
+uso = 'Orienta los signos con $f(a)<0<f(b)$. Toma $c=\sup\{x\in[a,b]:f(x)<0\}$. Por continuidad, si $f(c)<0$ habría negativos a la derecha. Si $f(c)>0$ no los habría cerca de $c$.'
+conexiones = [
+  "T2 · Deben existir puntos negativos arbitrariamente cerca de $c$.",
+  "T11 · Resta un nivel para buscar otra raíz.",
+]
+
+[T11]
+titulo = "Valor intermedio"
+pregunta = "¿Cómo conviertes una altura elegida en una raíz?"
+concepto = "Una función continua toma todo valor estrictamente intermedio entre los de sus extremos en algún punto interior."
+formulas = ['f\in C([a,b]),\quad(f(a)-d)(f(b)-d)<0', '\Rightarrow\exists c\in(a,b):\ f(c)=d']
+uso = "Define $g(x)=f(x)-d$. Es continua y en los bordes toma valores de signos opuestos. Una raíz de $g$ da la altura pedida. Si $d$ coincide con un valor de borde, basta ese borde."
+conexiones = [
+  "H2 · El desplazamiento vertical conserva la continuidad.",
+  "T10 · Garantiza el cero de $g$, sin asegurar unicidad.",
+]
+
+[T23]
+titulo = "Heine-Cantor"
+pregunta = "Al negar la uniformidad, ¿qué queda fijo mientras acercas los puntos?"
+concepto = "La continuidad en un intervalo cerrado y acotado garantiza una sola distancia para todo el intervalo, una vez elegido el error."
+formulas = ['f\in C([a,b])\Rightarrow\forall\varepsilon>0\;\exists\delta>0\;\forall x,y\in[a,b],', '\lvert x-y\rvert<\delta\Rightarrow\lvert f(x)-f(y)\rvert<\varepsilon']
+uso = 'Si falla, fija $\varepsilon_0>0$ y elige pares a distancia menor que $1/n$ con imágenes separadas al menos $\varepsilon_0$. Extrae en la primera sucesión. Con los mismos índices, la segunda tiene el mismo límite.'
+conexiones = [
+  "L5 y T6 · Fija el error antes de extraer.",
+  "P2 · Ambas imágenes tienden a $f(c)$, lo que contradice la separación.",
+]
+
+[T13]
+titulo = "Derivabilidad y continuidad"
+pregunta = "¿Qué factor tiende a cero y cuál tiene límite finito?"
+concepto = 'Una función derivable en un punto es continua allí. Una esquina como la de $\lvert x\rvert$ en cero muestra que la recíproca puede fallar.'
+formulas = ['''f'(c)\in\mathbb R\Rightarrow\lim_{h\to0}f(c+h)=f(c)''', 'f(c+h)-f(c)=h\,Q_f(h),\quad h\ne0']
+uso = "Expresa el incremento como producto. La pendiente $Q_f(h)$ tiende a $f'(c)$ y $h$ tiende a cero. Por el álgebra de límites, el incremento tiende a cero."
+conexiones = [
+  "D5 · Parte de la definición de derivada.",
+  "T15 · Para la composición necesitas que el incremento interior tienda a cero.",
+]
+
+[T14]
+titulo = "Reglas de derivación"
+pregunta = "¿Qué término intermedio separa el cambio del producto en dos franjas?"
+concepto = 'Para funciones derivables, la derivada es lineal. En un producto varía un factor por vez. Para el cociente exige $g(x)\ne0$.'
+formulas = ['''c'=0,\quad (cf+g)'=cf'+g'\quad(c\text{ constante})''', '''(fg)'=f'g+fg',\quad (f/g)'=\frac{f'g-fg'}{g^2}''']
+uso = "Escribe $f_h=f(x+h)$ y $f_0=f(x)$. Inserta $f_0g_h$ en $f_hg_h-f_0g_0$. La franja vertical incluye la esquina. Para el cociente, reduce a común denominador e inserta $f_0g_0$ en el numerador."
+conexiones = [
+  "D5 · Divide las diferencias por $h$.",
+  'T13 · Justifica $g_h\to g_0$ y, si $g_0\ne0$, que $g_h$ no se anule cerca.',
+]
+
+[T15]
+titulo = "Regla de la cadena"
+pregunta = '¿Qué ocurre si el incremento interior vale cero con $h\ne0$?'
+concepto = "La derivada de una composición multiplica la pendiente exterior evaluada en la imagen por la pendiente interior, si ambas existen allí."
+formulas = ['''y=g(x),\quad f'(y),g'(x)\in\mathbb R''', '''\Rightarrow (f\circ g)'(x)=f'(y)g'(x)''']
+uso = '''Escribe $f(y+k)-f(y)=k[f'(y)+r(k)]$, donde $r(k)\to0$ y $r(0)=0$. Pon $k=g(x+h)-g(x)$ y divide solo por $h$. Así la identidad sirve incluso si $k=0$.'''
+conexiones = [
+  'T13 · Justifica $k\to0$ por continuidad de $g$.',
+  "D5 · El cociente $k/h$ tiende a $g'(x)$.",
+]
+
+[T16]
+titulo = "Teorema de Fermat"
+pregunta = "¿Por qué las pendientes de ambos lados solo pueden coincidir en cero?"
+concepto = "Si una función tiene un extremo local interior y es derivable allí, su tangente es horizontal."
+formulas = ['''c\in(a,b)\text{ extremo local},\quad f'(c)\in\mathbb R''', '''\Rightarrow f'(c)=0''']
+uso = 'En un mínimo, $f(c+h)-f(c)\ge0$ cerca del punto. Al dividir, la pendiente izquierda es no positiva y la derecha no negativa. Sus límites coinciden. Para el máximo invierte los signos.'
+conexiones = [
+  "D5 · El signo del denominador distingue los lados.",
+  "T17 · Un extremo interior proporciona el punto de Rolle.",
+]
+
+[T17]
+titulo = "Teorema de Rolle"
+pregunta = "Si los extremos del dominio tienen la misma altura, ¿dónde se anula la pendiente?"
+concepto = "Con $a<b$, una función continua en $[a,b]$, derivable en $(a,b)$ y con iguales valores de borde tiene al menos una tangente horizontal interior."
+formulas = ['f\in C[a,b],\quad f^\prime\text{ existe en }(a,b)', '''f(a)=f(b)\Rightarrow\exists c\in(a,b):\ f'(c)=0''']
+uso = "Toma un máximo y un mínimo globales. Si alguno es interior, aplica Fermat. Si los dos elegidos caen en los bordes, sus alturas coinciden y la función es constante. Sirve el punto medio."
+conexiones = [
+  "T9 · Garantiza que ambos extremos se alcanzan.",
+  "T16 · Justifica la derivada nula en el caso interior.",
+]
+
+[T18]
+titulo = "Valor medio de Lagrange"
+pregunta = "¿Qué recta restarías para igualar los valores de borde?"
+concepto = "Si $a<b$ y $f$ es continua en $[a,b]$ y derivable en $(a,b)$, alguna pendiente interior coincide con la pendiente de la secante entre los extremos."
+formulas = ['f\in C[a,b],\quad f^\prime\text{ existe en }(a,b)', '\exists c\in(a,b):\ f^\prime(c)=\frac{f(b)-f(a)}{b-a}']
+uso = '''Con $m$ igual a la pendiente media, resta la secante $\ell(x)=f(a)+m(x-a)$. La diferencia $f-\ell$ se anula en los dos bordes. Su derivada se anula en algún $c$ interior, de donde $f'(c)-m=0$.'''
+conexiones = [
+  "H2 · Resta la secante para construir la auxiliar.",
+  'T17 · Verifica las hipótesis de Rolle para $f-\ell$.',
+]
+
+[T19]
+titulo = "Valor medio de Cauchy"
+pregunta = "¿Cómo obtienes las dos derivadas en un mismo punto?"
+concepto = "Si $f,g$ son continuas en $[a,b]$ y derivables en $(a,b)$, sus incrementos y derivadas satisfacen una igualdad de productos en un mismo punto interior."
+formulas = ['\Delta u=u(b)-u(a),\quad a<b', '''\exists c\in(a,b):\ \Delta f\,g'(c)=\Delta g\,f'(c)''']
+uso = '''Forma $H=\Delta f\,g-\Delta g\,f$. Como $H(b)-H(a)=0$, Rolle da $H'(c)=0$. Si $g'$ nunca se anula en el interior, Rolle también garantiza $\Delta g\ne0$ y puedes dividir.'''
+conexiones = [
+  "T17 · Aplícalo una sola vez a la combinación.",
+  "T18 · Con $g(x)=x$ recuperas Lagrange.",
+]
+
+[T20]
+titulo = "Criterio de integrabilidad"
+pregunta = "¿Cómo hacer que dos aproximaciones distintas usen la misma partición?"
+concepto = "Una función acotada es integrable si y solo si puedes hacer arbitrariamente pequeña la diferencia entre sus sumas superior e inferior."
+formulas = ['f:[a,b]\to\mathbb R\text{ acotada},\quad a<b', 'f\text{ integrable}\iff\forall\varepsilon>0\;\exists\pi:\ S_\pi-s_\pi<\varepsilon']
+uso = 'En la ida acerca cada suma a la integral con error menor que $\varepsilon/2$ y une las particiones. En la vuelta, la diferencia fija entre integrales superior e inferior queda bajo todo $\varepsilon>0$.'
+conexiones = [
+  "T2 · Aproxima el supremo y, por dualidad, el ínfimo.",
+  "P3 · El refinamiento conserva ambas estimaciones.",
+]
+
+[T21]
+titulo = "Integrabilidad del módulo"
+pregunta = "¿Puede el valor absoluto aumentar la oscilación de un tramo?"
+concepto = "El valor absoluto de una función integrable vuelve a ser integrable. La misma partición controla las dos diferencias de sumas."
+formulas = ['f\in\mathcal R[a,b]\Rightarrow\lvert f\rvert\in\mathcal R[a,b]', '\omega_i(\lvert f\rvert)\le\omega_i(f)']
+uso = 'Para $x,y$ del mismo tramo, $\lvert f(x)\rvert\le\lvert f(y)\rvert+\omega_i(f)$. Toma supremo en $x$ e ínfimo en $y$. Multiplica por el ancho de cada tramo y suma.'
+conexiones = [
+  "H1 · Usa la desigualdad triangular inversa.",
+  "T20 · Reutiliza la partición elegida para $f$.",
+]
+
+[T22]
+titulo = "Integrabilidad por continuidad"
+pregunta = "¿Cómo repartir un error total entre tramos de distinta longitud?"
+concepto = "Una función continua en un intervalo cerrado y acotado es integrable. La uniformidad permite controlar las oscilaciones con una sola escala."
+formulas = ['a<b,\quad f\in C([a,b])\Rightarrow f\in\mathcal R[a,b]', '(\forall i,\ \omega_i(f)<\tfrac{\varepsilon}{b-a})\Rightarrow S_\pi-s_\pi<\varepsilon']
+uso = 'Usa T8 para acotar y pide un radio uniforme para el error $\varepsilon/(b-a)$. Toma una partición de paso menor que ese radio. Por T9 compara los extremos de cada tramo y suma con sus anchos.'
+conexiones = [
+  "T23 · El mismo radio sirve para todo el intervalo.",
+  'T20 · Los anchos suman $b-a$ y la diferencia queda bajo $\varepsilon$.',
+]
+
+[T24]
+titulo = "Teorema fundamental y Barrow"
+pregunta = "¿Qué mide la franja de área dividida por su ancho?"
+concepto = "Si $f$ es integrable, la integral acumulada tiene derivada $f(c)$ donde $f$ es continua, lateral en los bordes. Si $f$ es continua en $[a,b]$, basta evaluar una primitiva."
+formulas = ['''F(x)=\int_a^x f(t)\,dt,\qquad F'(c)=f(c)''', '''g'=f\Rightarrow\int_a^b f(t)\,dt=g(b)-g(a)''']
+uso = "Al cociente de $F$ réstale $f(c)$. Queda el promedio de $f(t)-f(c)$ sobre el tramo entre $c$ y $c+h$, que tiende a cero. Para Barrow, $F-g$ es constante y $F(a)=0$."
+conexiones = [
+  "T21 · Acota el error mediante la integral del módulo.",
+  "T18 · Una derivada nula en un intervalo implica constancia.",
+]

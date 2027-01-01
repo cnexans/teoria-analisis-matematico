@@ -1,0 +1,13 @@
+{
+  "name": "cartas-de-analisis-real",
+  "private": true,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@expo-google-fonts/dm-mono": "0.4.2",
+    "@expo-google-fonts/fraunces": "0.4.3",
+    "@expo-google-fonts/ibm-plex-sans": "0.4.1",
+    "katex": "0.19.8"
+  }
+}

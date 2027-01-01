@@ -1,0 +1,118 @@
+<header class="topbar">
+  <div class="logo">
+    <svg viewBox="0 0 36 36" aria-hidden="true">
+      <rect x="1" y="7" width="23" height="27" rx="3" fill="#a3c8bc" transform="rotate(-9 12 21)" />
+      <rect x="10" y="1" width="24" height="30" rx="4" fill="#145f5a" />
+      <path stroke="white" stroke-width="2" d="M14 23 Q20 23 23 16 T30 10" fill="none" />
+      <circle cx="23" cy="16" r="2.2" fill="#ffbf83" />
+    </svg>
+    Análisis real
+  </div>
+  <nav class="tabs">
+    <button data-mode="work" class="on">Cartas</button>
+    <button data-mode="table">
+      Mesa
+      <span id="num">0</span>
+    </button>
+    <button data-mode="help">Guía</button>
+  </nav>
+</header>
+<div id="work">
+  <aside id="side">
+    <button id="close">Cerrar ×</button>
+    <input
+      type="search"
+      id="filter"
+      placeholder="Buscar nombre, idea o código"
+      aria-label="Buscar carta"
+    />
+    <select id="group" aria-label="Filtrar por tema">
+      <option value="">Todas las cartas (44)</option>
+      <option value="T">Todos los teoremas (23)</option>
+      $opciones
+    </select>
+    <div id="list"></div>
+  </aside>
+  <div id="viewer">
+    <div class="controls">
+      <button id="browse">☰ &nbsp; Índice</button>
+      <span class="count" id="position"></span>
+      <div class="row">
+        <button id="prev" aria-label="Carta anterior">← Anterior</button>
+        <button id="next" aria-label="Carta siguiente">Siguiente →</button>
+      </div>
+    </div>
+    <main id="main">
+      <section id="solo">
+        <div class="activeFace" id="stage"></div>
+        <div class="actions">
+          <button id="flip" class="primary">Ver reverso</button>
+          <button id="pin">+ Añadir a la mesa</button>
+        </div>
+      </section>
+      <section id="detail"></section>
+    </main>
+  </div>
+</div>
+<section id="table" hidden>
+  <div class="row">
+    <h2>Mesa de estudio</h2>
+    <div class="row">
+      <button class="slim" data-mode="work">+ Buscar carta</button>
+      <button class="slim" id="clear">Vaciar mesa</button>
+    </div>
+  </div>
+  <p>
+    Gira cada carta para consultar el reverso. Usa las flechas para ordenar las ideas antes de escribir.
+  </p>
+  <div id="spread"></div>
+</section>
+<section id="help" hidden>
+  <div class="helptext">
+    <h1>De las cartas al papel</h1>
+    <p>
+      Las 23 cartas de teoremas siguen las cinco secciones del
+      <a href="$repositorio" target="_blank" rel="noopener">repositorio de análisis matemático</a>
+      . El programa desarrollado excluye T12 (Heine-Borel) y coloca T23 con continuidad. T14 reúne cinco
+      reglas y T24 incluye Barrow.
+    </p>
+    <h2>Cómo ensayar una demostración</h2>
+    <p>
+      Elige un teorema. Mira el dibujo y escribe las hipótesis y la tesis sin voltear la carta. Abre los
+      pasos uno a uno solo si necesitas una pista. Toca el código que acompaña cada paso para consultar
+      su fundamento.
+    </p>
+    <p>
+      Usa «Reunir cartas» para colocar las ideas de esa prueba en la mesa. También puedes añadirlas una
+      por una. Ordénalas y explica por escrito qué obtienes de cada una. Retira una carta y reconstruye
+      el paso que falta.
+    </p>
+    <p>
+      Prueba con ${T7}. Empieza por ${L7} y separa las implicaciones. Para la vuelta combina ${D3},
+      ${T6}, ${D2} y ${H1}. ¿Qué falla si conservas solo la subsucesión convergente?
+    </p>
+    <h2>Qué significa cada código</h2>
+    <p>
+      L identifica los diez métodos lógicos. D agrupa seis definiciones, P tres proposiciones y H dos
+      herramientas. T conserva el número de la lista del curso. Las conexiones incluyen tanto resultados
+      que puedes usar como aplicaciones posteriores.
+    </p>
+    <p>
+      Trabajamos con lógica clásica sobre los reales, índices desde 1 y a &lt; b. C([a,b]) denota
+      funciones continuas y R[a,b] integrables de Riemann. Las hipótesis en lenguaje natural completan la
+      fórmula. Los dibujos ilustran ejemplos. Para una prueba hace falta justificar cada paso.
+    </p>
+    <h2>Modelos de final</h2>
+    <p>
+      Cada botón sustituye la mesa por las cuatro cartas del modelo correspondiente. Para completar el
+      repaso, añade ${T2}, ${T4} y ${T14}.
+    </p>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap">$modelos</div>
+    <h2>Acceso sin conexión</h2>
+    <p>
+      Las figuras, fórmulas y pruebas están incluidas. Solo los enlaces a GitHub requieren conexión. La
+      mesa se conserva mientras dejes el archivo abierto. En el teclado, usa las flechas para cambiar de
+      carta y la barra espaciadora para girarla.
+    </p>
+  </div>
+</section>
