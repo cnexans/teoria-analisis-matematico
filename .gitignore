@@ -3,11 +3,20 @@
 !tex/main.pdf
 !tex/Demostraciones_Analisis_completo.pdf
 !tex/finales.pdf
+!cartas/pdf/Cartas-de-analisis-real.pdf
+!cartas/pdf/Guia-de-demostraciones.pdf
+!cartas/pdf/Analisis-real-imprenta-3mm-total.pdf
 Ricardo J. Noriega*.pdf
 
 # Directorios de trabajo (OCR del libro, material derivado)
 work/
 work87/
+
+# Entorno y visor generado del mazo
+/cartas/.venv/
+/cartas/node_modules/
+/cartas/__pycache__/
+/cartas/Analisis-real.html
 
 # Archivos auxiliares de LaTeX
 *.aux

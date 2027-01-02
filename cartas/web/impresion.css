@@ -1,0 +1,40 @@
+@page {
+  size: A4;
+  margin: 0;
+}
+.sheet {
+  page-break-after: always;
+  width: 210mm;
+  height: 296.92mm;
+  display: grid;
+  grid-template-columns: 348px 348px;
+  grid-template-rows: 500px 500px;
+  align-content: center;
+  justify-content: center;
+  gap: 16px;
+  position: relative;
+}
+.paperhead,
+.paperfoot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font: 10px Mono;
+  color: #48616b;
+}
+.paperhead {
+  top: 16px;
+}
+.paperfoot {
+  bottom: 16px;
+}
+.sheet:last-child {
+  page-break-after: auto;
+}
+.back .ref {
+  pointer-events: none;
+}
+.front .prompt .katex {
+  font-size: 1em;
+}

@@ -1,0 +1,327 @@
+# La mesa reúne los apoyos para estudiar. Cada paso cita una carta concreta.
+
+[T1]
+enunciado = 'Todo $A\subseteq\mathbb{R}$ no vacío y acotado inferiormente tiene ínfimo, es decir, una cota inferior máxima $d\in\mathbb{R}$.'
+idea = "Busca el supremo del conjunto de cotas inferiores y prueba que él mismo es una de ellas."
+pregunta = "¿Qué hipótesis garantiza que $B$ tiene elementos y cuál permite acotarlo por arriba?"
+respuesta = "La acotación inferior hace que $B$ no sea vacío. Cualquier elemento de $A$ proporciona una cota superior de $B$."
+mesa = ["D1", "L4", "L5", "T2"]
+pasos = [
+  { titulo = "Formar las cotas", carta = "D1", texto = 'Sea $B=\{x\in\mathbb{R}\mid \forall a\in A,\ x\le a\}$ el conjunto de cotas inferiores de $A$, que contiene al menos una por hipótesis.' },
+  { titulo = "Acotar el nuevo conjunto", carta = "L4", texto = 'Como $A$ es no vacío, podemos elegir $a_0\in A$ y usarlo como cota superior de $B$, pues $x\le a_0$ para todo $x\in B$.' },
+  { titulo = "Aplicar completitud", carta = "D1", texto = 'Por completitud existe $d=\sup B$ y, por ser cota superior de $B$, cumple $k\le d$ para toda cota inferior $k$ de $A$.' },
+  { titulo = "Negar la cota", carta = "L5", texto = 'Si $d$ no fuera cota inferior de $A$, habría un $a\in A$ con $a<d$ y podríamos tomar $\varepsilon=d-a>0$.' },
+  { titulo = "Superar al testigo", carta = "T2", texto = 'Por T2 existiría $x\in B$ con $x>d-\varepsilon=a$, en contradicción con $x\le a$, así que $d$ es la mayor cota inferior de $A$.' },
+]
+
+[T2]
+enunciado = 'Sea $A\subseteq\mathbb{R}$ no vacío con cota superior $c$. Entonces $c=\sup A$ si y solo si $\forall\varepsilon>0\ \exists a\in A$ con $c-\varepsilon<a$.'
+idea = "Una cota superior es la menor precisamente cuando cualquier descenso deja algún elemento por encima."
+pregunta = '¿Por qué hace falta que $c$ sea cota superior además de cumplir la condición con $\varepsilon$?'
+respuesta = "Una cifra demasiado baja también pasa la prueba de aproximación. Para $A=[0,1]$, $c=0$ la cumple con $a=1$, pero no acota $A$."
+mesa = ["L7", "D1", "L3", "L4", "L2"]
+pasos = [
+  { titulo = "Partir del supremo", carta = "L3", texto = 'Supongamos que $c=\sup A$ y fijemos un $\varepsilon>0$ arbitrario para comparar $c$ con el número menor $c-\varepsilon$.' },
+  { titulo = "Bajar la cota", carta = "L2", texto = 'Si $c-\varepsilon$ fuese cota superior, la minimalidad de $c$ daría $c\le c-\varepsilon$, lo que contradice $\varepsilon>0$.' },
+  { titulo = "Obtener un testigo", carta = "L4", texto = 'Negar que $c-\varepsilon$ sea cota superior significa que existe $a\in A$ con $a>c-\varepsilon$, como queríamos probar.' },
+  { titulo = "Probar la vuelta", carta = "L7", texto = 'Recíprocamente, supongamos que se cumple la aproximación para todo $\varepsilon>0$ y sea $d$ otra cota superior de $A$.' },
+  { titulo = "Elegir la diferencia", carta = "L2", texto = 'Si $d<c$, al elegir $\varepsilon=c-d$ obtendríamos $a\in A$ con $a>d$, de modo que necesariamente $c\le d$ y $c=\sup A$.' },
+]
+
+[T3]
+enunciado = 'Para $n\ge 1$, la sucesión $a_n=(1+1/n)^n$ es estrictamente creciente y $2\le a_n<3$. Su límite define $e$ y cumple $2\le e\le 3$.'
+idea = "El mismo desarrollo binomial permite comparar términos consecutivos y acotar la suma por una geométrica."
+pregunta = "¿Qué garantiza el crecimiento estricto aunque los dos primeros sumandos no cambien?"
+respuesta = "Los términos comunes no disminuyen y el sumando adicional es $1/(n+1)^{n+1}>0$."
+mesa = ["L1", "L10", "P1"]
+pasos = [
+  { titulo = "Desarrollar", carta = "L1", texto = 'Por el binomio de Newton, $a_n=\sum_{k=0}^n\binom{n}{k}n^{-k}$, donde el sumando de índice $k$ es $\frac{1}{k!}\prod_{j=0}^{k-1}(1-j/n)$ y el producto vacío vale $1$.' },
+  { titulo = "Comparar factores", carta = "L3", texto = 'Al pasar de $n$ a $n+1$, para $0\le j<k\le n$ los factores son positivos y $1-j/(n+1)\ge 1-j/n$, así que ningún sumando común disminuye.' },
+  { titulo = "Ganar un sumando", carta = "L1", texto = 'El nuevo sumando de índice $n+1$ es estrictamente positivo, de donde $a_{n+1}>a_n$ y en particular $a_n\ge a_1=2$.' },
+  { titulo = "Acotar productos", carta = "L1", texto = 'Como cada factor del producto es a lo sumo $1$, resulta $a_n\le 1+\sum_{k=1}^n 1/k!$, separando el sumando de índice cero.' },
+  { titulo = "Sumar la geométrica", carta = "L10", texto = 'Para $k\ge 1$, los $k-1$ factores de $2$ a $k$ dan $k!\ge 2^{k-1}$, luego $a_n\le 1+\sum_{k=1}^n 2^{1-k}=3-2^{1-n}<3$.' },
+  { titulo = "Pasar al límite", carta = "P1", texto = 'Por convergencia monótona existe $e=\lim_{n\to\infty}a_n$ y, al pasar al límite en las cotas, obtenemos $2\le e\le 3$.' },
+]
+
+[T4]
+enunciado = 'La función $f\colon\mathbb{R}\to(0,\infty)$, $f(x)=e^x$, es biyectiva. Para cada $y>0$ existe un único $s\in\mathbb{R}$ con $e^s=y$.'
+idea = "Construye el exponente como un supremo y descarta que su imagen quede por encima o por debajo de $y$."
+pregunta = "¿Cuál de los dos casos contradice que $s$ sea cota y cuál contradice que sea la menor?"
+respuesta = "Si $e^s<y$, aparece un elemento mayor que $s$. Si $e^s>y$, aparece una cota superior menor que $s$."
+mesa = ["T3", "D1", "L8", "L2", "L4"]
+pasos = [
+  { titulo = "Probar inyectividad", carta = "T3", texto = '''Como $e>1$ por T3, sus potencias son positivas y la monotonía estricta da $x<x'\Rightarrow e^x<e^{x'}$, lo que prueba la inyectividad.''' },
+  { titulo = "Fijar una altura", carta = "L3", texto = 'Dado $y>0$, sea $A=\{c\in\mathbb{R}\mid e^c<y\}$ y elijamos $n$ con $e^{-n}<y<e^n$, posible porque $e^n\to+\infty$ y $e^{-n}\to 0$.' },
+  { titulo = "Tomar el supremo", carta = "D1", texto = 'Tenemos $-n\in A$ y todo $c\in A$ cumple $c<n$ por monotonía, por lo que la completitud asegura que existe $s=\sup A$.' },
+  { titulo = "Rodear el exponente", carta = "L8", texto = '''Si $e^s\ne y$, el lema de aproximación por exponentes racionales da $r,r'\in\mathbb{Q}$ con $r<s<r'$ y $e^{r'}-e^r<|e^s-y|$.''' },
+  { titulo = "Descartar el defecto", carta = "L2", texto = '''Si $e^s<y$, entonces $e^{r'}-e^s<y-e^s$, por lo que $r'\in A$ a pesar de que $r'>s$, en contra de que $s$ sea cota superior.''' },
+  { titulo = "Descartar el exceso", carta = "L2", texto = 'Si $e^s>y$, entonces $e^s-e^r<e^s-y$, de donde $e^r>y$ y todo $c\in A$ cumple $c<r$, lo que haría de $r<s$ una cota superior menor.' },
+  { titulo = "Cerrar la existencia", carta = "L4", texto = "Ambas alternativas son imposibles, así que $e^s=y$ para el $y>0$ arbitrario y queda demostrada la sobreyectividad." },
+]
+
+[T5]
+enunciado = 'Si $I_n=[a_n,b_n]$ son intervalos reales no vacíos con $I_{n+1}\subseteq I_n$ y $b_n-a_n\to 0$, existe un único $x$ tal que $\bigcap_{n\ge 1}I_n=\{x\}$.'
+idea = "La monotonía de los extremos da un punto común y la longitud que tiende a cero impide que haya dos."
+pregunta = "Si la longitud no tiende a cero, ¿qué parte de la conclusión sigue garantizada?"
+respuesta = "La existencia se conserva. La unicidad puede fallar, como en la sucesión constante de intervalos $[0,1]$."
+mesa = ["D1", "P1", "L3", "L4", "D2"]
+pasos = [
+  { titulo = "Cruzar índices", carta = "L3", texto = 'Por el encaje, $(a_n)$ es creciente y $(b_n)$ decreciente, de modo que para $n=\max\{k,j\}$ vale $a_k\le a_n\le b_n\le b_j$.' },
+  { titulo = "Hallar los límites", carta = "P1", texto = 'Como $b_1$ acota por arriba a $(a_n)$ y $a_1$ por abajo a $(b_n)$, la convergencia monótona da $a_n\to a=\sup_n a_n$ y $b_n\to b=\inf_n b_n$.' },
+  { titulo = "Ordenarlos", carta = "D1", texto = 'Cada $b_j$ acota superiormente a todos los $a_k$, luego $a\le b_j$ para todo $j$ y, por la definición de ínfimo, $a\le b$.' },
+  { titulo = "Probar existencia", carta = "L4", texto = 'Así $a_n\le a\le b\le b_n$ para todo $n$, lo que prueba que $[a,b]$ está contenido en cada $I_n$ y que la intersección es no vacía.' },
+  { titulo = "Probar unicidad", carta = "L1", texto = 'Si $x$ e $y$ pertenecen a todos los intervalos, entonces $0\le |x-y|\le b_n-a_n$ para todo $n$ y al pasar al límite resulta $x=y$.' },
+]
+
+[T6]
+enunciado = 'Toda sucesión real acotada $(a_n)$ admite índices $n_1<n_2<\cdots$ y un $x\in\mathbb{R}$ tales que $a_{n_k}\to x$.'
+idea = "En cada bisección conserva una mitad con infinitos índices para poder elegir uno mayor que el anterior."
+pregunta = "¿Por qué se piden infinitos índices aunque los valores de la sucesión puedan repetirse?"
+respuesta = "Basta poder elegir un índice posterior. Una sucesión constante repite un solo valor en infinitos índices."
+mesa = ["L8", "L10", "T5", "L4", "D2"]
+pasos = [
+  { titulo = "Encerrar la sucesión", carta = "D1", texto = 'Por acotación existe $M>0$ tal que $|a_n|\le M$ para todo $n$, de modo que podemos comenzar con el intervalo $I_0=[-M,M]$.' },
+  { titulo = "Bisecar", carta = "L8", texto = "Al bisecar $I_0$ elegimos una mitad cerrada $I_1$ con infinitos índices, pues la unión de dos conjuntos finitos de índices sería finita." },
+  { titulo = "Conservar infinitos índices", carta = "L10", texto = 'Repitiendo la elección se obtienen intervalos cerrados encajados $I_k$ de longitud $2M/2^k\to 0$, cada uno con infinitos índices.' },
+  { titulo = "Extraer en orden", carta = "T5", texto = 'Por T5 hay un único $x$ en todos los $I_k$, y podemos elegir $n_1$ con $a_{n_1}\in I_1$ y luego $n_k>n_{k-1}$ con $a_{n_k}\in I_k$.' },
+  { titulo = "Acotar la distancia", carta = "D2", texto = 'Como $a_{n_k}$ y $x$ pertenecen al mismo $I_k$, se tiene $|a_{n_k}-x|\le 2M/2^k\to 0$, que es la convergencia buscada.' },
+]
+
+[T7]
+enunciado = 'Una sucesión real $(a_n)$ converge si y solo si $\forall\varepsilon>0\ \exists N\in\mathbb{N}\ \forall n,m\ge N,\ |a_n-a_m|<\varepsilon$.'
+idea = "Usa una subsucesión para encontrar el límite y la condición de Cauchy para acercar a él toda la cola."
+pregunta = "¿Qué papel cumple la condición de Cauchy después de obtener una subsucesión convergente?"
+respuesta = "Permite comparar cualquier término de la cola con un término avanzado de la subsucesión, ya cercano a $L$."
+mesa = ["L7", "D2", "H1", "D3", "T6"]
+pasos = [
+  { titulo = "Ida por el límite", carta = "H1", texto = 'Si $a_n\to L$, dado $\varepsilon>0$ tomamos $N$ con $|a_n-L|<\varepsilon/2$ para $n\ge N$ y, para $n,m\ge N$, obtenemos $|a_n-a_m|\le |a_n-L|+|a_m-L|<\varepsilon$.' },
+  { titulo = "Vuelta con tolerancia uno", carta = "D3", texto = 'Para el recíproco, si $(a_n)$ es de Cauchy, al tomar tolerancia $1$ existe $N_0$ tal que $|a_n-a_{N_0}|<1$ para $n\ge N_0$.' },
+  { titulo = "Acotar todo", carta = "D3", texto = 'La cola cumple $|a_n|<1+|a_{N_0}|$ y $M=1+\max_{1\le j\le N_0}|a_j|$ acota en módulo tanto la cola como los primeros términos.' },
+  { titulo = "Extraer un candidato", carta = "T6", texto = 'Por T6 existe una subsucesión $a_{n_k}\to L$ con $n_k\ge k$ porque sus índices son naturales positivos y estrictamente crecientes.' },
+  { titulo = "Coordinar las dos colas", carta = "D2", texto = 'Dado $\varepsilon>0$, hay $N$ con $|a_n-a_m|<\varepsilon/2$ para $n,m\ge N$ y hay $K$ con $|a_{n_k}-L|<\varepsilon/2$ para $k\ge K$.' },
+  { titulo = "Transferir el límite", carta = "H1", texto = 'Fijamos $k=\max\{N,K\}$, así que $n_k\ge N$ y para todo $n\ge N$ vale $|a_n-L|\le |a_n-a_{n_k}|+|a_{n_k}-L|<\varepsilon$, lo cual prueba $a_n\to L$.' },
+]
+
+[T8]
+enunciado = 'Si $f$ es continua en $[a,b]$, existe $K>0$ tal que $|f(x)|\le K$ para todo $x\in[a,b]$.'
+idea = "Si las imágenes escaparan de toda cota, una subsucesión de sus puntos de partida daría un límite finito."
+pregunta = "¿Para qué usas que el intervalo sea acotado y para qué usas que sea cerrado?"
+respuesta = "La acotación permite extraer una subsucesión convergente. El cierre mantiene su límite en el dominio de $f$."
+mesa = ["L6", "T6", "P2", "L2"]
+pasos = [
+  { titulo = "Negar la cota", carta = "L6", texto = 'Supón que falla la acotación y, para cada entero $n\ge 1$, elige $x_n\in[a,b]$ con $|f(x_n)|>n$.' },
+  { titulo = "Extraer en el dominio", carta = "T6", texto = 'Como $a\le x_n\le b$, Bolzano-Weierstrass (T6) da una subsucesión $x_{n_k}\to c$ y las desigualdades se conservan en el límite, así que $c\in[a,b]$.' },
+  { titulo = "Pasar a las imágenes", carta = "P2", texto = "Por continuidad en $c$, las imágenes $f(x_{n_k})$ convergen a $f(c)$ y, por tanto, están acotadas." },
+  { titulo = "Contradecir el crecimiento", carta = "L2", texto = 'Los índices crecen estrictamente, luego $|f(x_{n_k})|>n_k\ge k$, lo que contradice la acotación de esas imágenes.' },
+]
+
+[T9]
+enunciado = 'Si $f$ es continua en $[a,b]$, existen $u,v\in[a,b]$ tales que $f(u)\le f(x)\le f(v)$ para todo $x\in[a,b]$.'
+idea = "Si el supremo no se alcanza, acotar el recíproco de la distancia hasta él produce una cota mejor."
+pregunta = "¿Qué permite formar el recíproco y qué contradicción surge al acotarlo?"
+respuesta = "El denominador es positivo si el supremo no se alcanza. Acotar el recíproco separa toda la imagen de su supremo por al menos $1/K$."
+mesa = ["T8", "D1", "T1", "L6", "H2"]
+pasos = [
+  { titulo = "Acotar la imagen", carta = "T8", texto = 'Por T8, la imagen $A=f([a,b])$ es acotada y, como no es vacía, existen $M=\sup A$ y $m=\inf A$ por completitud y T1.' },
+  { titulo = "Tomar el recíproco", carta = "L6", texto = "Si ningún punto alcanza $M$, entonces $M-f(x)>0$ en todo el intervalo y $g(x)=1/(M-f(x))$ es continua." },
+  { titulo = "Acotar de nuevo", carta = "T8", texto = 'Aplica T8 a $g$ para obtener $0<g(x)\le K$ con $K>0$ y deduce $f(x)\le M-1/K$ para todo $x\in[a,b]$.' },
+  { titulo = "Mejorar la cota", carta = "D1", texto = 'La cota superior $M-1/K<M$ contradice la minimalidad de $M$, luego existe $v\in[a,b]$ con $f(v)=M$.' },
+  { titulo = "Repetir para el mínimo", carta = "T1", texto = "Si no se alcanzara $m$, acotar $1/(f-m)$ por $K'>0$ daría la cota inferior $m+1/K'>m$, imposible por definición del ínfimo." },
+]
+
+[T10]
+enunciado = 'Si $f$ es continua en $[a,b]$ y $f(a)<0<f(b)$, existe $c\in(a,b)$ tal que $f(c)=0$.'
+idea = "El supremo de los puntos donde la función es negativa no admite ninguno de los dos signos estrictos."
+pregunta = "¿Cuál de las dos propiedades del supremo contradice cada signo de $f(c)$?"
+respuesta = "El signo negativo contradice que $c$ sea cota superior. El signo positivo contradice que sea la menor."
+mesa = ["D1", "L8", "D4", "T2"]
+pasos = [
+  { titulo = "Tomar la frontera", carta = "D1", texto = 'Toma $A=\{x\in[a,b]\mid f(x)<0\}$ y observa que $a\in A$ y $b$ es cota superior, así que existe $c=\sup A\in[a,b]$.' },
+  { titulo = "Excluir el signo negativo", carta = "D4", texto = "Si $f(c)<0$, entonces $c<b$ y la continuidad conserva el signo cerca de $c$, por lo que algún $x>c$ pertenecería a $A$, contra la cota superior." },
+  { titulo = "Suponer signo positivo", carta = "D4", texto = 'Si $f(c)>0$, hay $\delta>0$ tal que $f(x)>0$ para todo $x\in[a,b]$ con $|x-c|<\delta$.' },
+  { titulo = "Aproximar por debajo", carta = "T2", texto = 'Por T2, existe $x\in A$ con $c-\delta<x\le c$, lo que contradice la positividad de $f$ en ese entorno.' },
+  { titulo = "Ubicar el cero", carta = "L8", texto = "Solo queda $f(c)=0$ y los signos estrictos en $a$ y $b$ descartan que $c$ sea uno de los extremos." },
+]
+
+[T11]
+enunciado = 'Si $f$ es continua en $[a,b]$ y $d$ está estrictamente entre $f(a)$ y $f(b)$, existe $c\in(a,b)$ con $f(c)=d$.'
+idea = "Traslada el nivel buscado al cero y aplica Bolzano."
+pregunta = "¿Qué función auxiliar elegirías si el valor mayor se encuentra en el extremo izquierdo?"
+respuesta = "Si $f(a)>d>f(b)$, toma $g=d-f$. Entonces $g(a)<0<g(b)$ y toda raíz interior sirve."
+mesa = ["H2", "L8", "T10"]
+pasos = [
+  { titulo = "Trasladar", carta = "H2", texto = "Si $f(a)<d<f(b)$, define $g(x)=f(x)-d$ en $[a,b]$, que es continua por ser diferencia de funciones continuas." },
+  { titulo = "Comparar signos", carta = "L1", texto = "Comprueba que $g(a)=f(a)-d<0$ y $g(b)=f(b)-d>0$, las dos condiciones de signo que exige Bolzano (T10)." },
+  { titulo = "Volver al nivel", carta = "T10", texto = 'Aplica T10 para obtener $c\in(a,b)$ con $g(c)=0$ y vuelve a la función original mediante $f(c)-d=0$.' },
+  { titulo = "Invertir la orientación", carta = "L8", texto = "Si $f(b)<d<f(a)$, toma $g(x)=d-f(x)$ para recuperar $g(a)<0<g(b)$ y concluye otra vez que $f(c)=d$." },
+]
+
+[T23]
+enunciado = 'Si $f$ es continua en $[a,b]$, para cada $\varepsilon>0$ existe $\delta>0$ tal que para todo $x,y\in[a,b]$, $|x-y|<\delta$ implica $|f(x)-f(y)|<\varepsilon$.'
+idea = "Dos sucesiones cada vez más cercanas no pueden mantener sus imágenes separadas por un error fijo."
+pregunta = "¿Qué desigualdad podrías perder si extrajeras las dos subsucesiones por separado?"
+respuesta = 'Solo se garantiza $\lvert x_{n_k}-y_{n_k}\rvert<1/n_k$ para el par de igual índice. Con índices distintos se pierde esa estimación.'
+mesa = ["D4", "L5", "L4", "T6", "H1", "P2"]
+pasos = [
+  { titulo = "Fijar un error", carta = "L5", texto = 'Niega la conclusión y fija $\varepsilon_0>0$ tal que para todo $\delta>0$ haya dos puntos a distancia menor que $\delta$ con imágenes separadas al menos $\varepsilon_0$.' },
+  { titulo = "Elegir pares", carta = "L4", texto = 'Con $\delta=1/n$ elige $x_n,y_n\in[a,b]$ tales que $|x_n-y_n|<1/n$ y $|f(x_n)-f(y_n)|\ge\varepsilon_0$ para cada $n\ge1$.' },
+  { titulo = "Extraer una subsucesión", carta = "T6", texto = 'Como $(x_n)$ está acotada, por T6 hay $x_{n_k}\to c$ y, al pasar al límite en $a\le x_{n_k}\le b$, resulta $c\in[a,b]$.' },
+  { titulo = "Conservar los índices", carta = "H1", texto = 'Toma los mismos índices en la segunda sucesión y usa $|y_{n_k}-c|\le |y_{n_k}-x_{n_k}|+|x_{n_k}-c|<1/n_k+|x_{n_k}-c|\to0$.' },
+  { titulo = "Comparar las imágenes", carta = "P2", texto = 'La continuidad en $c$ lleva ambas subsucesiones a imágenes con límite $f(c)$, luego $|f(x_{n_k})-f(y_{n_k})|\to0$, contra la cota inferior $\varepsilon_0>0$.' },
+]
+
+[T13]
+enunciado = 'Si $f$ es derivable en $x_0$, entonces $\lim_{x\to x_0}f(x)=f(x_0)$ y, por tanto, $f$ es continua en $x_0$.'
+idea = "Factoriza el incremento como una pendiente con límite finito por un desplazamiento que tiende a cero."
+pregunta = "¿Qué ocurre con la recíproca si tomas $f(x)=|x|$ en $x_0=0$?"
+respuesta = "En cero, $|x|$ es continua, pero sus pendientes laterales son $-1$ y $1$. La recíproca es falsa."
+mesa = ["L1", "D5", "D4"]
+pasos = [
+  { titulo = "Fijar el punto", carta = "L3", texto = 'Fija un punto $x_0$ de derivabilidad y toma $h\ne0$ suficientemente pequeño para que $x_0+h$ esté en el dominio de $f$.' },
+  { titulo = "Factorizar", carta = "D5", texto = 'Para reconocer la derivada, define $q(h)=\frac{f(x_0+h)-f(x_0)}{h}$ y escribe la identidad exacta $f(x_0+h)-f(x_0)=h\,q(h)$.' },
+  { titulo = "Pasar al límite", carta = "L1", texto = '''Como $q(h)\to f'(x_0)\in\mathbb R$, la regla del producto de límites da $h\,q(h)\to 0\cdot f'(x_0)=0$ cuando $h\to0$.''' },
+  { titulo = "Recuperar continuidad", carta = "D4", texto = 'Al sumar $f(x_0)$ obtienes $f(x_0+h)\to f(x_0)$, y el argumento vale en cada punto del intervalo donde exista la derivada.' },
+]
+
+[T14]
+enunciado = '''Si $f,g$ son derivables en $x$ y $c\in\mathbb R$, valen $c'=0$, $(cf)'=cf'$, $(f+g)'=f'+g'$, $(fg)'=f'g+fg'$ y, si $g(x)\ne0$, $(f/g)'=(f'g-fg')/g^2$ en ese punto.'''
+idea = "Suma y resta un producto elegido para que aparezcan dos cocientes incrementales conocidos."
+pregunta = "¿Qué producto intermedio insertas en cada cálculo y dónde necesitas la continuidad de $g$?"
+respuesta = 'Inserta $f_0g_h$ para el producto y $f_0g_0$ para el cociente. La continuidad permite pasar al límite en $g_h$ y evitar ceros cerca de $x$ cuando $g_0\ne0$.'
+mesa = ["D5", "T13", "D4"]
+pasos = [
+  { titulo = "Preparar la notación", carta = "D5", texto = '''Para $h\ne0$ pequeño escribe $u_h=u(x+h)$, $u_0=u(x)$ y $Q_u=(u_h-u_0)/h$, de modo que $Q_u\to u'(x)$ si $u$ es derivable.''' },
+  { titulo = "Constante y suma", carta = "L1", texto = '''Una función constante tiene $Q_c=(c-c)/h=0$ y, al agrupar las diferencias de la suma, $Q_{f+g}=Q_f+Q_g\to f'(x)+g'(x)$.''' },
+  { titulo = "Separar el producto", carta = "L1", texto = "En el incremento del producto $f_hg_h-f_0g_0$ suma y resta $f_0g_h$ y divide por $h$ para obtener $Q_{fg}=Q_f g_h+f_0 Q_g$." },
+  { titulo = "Pasar al límite", carta = "T13", texto = '''Por T13, $g_h\to g_0$, así que el límite es $f'(x)g_0+f_0g'(x)$ y el caso de un factor constante da $(cf)'(x)=cf'(x)$.''' },
+  { titulo = "Proteger el denominador", carta = "D4", texto = 'Si $g_0\ne0$, por continuidad de $g$ se cumple $|g_h-g_0|<|g_0|/2$ para $h$ pequeño, lo que asegura que $g_h\ne0$.' },
+  { titulo = "Separar el cociente", carta = "D5", texto = 'Reduce la diferencia de fracciones a común denominador y suma y resta $f_0g_0$ en el numerador para llegar a $Q_{f/g}=\frac{Q_f g_0-f_0Q_g}{g_hg_0}$.' },
+  { titulo = "Tomar el límite", carta = "L1", texto = '''El denominador tiende a $g_0^2\ne0$ y el numerador a $f'(x)g_0-f_0g'(x)$, lo que justifica aplicar la regla del límite de un cociente.''' },
+]
+
+[T15]
+enunciado = '''Si $g$ es derivable en $x_0$ y $f$ en $y=g(x_0)$, entonces $f\circ g$ es derivable en $x_0$ y $(f\circ g)'(x_0)=f'(y)g'(x_0)$.'''
+idea = "Extiende el error del cociente al origen para incluir el caso de incremento interior nulo."
+pregunta = "¿Por qué falla la división por $g(x_0+h)-g(x_0)$ si $g$ es constante cerca de $x_0$?"
+respuesta = 'En ese entorno el incremento interior es cero, incluso con $h\ne0$. La extensión del error en cero evita una división indefinida.'
+mesa = ["D5", "H2", "L8", "T13"]
+pasos = [
+  { titulo = "Definir el error", carta = "H2", texto = '''Para $k\ne0$ cercano a cero define $\varphi(k)=\frac{f(y+k)-f(y)}{k}-f'(y)$ y completa la definición con $\varphi(0)=0$.''' },
+  { titulo = "Probar continuidad", carta = "D4", texto = 'La derivabilidad de $f$ en $y$ da $\lim_{k\to0}\varphi(k)=0=\varphi(0)$, así que la función auxiliar es continua en cero.' },
+  { titulo = "Incluir el cero", carta = "L8", texto = '''Al despejar se obtiene $f(y+k)-f(y)=k[f'(y)+\varphi(k)]$, identidad que también vale para $k=0$ porque ambos lados se anulan.''' },
+  { titulo = "Sustituir el incremento", carta = "T13", texto = "Toma $k=g(x_0+h)-g(x_0)$, que tiende a cero por T13 y garantiza que $y+k$ está en el dominio de $f$ para $h$ pequeño." },
+  { titulo = "Dividir y pasar al límite", carta = "D5", texto = '''Para $h\ne0$, el cociente de la composición es $\frac{k}{h}[f'(y)+\varphi(k)]$, donde $k/h\to g'(x_0)$ y $\varphi(k)\to0$ por continuidad, así que el límite es $f'(y)g'(x_0)$.''' },
+]
+
+[T16]
+enunciado = '''Si $f$ tiene un máximo o mínimo local en $c\in(a,b)$ y es derivable allí, entonces $f'(c)=0$.'''
+idea = "El incremento conserva su signo al pasar por un extremo, pero el denominador cambia de signo."
+pregunta = "¿Qué parte del argumento se pierde en el mínimo de $f(x)=x$ sobre $[0,1]$?"
+respuesta = "En el borde izquierdo falta la pendiente desde la izquierda. La derivada lateral derecha de $f(x)=x$ en cero vale $1$."
+mesa = ["L8", "D5", "T14"]
+pasos = [
+  { titulo = "Elegir un mínimo", carta = "L8", texto = 'Si $c$ es un mínimo local, para $|h|$ suficientemente pequeño se cumple $f(c+h)-f(c)\ge0$ a ambos lados de $c$.' },
+  { titulo = "Mirar por la derecha", carta = "D5", texto = '''Por la derecha, $h>0$ implica $\frac{f(c+h)-f(c)}{h}\ge0$, por lo que el límite lateral satisface $f'_+(c)\ge0$.''' },
+  { titulo = "Mirar por la izquierda", carta = "D5", texto = '''Por la izquierda, dividir por $h<0$ invierte la desigualdad y, al tomar el límite de los cocientes, resulta $f'_-(c)\le0$.''' },
+  { titulo = "Identificar los límites", carta = "L1", texto = '''Como existe la derivada en el punto interior $c$, ambos límites laterales coinciden, de modo que $0\le f'_+(c)=f'(c)=f'_-(c)\le0$.''' },
+  { titulo = "Tratar el máximo", carta = "T14", texto = "Si $c$ es un máximo local, aplica el argumento del mínimo a $-f$ y usa $(-f)'(c)=-f'(c)$ para concluir $f'(c)=0$." },
+]
+
+[T17]
+enunciado = '''Si $a<b$, $f$ es continua en $[a,b]$, derivable en $(a,b)$ y $f(a)=f(b)$, existe $c\in(a,b)$ tal que $f'(c)=0$.'''
+idea = "Busca un extremo interior o deduce que la función es constante al comparar los bordes."
+pregunta = "¿Dónde usas $f(a)=f(b)$ y por qué basta que la derivada exista en el intervalo abierto?"
+respuesta = "Los valores de borde iguales resuelven el caso sin extremos interiores elegidos. Fermat solo requiere derivabilidad en el punto interior."
+mesa = ["T9", "L8", "T16", "T14"]
+pasos = [
+  { titulo = "Encontrar extremos", carta = "T9", texto = 'Por T9, la continuidad en $[a,b]$ garantiza puntos $u,v\in[a,b]$ con $f(u)\le f(x)\le f(v)$ para todo $x\in[a,b]$.' },
+  { titulo = "Caso interior", carta = "T16", texto = "Si alguno de los puntos $u,v$ pertenece a $(a,b)$, tómalo como $c$ y aplica T16, pues es un extremo y $f$ es derivable allí." },
+  { titulo = "Caso de borde", carta = "L8", texto = 'En el caso restante, $u,v\in\{a,b\}$ y la igualdad $f(a)=f(b)$ fuerza $f(u)=f(v)$, de modo que $f$ es constante.' },
+  { titulo = "Elegir un punto", carta = "T14", texto = "La derivada de una constante vale cero por T14 y basta elegir $c=(a+b)/2$, que pertenece al intervalo abierto porque $a<b$." },
+]
+
+[T18]
+enunciado = '''Si $a<b$ y $f$ es continua en $[a,b]$ y derivable en $(a,b)$, existe $c\in(a,b)$ tal que $f'(c)=\frac{f(b)-f(a)}{b-a}$.'''
+idea = "Resta la recta secante para convertir una pendiente prescrita en una derivada nula."
+pregunta = "¿Qué condición debe satisfacer la función que restas para poder aplicar Rolle?"
+respuesta = 'Debe conservarse la regularidad y cumplirse $\ell(b)-\ell(a)=f(b)-f(a)$. Hacer coincidir ambos valores de borde es suficiente.'
+mesa = ["H2", "T17", "T14"]
+pasos = [
+  { titulo = "Trazar la secante", carta = "L1", texto = 'Calcula la pendiente $m=\frac{f(b)-f(a)}{b-a}$ y escribe la recta $\ell(x)=f(a)+m(x-a)$ que pasa por los dos extremos del gráfico.' },
+  { titulo = "Restarla", carta = "H2", texto = 'Define $G(x)=f(x)-\ell(x)$ y verifica que es continua en $[a,b]$ y derivable en $(a,b)$ porque $\ell$ es afín.' },
+  { titulo = "Aplicar Rolle", carta = "T17", texto = '''Como $\ell(a)=f(a)$ y $\ell(b)=f(b)$, se tiene $G(a)=G(b)=0$ y T17 proporciona un punto $c\in(a,b)$ con $G'(c)=0$.''' },
+  { titulo = "Recuperar la pendiente", carta = "T14", texto = "Por T14, $G'(c)=f'(c)-m$, por lo que $f'(c)=m$ y la tangente en $c$ es paralela a la secante entre los extremos." },
+]
+
+[T19]
+enunciado = '''Sean $a<b$ y $f,g$ continuas en $[a,b]$ y derivables en $(a,b)$. Si $\Delta u=u(b)-u(a)$, existe $c\in(a,b)$ con $\Delta f\,g'(c)=\Delta g\,f'(c)$.'''
+idea = "Combina las funciones antes de aplicar Rolle para obtener un mismo punto para ambas derivadas."
+pregunta = "¿Por qué dos aplicaciones separadas de Lagrange podrían darte puntos distintos?"
+respuesta = 'Para $f(x)=x^2$ y $g(x)=x^3$ en $[0,1]$, los puntos de Lagrange son $1/2$ y $1/\sqrt3$. No coinciden.'
+mesa = ["H2", "T17", "L2", "T14"]
+pasos = [
+  { titulo = "Combinar", carta = "H2", texto = 'Fija $A=\Delta f$ y $B=\Delta g$ y define $H(x)=A g(x)-B f(x)$, continua en $[a,b]$ y derivable en $(a,b)$ por linealidad.' },
+  { titulo = "Igualar los bordes", carta = "L1", texto = 'Calcula $H(b)-H(a)=A\Delta g-B\Delta f=AB-BA=0$, de modo que se cumplen las hipótesis de T17 aunque $A$ o $B$ se anulen.' },
+  { titulo = "Aplicar Rolle", carta = "T17", texto = '''Por Rolle existe $c\in(a,b)$ con $0=H'(c)=A g'(c)-B f'(c)$, que da la igualdad de productos sin necesidad de dividir.''' },
+  { titulo = "Excluir un divisor nulo", carta = "L2", texto = '''Si además $g'(x)\ne0$ para todo $x\in(a,b)$, entonces $B\ne0$, pues de ser $g(a)=g(b)$, Rolle daría un cero de $g'$.''' },
+  { titulo = "Dividir si se puede", carta = "L1", texto = '''Como también $g'(c)\ne0$, divide por $B g'(c)$ para obtener la forma de cocientes $\frac{\Delta f}{\Delta g}=\frac{f'(c)}{g'(c)}$.''' },
+]
+
+[T20]
+enunciado = 'Sea $f$ acotada en $[a,b]$, con $a<b$. Es integrable si y solo si para cada $\varepsilon>0$ hay una partición $\pi$ con $S_\pi(f)-s_\pi(f)<\varepsilon$.'
+idea = "Reúne dos aproximaciones en una partición y, para la vuelta, encierra una diferencia fija."
+pregunta = '¿Qué depende de $\varepsilon$ y qué permanece fijo al cambiar la partición?'
+respuesta = "La partición y sus sumas dependen del error. Las dos integrales de Darboux y su diferencia dependen solo de la función y el intervalo."
+mesa = ["L7", "D6", "T2", "P3", "L2"]
+pasos = [
+  { titulo = "Fijar las integrales", carta = "D6", texto = 'Denota por $s_\pi,S_\pi$ las sumas inferior y superior de $f$ y escribe $I_-=\sup_\pi s_\pi$ e $I_+=\inf_\pi S_\pi$.' },
+  { titulo = "Aproximar por dos lados", carta = "T2", texto = 'Si $f$ es integrable, $I_-=I_+=I$ y para cada $\varepsilon>0$ puedes elegir $\pi_1,\pi_2$ con $s_{\pi_1}>I-\varepsilon/2$ y $S_{\pi_2}<I+\varepsilon/2$ por T2 y su versión dual.' },
+  { titulo = "Unir particiones", carta = "P3", texto = 'Al refinar con $\pi=\pi_1\cup\pi_2$, la suma inferior no disminuye y la superior no aumenta, luego $S_\pi-s_\pi\le S_{\pi_2}-s_{\pi_1}<\varepsilon$.' },
+  { titulo = "Ordenar las sumas", carta = "P3", texto = 'Para la vuelta, toda suma inferior es menor o igual que cualquier suma superior por refinamiento común, de donde $s_\pi\le I_-\le I_+\le S_\pi$.' },
+  { titulo = "Encerrar la diferencia", carta = "L7", texto = 'Elige para cada $\varepsilon>0$ la partición de la hipótesis y deduce $0\le I_+-I_-\le S_\pi-s_\pi<\varepsilon$.' },
+  { titulo = "Forzar la igualdad", carta = "L2", texto = 'Si la diferencia fija $I_+-I_-$ fuera positiva, tomar $\varepsilon=I_+-I_-$ daría una contradicción, así que $I_+=I_-$ y $f$ es integrable.' },
+]
+
+[T21]
+enunciado = "Si $f$ es integrable en $[a,b]$, también lo es $|f|$."
+idea = "El valor absoluto puede reducir la oscilación en cada tramo, pero nunca aumentarla."
+pregunta = "¿Por qué puedes comparar las oscilaciones aunque las funciones no alcancen sus extremos?"
+respuesta = "Las cotas valen para todos los pares. Tomar supremos e ínfimos usa el orden y la completitud, sin exigir que se alcancen."
+mesa = ["T20", "P3", "H1", "D1"]
+pasos = [
+  { titulo = "Elegir la partición", carta = "T20", texto = 'La misma cota sirve para $f$ y $|f|$, y T20 da para cada $\varepsilon>0$ una partición $\pi$ con $S_\pi(f)-s_\pi(f)<\varepsilon$.' },
+  { titulo = "Medir la oscilación", carta = "P3", texto = 'En cada tramo $I_i$ de longitud $\Delta t_i$ escribe $\omega_i(g)=\sup_{I_i}g-\inf_{I_i}g$ para la oscilación de una función acotada $g$.' },
+  { titulo = "Comparar pares", carta = "H1", texto = 'Para cualesquiera $x,y\in I_i$, la triangular inversa da $|f(x)|-|f(y)|\le |f(x)-f(y)|\le\omega_i(f)$.' },
+  { titulo = "Tomar cotas", carta = "D1", texto = 'Toma el supremo en $x$ y luego el ínfimo en $y$ en $|f(x)|\le |f(y)|+\omega_i(f)$ para concluir $\omega_i(|f|)\le\omega_i(f)$.' },
+  { titulo = "Sumar por tramos", carta = "T20", texto = 'Multiplica por $\Delta t_i$ y suma para obtener $S_\pi(|f|)-s_\pi(|f|)\le S_\pi(f)-s_\pi(f)<\varepsilon$, con lo que T20 se aplica a $|f|$.' },
+]
+
+[T22]
+enunciado = "Si $f$ es continua en $[a,b]$ y $a<b$, entonces $f$ es integrable en $[a,b]$."
+idea = "Usa la misma distancia en todos los tramos y reparte el error por unidad de longitud."
+pregunta = '¿En qué paso necesitas que $\delta$ sirva para todo el intervalo a la vez?'
+respuesta = 'Al elegir un solo paso menor que $\delta$ necesitas que esa elección controle también el par de extremos de cada tramo.'
+mesa = ["T8", "T23", "L4", "T9", "P3", "T20"]
+pasos = [
+  { titulo = "Escalar el error", carta = "T23", texto = 'Por T8, $f$ está acotada y, dado $\varepsilon>0$, T23 da $\delta>0$ tal que $|x-y|<\delta$ implica $|f(x)-f(y)|<\varepsilon/(b-a)$ en $[a,b]$.' },
+  { titulo = "Dividir el intervalo", carta = "L4", texto = 'Elige un entero $n>(b-a)/\delta$ y divide $[a,b]$ en $n$ tramos iguales para obtener una partición $\pi$ de paso $\Delta t=(b-a)/n<\delta$.' },
+  { titulo = "Hallar los extremos del tramo", carta = "T9", texto = 'Por T9, en cada tramo cerrado $f$ alcanza su máximo $M_i$ y su mínimo $m_i$ en dos puntos cuya distancia es a lo sumo $\Delta t$.' },
+  { titulo = "Controlar la oscilación", carta = "D4", texto = 'Aplica la misma estimación a esos dos puntos y obtén $M_i-m_i<\varepsilon/(b-a)$ en cada tramo.' },
+  { titulo = "Sumar los anchos", carta = "T20", texto = 'Como $\sum_i\Delta t=b-a$, se cumple $S_\pi(f)-s_\pi(f)=\sum_i(M_i-m_i)\Delta t<\varepsilon$, y T20 garantiza la integrabilidad.' },
+]
+
+[T24]
+enunciado = '''Para $f$ integrable en $[a,b]$, $F(x)=\int_a^x f(t)\,dt$ satisface $F'(c)=f(c)$ donde $f$ es continua, con derivada lateral en los extremos. Si $f$ es continua y $g'=f$, $\int_a^b f=g(b)-g(a)$.'''
+idea = "La derivada de la integral surge de un promedio local y dos primitivas difieren en una constante."
+pregunta = "¿Por qué el promedio sirve también para $h<0$ y qué teorema permite comparar las primitivas?"
+respuesta = "Para $h<0$ se invierten los límites de integración y se divide por $|h|$. T18 aplicado a la diferencia de primitivas prueba su constancia."
+mesa = ["D4", "D5", "T21", "T22", "T18"]
+pasos = [
+  { titulo = "Fijar la tolerancia", carta = "D4", texto = 'Fija $\varepsilon>0$ y elige por continuidad en $c$ un $\delta>0$ tal que $|t-c|<\delta$ implique $|f(t)-f(c)|<\varepsilon/2$ en $[a,b]$.' },
+  { titulo = "Aislar la franja", carta = "L1", texto = 'Para $0<|h|<\delta$ con $c+h\in[a,b]$, la aditividad de la integral da $F(c+h)-F(c)=\int_c^{c+h} f(t)\,dt$.' },
+  { titulo = "Restar la altura", carta = "D5", texto = 'Resta $f(c)$ al cociente incremental para escribir el error como $E_h=(1/h)\int_c^{c+h}(f(t)-f(c))\,dt$.' },
+  { titulo = "Estimar ambos signos", carta = "T21", texto = 'Sea $J$ el intervalo entre $c$ y $c+h$, de longitud $|h|$, y usa T21 y la desigualdad integral para obtener $|E_h|\le(1/|h|)\int_J |f(t)-f(c)|\,dt\le\varepsilon/2$.' },
+  { titulo = "Concluir el teorema", carta = "D5", texto = "Al tender $h$ a cero, el error se anula y queda $F'(c)=f(c)$, con el límite tomado desde dentro del intervalo si $c=a$ o $c=b$." },
+  { titulo = "Comparar primitivas", carta = "T22", texto = "Para Barrow, si $f$ es continua en $[a,b]$, T22 permite integrarla y toda primitiva $g$ cumple $(F-g)'=0$ en el interior." },
+  { titulo = "Evaluar los bordes", carta = "T18", texto = 'Como $F-g$ es continua en $[a,b]$, Lagrange (T18) implica que es constante y al evaluar en $a$ resulta $F-g=-g(a)$, luego $\int_a^b f=F(b)=g(b)-g(a)$.' },
+]
