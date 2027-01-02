@@ -73,13 +73,15 @@ y lemas auxiliares.
 
 ## Cartas de demostración
 
-El [mazo para imprimir](cartas/pdf/Cartas-de-analisis-real.pdf) reúne los 23 teoremas y
-21 cartas de apoyo. La [guía de demostraciones](cartas/pdf/Guia-de-demostraciones.pdf)
+El mazo reúne los 23 teoremas y 21 cartas de apoyo.
+La [guía de demostraciones](cartas/pdf/Guia-de-demostraciones.pdf)
 indica qué carta usar en cada paso y enlaza con la prueba completa en LaTeX.
 
-Imprimí el mazo en A4 vertical, a doble cara y al 100 %, con giro por el borde largo.
-En [cartas/](cartas/) están las instrucciones para editar el contenido y generar
-el visor interactivo sin conexión y ambos PDF.
+- **Imprenta** · [PDF de 88 páginas con sangrado](cartas/pdf/Analisis-real-imprenta-3mm-total.pdf)
+  y [ficha técnica con el mensaje para pedir presupuesto](cartas/IMPRENTA.md).
+- **Impresión en casa** · [PDF de 11 hojas A4](cartas/pdf/Cartas-de-analisis-real.pdf)
+  para imprimir a doble cara al 100 %, con giro por el borde largo.
+- **Visor sin conexión** · [Instrucciones para editar las cartas y generar el visor](cartas/).
 
 ## Modelos de final
 

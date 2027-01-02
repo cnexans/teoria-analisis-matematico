@@ -1,14 +1,21 @@
 # Cartas de demostración
 
-El [mazo](pdf/Cartas-de-analisis-real.pdf) reúne los 23 teoremas del curso y 21 apoyos.
+El mazo reúne los 23 teoremas del curso y 21 apoyos.
 La [guía](pdf/Guia-de-demostraciones.pdf) conecta cada paso con una carta y cada
-demostración con los apuntes en LaTeX. Ambos PDF se pueden descargar directamente.
+demostración con los apuntes en LaTeX.
 
+## Imprimir el mazo
+
+**En imprenta** · Enviá el [PDF con sangrado](pdf/Analisis-real-imprenta-3mm-total.pdf)
+junto con la [ficha técnica y el mensaje para cotizar](IMPRENTA.md).
+Son 88 páginas, una por cara, con cada frente seguido por su propio dorso.
+
+**En casa** · Usá el [PDF en A4](pdf/Cartas-de-analisis-real.pdf).
 Para imprimir las 44 cartas usá 11 hojas A4 verticales, a doble cara, con giro
 por el borde largo y escala del 100 %. Probá primero con las páginas 1 y 2.
 El reverso de L1 debe quedar detrás de L1. Recortá por las marcas del anverso.
 
-## Generar el visor y los PDF
+## Generar el visor, el mazo A4 y la guía
 
 Usá Python 3.11 o posterior y Node.js 22.12 o posterior con npm.
 Desde la raíz del repositorio, en Linux o macOS, ejecutá lo siguiente.
@@ -30,9 +37,10 @@ En Linux, si faltan bibliotecas del sistema, Playwright ofrece
 `python -m playwright install --with-deps chromium`.
 
 Abrí `Analisis-real.html` en un navegador. Se puede copiar a otro equipo y
-funciona sin servidor ni conexión, salvo los enlaces al repositorio. Los PDF
-se escriben en `pdf/`. Para generar solo el visor sin tocar los PDF, ejecutá
-`python generar.py --solo-html`.
+funciona sin servidor ni conexión, salvo los enlaces al repositorio. El generador
+escribe el mazo A4 y la guía en `pdf/`. La edición para imprenta se prepara por
+separado. Si editás las cartas, revisá esa edición antes de enviarla a imprimir.
+Para generar solo el visor, ejecutá `python generar.py --solo-html`.
 
 El visor arranca en T7, el criterio de Cauchy. Con **Reunir cartas** podés
 ver los apoyos de esa prueba en la mesa. Al cerrar la pestaña se vacía la mesa.
@@ -64,4 +72,4 @@ la búsqueda, la mesa y el tamaño de las cartas en tres anchos de pantalla.
 Los PDF pueden diferir en metadatos al regenerarlos.
 
 El HTML incluye KaTeX y las tipografías IBM Plex Sans, Fraunces y DM Mono,
-con sus licencias. Solo se versionan los fuentes y los dos PDF.
+con sus licencias. El repositorio conserva los archivos fuente y los tres PDF.
